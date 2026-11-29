@@ -252,6 +252,7 @@ body.shed #shedUI{display:block}
 #shedUI .shkeys{flex:1;min-width:0;text-align:center;font:600 12.5px Nunito,sans-serif;color:#e0cfa8;text-shadow:0 1px 4px rgba(0,0,0,.8);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #shedUI #shedBack,#shedUI #shedList,#shedUI #shedRail{min-height:44px;min-width:44px;background:rgba(30,20,12,.82);border-color:rgba(255,220,170,.3);white-space:nowrap;flex:none}
 #shedUI #shedRail{margin-left:auto}
+#shedUI.pick #shedRail,#shedUI.pick #shedList{display:none} #shedUI.pick #shedBack{margin-left:auto}
 #shedUI .tb.sel{background:var(--accent);border-color:#f6d68c;color:var(--accent-ink);box-shadow:0 0 0 3px rgba(233,180,76,.4)}
 #shedUI .sharrow{position:absolute;top:30%;transform:translateY(-50%);width:48px;height:64px;border-radius:16px;border:1.5px solid rgba(255,220,170,.3);background:rgba(30,20,12,.62);color:#ffe6b8;font:700 34px/1 Nunito,sans-serif;cursor:pointer}
 #shedUI .sharrow.l{left:calc(var(--shw) + 24px + var(--sx))} #shedUI .sharrow.r{right:calc(12px + var(--sx))}
@@ -4915,6 +4916,9 @@ const AutoNet={
       const items=Object.entries(TRAIN_TYPES).filter(([k,t])=>!!t.goods===goods&&!typeLocked(k)).map(([k,t])=>({
         label:(k===c.type?'✓ ':'')+t.name, detail:`${t.era} · ${Math.round(t.speed*20)} mph · ${Math.round(tilesLong(k)*10)/10} tiles long`,
         fn:(m,j)=>{ c.type=k; c.cap=this.capFor(plan,L,k); c.count=Math.min(c.count,c.cap); line(i,j); }}));
+      if(Shed.can()) items.unshift({label:'🏛️ Choose in the Heritage shed',detail:'See each engine up close on the turntable',fn:()=>{
+        const set=k=>{ c.type=k; c.cap=this.capFor(plan,L,k); c.count=Math.max(1,Math.min(c.count,c.cap)); line(i); };
+        if(!Shed.open(c.type,()=>line(i),{tab:0,pick:{goods,line:`${L.a.name} – ${L.b.name}`,fn:set}})) line(i); }});
       items.push({label:`Trains: ${c.count}`,detail:`Up to ${c.cap} on this line — more passing loops fit shorter trains`,fn:(m,j)=>{ c.count=(c.count+1)%(c.cap+1); line(i,j); }});
       items.push({label:'Back',fn:()=>main(i)});
       openModal({title:`${L.a.name} – ${L.b.name}`,text:`${what(L)} · ${L.path.length} tiles of track`,items,idx:idx??Math.max(0,items.findIndex(x=>x.label.startsWith('✓'))),onCancel:()=>main(i)});
@@ -28028,6 +28032,7 @@ const Shed={
   /* open the shed on engine k (left out: the first of your fleet, or the list's first). ret: where Back goes afterwards (Trains &
      timetables, or the store card that opened it). o.tab: the tab to open on. false when the 3D shed could not open */
   open(k,ret,o={}){ if(!world||!rail||!this.can()) return false; if(modal) closeModal();
+    this.pickFor=o.pick||null;   /* o.pick {goods, line, fn(k)}: choosing a train for a sandbox line (AutoNet chooser): each engine's button is "Run it on this line" */
     if(k&&!TRAIN_TYPES[k]) k=null;
     this.tab=k?this.tabOf(k):this.tabbed()?([0,1,2].includes(o.tab)?o.tab:trainTab):0; if(this.tab>=this.nTabs()) this.tab=this.nTabs()-1; if(this.tabbed()) trainTab=this.tab;
     this._rows=null; if(k&&!this.list().includes(k)){ trainFind.q=''; trainFind.chip='all'; this._rows=null; }   /* (a search that hides it is cleared) */
@@ -28035,7 +28040,7 @@ const Shed={
     if(i<0) i=R.findIndex(it=>it.type&&this.fleet(it.type).length); if(i<0) i=R.findIndex(it=>it.type); if(i<0) i=R.findIndex((it,j)=>this.pickable(j));
     trainsShed=null; this.ret=ret||null; this.was3d=V3.active; releaseFocus(); this.active=true; this.zone='list'; this.focus=0; this.model=null; this.sel=i;
     const it=R[i]; this.cur=it&&it.type?it.type:it&&it.pack?this.list()[0]:this.cur&&TRAIN_TYPES[this.cur]?this.cur:(this.list()[0]||V3.heroTypes()[0]);
-    document.body.classList.add('shed'); this.ui(); this.render(); this.dir=1; this.want();
+    document.body.classList.add('shed'); this.ui().classList.toggle('pick',!!this.pickFor); this.render(); this.dir=1; this.want();
     if(this.deferOK()&&(!V3.shedDrawn||!V3.shedReady(this.cur,this.rep(this.cur)))) return this.opening();
     return this.swap(true); },
   /* "Opening the shed…" (24 Nov 2026: the first open froze the picture for 1.3 s on the stick). When the shed's room or the engine's
@@ -28117,14 +28122,15 @@ const Shed={
     if(TRAIN_TYPES[this.cur]&&(!this.rows().some(it=>it.type===this.cur)||this.tab!==this.tabOf(this.cur))){ this.show(this.cur); return; }   /* (just bought in the store: off to Your engines with it) */
     const R=this.rows(); const i=R.findIndex(it=>it.type===this.cur); if(i>=0) this.sel=i; V3.shedLook(this.look(this.cur)); this.render(); },
   /* go: what to do instead of Back's usual place (the stops card after Buy, the list card after List view) */
-  close(go){ if(!this.active) return; clearTimeout(this._t); this._t=0; clearTimeout(this._cyc); this._cyc=0; this.active=false; this._opening=false; this.ui().classList.remove('opening'); const inp=this.inp(); if(inp&&document.activeElement===inp) inp.blur();
+  close(go){ if(!this.active) return; this.pickFor=null; this.ui().classList.remove('pick'); clearTimeout(this._t); this._t=0; clearTimeout(this._cyc); this._cyc=0; this.active=false; this._opening=false; this.ui().classList.remove('opening'); const inp=this.inp(); if(inp&&document.activeElement===inp) inp.blur();
     document.body.classList.remove('shed'); V3.shedHide(); V3.shedWant([]); V3.shedLook({}); Sound.drone(null); dirty=true; this.model=null;
     if(V3.active) V3.status(); else defaultStatus(); const r=this.ret; this.ret=null; if(go) go(); else if(r) r(); },
   /* Your railway: the Trains & timetables card; its Back (or Close) opens the shed again on this tab and engine, Back from there
      going where this shed's Back went */
   railway(){ const k=this.cur, t=this.tab, r=this.ret; this.close(()=>{ trainsShed=()=>{ if(!this.open(k,r,{tab:t})||!this.active) return; if(this.tab!==t) this.setTab(t); }; openTrains(); }); },
   /* the top bar's buttons, left to right (the remote's topIdx) */
-  TOP:['shedRail','shedList','shedBack'],
+  get TOP(){ return this.pickFor?['shedBack']:['shedRail','shedList','shedBack']; },   /* (choosing for a sandbox line: Back only) */
+  pickFor:null,
   topGo(i){ const id=this.TOP[i]; if(id==='shedRail') this.railway(); else if(id==='shedList') this.listView(); else this.close(); },
   /* List view: today's "Choose a train" card, remembered for next time */
   listView(){ trainListOnce=true; const t=this.tab; this.close(()=>buyTrain(undefined,t)); },
@@ -28144,6 +28150,9 @@ const Shed={
       return [{label:EDITION==='web'?'How to get it':`${pack?'See the Heritage Collection':'See Train Masters Pro'}${it.cost&&/\d/.test(it.cost)?` · ${it.cost}`:''}`,real:EDITION!=='web',
         fn:()=>pack?openHeritageCard(null,undefined,back):openUpsell(back)}]; }
     const k=it.type, ty=TRAIN_TYPES[k], f=this.fleet(k);
+    if(this.pickFor&&!typeLocked(k)&&(this.tab===0||!this.tabbed())){ const P=this.pickFor;   /* choosing a train for a sandbox line (AutoNet chooser) */
+      return !!ty.goods===!!P.goods?[{label:'Run it on this line',detail:P.line,fn:()=>{ this.pickFor=null; this.ret=null; this.close(()=>P.fn(k)); }}]
+        :[{label:P.goods?'Carries passengers, not goods':'Carries goods, not passengers',detail:`${P.line} is a ${P.goods?'goods':'passenger'} line`,disabled:true}]; }
     if(this.tab===0||!this.tabbed()){
       if(!typeLocked(k)){ const c=price(ty.cost), poor=money()&&ty.cost>rail.money;
         A.push({label:`Buy one${c?` (${c})`:''}`,detail:poor?'Not enough money yet':'Choose its stops: it joins your fleet',disabled:poor,fn:()=>{
