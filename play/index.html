@@ -3103,7 +3103,8 @@ function openWelcome(){
     ? 'Build a little railway and watch it come to life.<br><br><b>Back</b> (or <b>☰ Menu</b>) opens the toolbar and closes things · <b>Arrows</b> move around · <b>OK</b> builds or picks · <b>▶❚❚</b> switches tool · <b>☰ Game</b> (top) has New map, Save and Settings'
     : touchUI ? 'Build a little railway and watch it come to life.<br><br><b>Tap</b> to build or pick · <b>drag</b> to move the map · <b>pinch</b> to zoom · the <b>buttons along the bottom</b> choose your tool · <b>☰ Menu</b> (top) has New map, Save and Settings'
     : 'Build a little railway and watch it come to life.<br><br><b>Click</b> or <b>OK/Enter</b> builds or picks · <b>Arrows</b> move around · <b>Esc / Menu</b> opens the toolbar and closes things · <b>P</b> switches tool · <b>☰ Game</b> (top) has New map, Save and Settings';
-  openModal({title:'Welcome to Train Masters',text:remote,foot:EDITION==='web'?`Free in your browser · also on Fire TV and Fire tablets: ${GETIT_LINK}`:'',items:[{label:'Next: how to play',fn:openHowTo}],onCancel:()=>{ settings.welcomed=true; saveSettings(); }});
+  const gift=Gift.untold()?`<br><br>🎁 <b>A gift to start you off:</b> the <b>${TRAIN_TYPES[Gift.type()].name}</b>, one of the famous engines from the store, is yours to keep. Find it on Choose a train.`:''; if(gift) Gift.tell();
+  openModal({title:'Welcome to Train Masters',text:remote+gift,foot:EDITION==='web'?`Free in your browser · also on Fire TV and Fire tablets: ${GETIT_LINK}`:'',items:[{label:'Next: how to play',fn:openHowTo}],onCancel:()=>{ settings.welcomed=true; saveSettings(); }});
 }
 function openHowTo(){
   openModal({title:'How to play',text:'<b>1.</b> Lay track between two towns, or let <b>Auto lay</b> plan it for you.<br><b>2.</b> Put a station at each town.<br><b>3.</b> Buy a train and choose its stops.<br><b>4.</b> Passengers and goods pay fares: spend them on more lines, signals and passing loops.<br><br>Prefer to just play with trains? Turn <b>Money</b> off in Settings for free building.',
@@ -5615,13 +5616,13 @@ function trainItems(tab,card){
     for(const g of GROUPS){ const list=shown(g).filter(([k])=>!typeLocked(k)); if(!list.length) continue; sec(g);
       for(const [k,ty] of list){ const n=ty.consist.length-ty.consist.filter(NOT_PAY).length;
         items.push({type:k,label:ty.name,cost:price(ty.cost),disabled:money()&&ty.cost>rail.money,fn:()=>pickStops({type:k},[]),
-          detail:`${ty.era} · ${tabbed&&ENGINE_SKUS[k]?'Bought in the store · ':''}${ty.heritage?'Heritage Collection · ':''}${ty.desc} · ${ty.unit||`${n} ${ty.goods?'wagons':'coaches'}`} · ${Math.round(ty.speed*20)} mph${money()?` · ${fmt(ty.run)}/hr to run`:''}`}); } }
+          detail:`${ty.era} · ${tabbed&&ENGINE_SKUS[k]?(Gift.owns(k)?'🎁 A gift to you · ':'Bought in the store · '):''}${ty.heritage?'Heritage Collection · ':''}${ty.desc} · ${ty.unit||`${n} ${ty.goods?'wagons':'coaches'}`} · ${Math.round(ty.speed*20)} mph${money()?` · ${fmt(ty.run)}/hr to run`:''}`}); } }
   } else {
     const cost=sku=>web?'On Fire TV / Android':EngineStore.price(sku)||'Buy';
     const row=(k,ty,g,sku,owned,fn)=>({type:k,label:ty.name,detail:`${g} · ${ty.era} · ${ty.desc}`,...(owned?{owned:true,disabled:true,cost:'Owned'}:{real:true,cost:cost(sku),fn})});
     const famous=[], her=[];
     for(const g of GROUPS) for(const [k,ty] of shown(g)){
-      if(ENGINE_SKUS[k]) famous.push(row(k,ty,g,ENGINE_SKUS[k].sku,!engineLocked(k),(m,j)=>openEngineCard(k,j)));
+      if(ENGINE_SKUS[k]){ const r=row(k,ty,g,ENGINE_SKUS[k].sku,!engineLocked(k),(m,j)=>openEngineCard(k,j)); if(Gift.owns(k)&&!EngineStore.owns(ENGINE_SKUS[k].sku)) r.detail='🎁 A gift to you · '+r.detail; famous.push(r); }
       else if((ty.pro||ty.heritage)&&!heritageOwned()) her.push(row(k,ty,g,HERITAGE_SKUS[k]||HERITAGE_SKU,!heritageLocked(k),(m,j)=>openHeritageCard(k,j))); }
     const fresh=newestFirst(famous.filter(r=>isNewItem(ENGINE_SKUS[r.type])),r=>ENGINE_SKUS[r.type],r=>r.type), rest=famous.filter(r=>!fresh.includes(r));
     for(const r of fresh) r.label+=NEW_TAG;
@@ -9874,8 +9875,29 @@ function heritageLocked(k){ const ty=TRAIN_TYPES[k]; return !!ty&&!!(ty.pro||ty.
 function allSkus(){ return [PRO_SKU,HERITAGE_SKU,...Object.values(HERITAGE_SKUS),...Object.values(ENGINE_SKUS).filter(e=>!e.soon).map(e=>e.sku),...ENGINE_PACKS.filter(p=>!p.soon).map(packSku)]; }
 function engineForSku(sku){ return Object.keys(ENGINE_SKUS).find(k=>ENGINE_SKUS[k].sku===sku)||Object.keys(HERITAGE_SKUS).find(k=>HERITAGE_SKUS[k]===sku)||null; }
 /* true when this player cannot buy more of a train type: Heritage without Pro or the pack, or a store engine not bought */
+/* The gift engine (Peter, 29 Nov 2026: "on first install the player gets a single premium train to show case how much
+   better the premium trains are. That one train is then marked as not available to the player to buy as they already
+   own it"). The GWR King, for everyone (new installs, and players who already have the game, with the update), the web
+   demo too; not the Pro browser copy (everything is unlocked there). It is saved as tm-gift, so changing GIFT_ENGINE later
+   never takes a gift away. tm-gift-told: the player has been told (on the welcome card, or the gift card). Test browsers
+   get no gift unless ?gift is in the URL (or a gift is already saved), so the other tests see the shop as before. */
+const GIFT_ENGINE='king';
+const Gift={ _k:undefined,
+  type(){ if(this._k===undefined){ let v=null; try{ v=localStorage.getItem('tm-gift'); }catch(_){} this._k=v&&TRAIN_TYPES[v]&&ENGINE_SKUS[v]?v:null; } return this._k; },
+  owns(k){ return EDITION!=='pro'&&!!k&&this.type()===k; },
+  grant(){ if(EDITION==='pro'||this.type()) return false; if(navigator.webdriver&&!/[?&]gift/.test(location.search)) return false;
+    try{ localStorage.setItem('tm-gift',GIFT_ENGINE); }catch(_){} this._k=GIFT_ENGINE; return true; },
+  told(){ try{ return localStorage.getItem('tm-gift-told')==='1'; }catch(_){ return true; } },
+  tell(){ try{ localStorage.setItem('tm-gift-told','1'); }catch(_){} },
+  untold(){ return EDITION!=='pro'&&!!this.type()&&!this.told(); }
+};
+/* the gift card, once, for a player who was welcomed before the gift came (the welcome card tells new players) */
+function openGiftCard(){ const k=Gift.type(); if(!k) return; Gift.tell(); const ty=TRAIN_TYPES[k];
+  try{ Sound.fanfare(); }catch(_){}
+  openModal({title:'🎁 A gift for you',text:`The <b>${ty.name}</b>, one of the famous engines from the store, is yours to keep on every railway: a thank-you for playing.<br><br>${ty.era} · ${ty.desc}`,
+    items:[{label:'See it in the Heritage shed',detail:'Walk round it, and hear its whistle',fn:()=>{ if(!Shed.open(k,null,{tab:0})) toast(`The ${ty.short||ty.name} is on Choose a train`); }},{label:'Lovely, thank you'}]}); }
 function typeLocked(k){ const ty=TRAIN_TYPES[k]; if(!ty) return false; if(heritageLocked(k)) return true; return engineLocked(k); }
-function engineLocked(k){ const e=ENGINE_SKUS[k]; return !!e&&!EngineStore.owns(e.sku)&&!packOwns(k); }   /* (bought on its own, or in a pack: PK1) */
+function engineLocked(k){ const e=ENGINE_SKUS[k]; return !!e&&!EngineStore.owns(e.sku)&&!packOwns(k)&&!Gift.owns(k); }   /* (or the gift engine) */   /* (bought on its own, or in a pack: PK1) */
 ENGINE_SKUS.rocket={sku:'trainmasters.engine.rocket'};   /* Rocket (E2, 21 Nov 2026): its Amazon item is approved, so it is on sale */
 ENGINE_SKUS.pr={sku:'trainmasters.engine.pr'};   /* Princess Royal (23 Nov 2026): not on sale until its store items exist */
 ENGINE_SKUS.king={sku:'trainmasters.engine.king'};   /* GWR King (23 Nov 2026): not on sale until its store items exist */
@@ -11643,7 +11665,9 @@ function build(seed){
     window.__tm={world:w,ms,rail:()=>rail,auto:()=>autoRun,modal:()=>modal,trains:()=>trains,sim,settings,crews:()=>crews,api:{buildDepot,openEngineers,sendCrew,worstSections,buildStation,placePiece,trackRoute,spawnTrain,finishTrain,loopPlan,buildLoop}};
     $('loading').classList.add('hide');
     try{ Shed.prewarm(); }catch(_){}   /* (the Heritage shed's room and first engine, built in idle time) */
+    Gift.grant();   /* the gift engine, once per player */
     if(!loaded&&!settings.welcomed&&(!navigator.webdriver||/[?&]welcome/.test(location.search))) openWelcome();   /* first run only; test browsers opt in */
+    else if(Gift.untold()&&!modal&&settings.welcomed) openGiftCard();   /* already welcomed before the gift came: tell them once */
     Guide.maybeStart(true,!!loaded);   /* the guided first railway (TF6): brand-new players only (or carrying on); it waits behind the welcome card */
     dirty=true;
     Recorder.reset();
@@ -28205,11 +28229,11 @@ const Shed={
       C.innerHTML=`<div class="shhead"><div class="shname">${e(P.name)} pack</div><div class="shmeta">${I.types.length} engines · ${e(P.blurb)}</div></div>${list}<div class="shfacts">${lines.map(l=>`<span class="pkl">${e(l)}</span>`).join('')}</div>${room}${acts}${hint}`; return; }
     if(!it.type){ C.className='shcard'+(it.real?' room':''); C.innerHTML=`<div class="shname">${it.label}</div>${it.detail?`<p class="shblurb">${it.detail}</p>`:''}${it.real?`<div class="shnot shroom">🛍️ Bought with real money through ${EDITION==='web'?'the Fire TV and Android versions':storeLabel()}. Your game money is not used.</div>`:''}${acts}${hint}`; return; }
     const k=it.type, ty=TRAIN_TYPES[k], i=this.info(), r=this.rep(k), store=this.tabbed()&&this.tab===1;
-    const tags=[ty.era, ty.group, ty.heritage||ty.pro?'Heritage Collection':ENGINE_SKUS[k]?(typeLocked(k)?'From the store':'Bought in the store'):''].filter(Boolean).join(' · ');
+    const tags=[ty.era, ty.group, ty.heritage||ty.pro?'Heritage Collection':ENGINE_SKUS[k]?(typeLocked(k)?'From the store':Gift.owns(k)?'🎁 A gift to you':'Bought in the store'):''].filter(Boolean).join(' · ');
     const n=ty.consist.length-ty.consist.filter(NOT_PAY).length;
     const facts=[`${Math.round(ty.speed*20)} mph`, ty.unit||`${n} ${ty.goods?'wagons':'coaches'}`, !store&&money()?`${fmt(ty.cost)} to buy`:'', !store&&money()?`${fmt(ty.run)}/hr to run`:''].filter(Boolean).map(x=>`<span>${x}</span>`).join('');
     const pr=this.price(k), own=i.owned&&!store?`<div class="shown">🚂 In your fleet: <b>“${this.esc(r.name)}”</b>${i.n>1?` and ${i.n-1} more`:''}</div>`
-      :it.owned?`<div class="shown">✓ Yours: it is on Your engines, bought with game money like any other</div>`
+      :it.owned?`<div class="shown">${Gift.owns(k)?'🎁 A gift, yours to keep: it is on Your engines, bought with game money like any other':'✓ Yours: it is on Your engines, bought with game money like any other'}</div>`
       :i.locked?`<div class="shnot shroom">${EDITION==='web'?'🛍️ In the works showroom: it is in the Fire TV version':`🛍️ In the works showroom${pr?` · <b>${this.esc(pr)}</b> real money`:''} · ${this.esc(storeShort())}`}</div>`:'';
     C.className='shcard'+(i.owned?'':' not')+(i.locked?' room':'');
     const PK=i.locked&&!it.owned&&EDITION!=='web'?packOf(k):null, PI=PK&&packsShown().includes(PK)&&this.nTabs()>2?packInfo(PK):null;
