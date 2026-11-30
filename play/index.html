@@ -3150,8 +3150,9 @@ function* findPathIter(s,t,forbid,planned=null,o=null){
   const tx=cX(t), ty=cY(t), hp=new Heap(N*S), rv=rivalMask();
   const ride=o&&o.ride, crossX=o&&o.crossCost!=null?o.crossCost:6, rideX=o&&o.rideCost!=null?o.rideCost:0.8, juncX=o&&o.juncCost!=null?o.juncCost:3;
   const dryE=o&&o.dryEnd||0;
+  const zigE=o&&o.zigEnd||0, sx=cX(s), sy=cY(s), nearEnd=c=>Math.min(Math.max(Math.abs(cX(c)-sx),Math.abs(cY(c)-sy)),Math.max(Math.abs(cX(c)-cX(t)),Math.abs(cY(c)-cY(t))))<=zigE;   /* o.zigEnd: no staircase this close to s or t (straight track out of a station, room for a second platform) */
   const rides=c=>!!(ride&&planned&&planned[c]&&ride[c]);
-  const jOK=c=>bitCount(planned[c])===2&&!catOf(c)&&!(o.nojunc&&o.nojunc[c]);
+  const jOK=c=>(zig?planned[c]===5||planned[c]===10:bitCount(planned[c])===2)&&!catOf(c)&&!(o.nojunc&&o.nojunc[c]);   /* (with diagonals, a junction only on a straight piece: never in a staircase) */
   const axOK=(ax,bit)=>!ax||!!(ax&bit);
   const step=(a,b,bit=dirBit(a,b))=>{
     if(w.sea[b]||(forbid&&forbid[b]&&!(o&&(forbid[b]===s+1||forbid[b]===t+1)))||(rail.depots.length&&depotAt(b))||decorAt(b)||world.indAt[b]>=0||(rv&&rv[b]))return Infinity;
@@ -3184,7 +3185,7 @@ function* findPathIter(s,t,forbid,planned=null,o=null){
     const m=planned?planned[c]:0, onR=c!==s&&rides(c), along=onR&&!!(m&OPP[BD[d]]);   /* on a shared line: came along it, or joined it here */
     for(const nd of [d,(d+1)&3,(d+3)&3]){
       const turning=nd!==d, bit=BD[nd], left=nd===((d+3)&3); let rideOn=false;
-      const zigOK=zig&&turning&&r0>RM&&(left?r0===RM+2:r0===RM+1);   /* the next step of a staircase: the turn the other way */
+      const zigOK=zig&&turning&&r0>RM&&(left?r0===RM+2:r0===RM+1)&&!(zigE&&nearEnd(c));   /* the next step of a staircase: the turn the other way */
       if(c===s&&o){
         if(m){ if(m&bit) rideOn=true; else if(!o.thruS||bitCount(m)!==1||((m|bit)!==5&&(m|bit)!==10)) continue; }   /* a shared station: along its track, or straight out of its free end */
         else if(!axOK(o.axS,bit)) continue;
@@ -4105,7 +4106,7 @@ function diagLinked(c,a,b,R){   /* corner c (arms a, b): is the tile across b th
   return R.bits[n]===(OPP[b]|OPP[a])&&R.kind[n]===GROUND; }
 function diagShape(c,R){   /* 0 square / {a,b,la,lb}: a corner tile's two arms and whether each side is linked */
   if(DIAG.off||!R) return 0; const m=R.bits[c]; if(bitCount(m)!==2||m===5||m===10||R.kind[c]!==GROUND) return 0;
-  if(typeof stationAt==='function'&&R===rail&&stationAt(c)) return 0;
+  if(R===rail&&rail.stations&&stationAt(c)) return 0;   /* (rail.stations: the rival's 2D drawing swaps in its own grids, with no stations) */
   const [a,b]=I_BIT.filter(x=>m&x), la=diagLinked(c,b,a,R), lb=diagLinked(c,a,b,R);
   return la||lb?{a,b,la,lb}:0; }
 /* the points of a corner tile's shape from arm i to arm o, excluding the start (like tileCurve), N of them; 0 if square */
@@ -4116,7 +4117,7 @@ function diagShape(c,R){   /* 0 square / {a,b,la,lb}: a corner tile's two arms a
    two ends meet at 26° and the tightest radius is about 0.74 of a tile, against 0.26 with the turn squeezed into one tile
    (a plain corner: 0.5). No lead on a station tile, a structure, or a straight between two diagonal ends. */
 function easedEnd(c,u,R){ if(c<0||c>=world.N) return false; const S=diagShape(c,R); if(!S||(S.la&&S.lb)) return false; return (S.la?S.b:S.a)===u; }
-function leadOK(c,x,R){ const m=R.bits[c]; if((m!==5&&m!==10)||!(m&x)||R.kind[c]!==GROUND||DIAG.noLead) return false; if(R===rail&&stationAt(c)) return false;
+function leadOK(c,x,R){ const m=R.bits[c]; if((m!==5&&m!==10)||!(m&x)||R.kind[c]!==GROUND||DIAG.noLead) return false; if(R===rail&&rail.stations&&stationAt(c)) return false;
   return easedEnd(nb(c,x),OPP[x],R)&&!easedEnd(nb(c,OPP[x]),x,R); }
 const LEAD_A=26*Math.PI/180;
 function diagEnd(c,x,R){   /* {T:[x,y] out of c through arm x, f} or null (a plain square end) */
@@ -4756,6 +4757,10 @@ const AutoNet={
   PLACE_WALK:true,  /* routeProblem also measures the walk between the places (see there) */
   END_DRY:4,     /* a new station keeps river and lake crossings on its line at least this many tiles away (see plan: wetEnd) */
   FAR_END:9,     // ...and more than this many tiles (a long train and a bit) from the shared line's other end
+  noDiag:true,   /* RP1e (30 Nov 2026): diagonal networks measured worse (fewer passing loops and second platforms, ~6% fewer trips an hour on the study maps: autonet_reach, autonet_build), so off until AutoNet keeps room for them; tests/diag_autonet.py turns it on */
+  LOOP_ROOM_MIN:28,   // RP1e: a diagonal route this long (tiles) must keep a straight stretch with room for a passing loop (loopRoom)
+  loopRoom(p){ const need=loopLenFor(5)+2; let run=1; for(let i=5;i<p.length-5;i++){ run=dirBit(p[i-1],p[i])===dirBit(p[i],p[i+1])?run+1:1; if(run>=need) return true; } return false; },
+  ZIG_END:8,     // RP1e: no diagonal staircase within this many tiles of a line's stations: straight track out of them, with room for a second platform
   THROAT:10,     // lines into a shared station join within this many tiles of it (a short shared stretch: no long single-track bottleneck)
   SITE_LINES:2,  // most lines one station serves (one platform). 22 Nov 2026: 2, was 3 (queue study: waiting 52% -> 31%, trips an hour +51%)
   /* 22 Nov 2026 (lines walled places off, tests/autonet_reach.py): the last-resort links (a goods link that failed, a group
@@ -4869,7 +4874,11 @@ const AutoNet={
            junction, and trains for the shared station could wait on it while it waits for them */
         for(let i=0;i<p.length;i++){ const c=p[i]; if(Math.max(Math.abs(cX(c)-cX(e)),Math.abs(cY(c)-cY(e)))>R||p.length-1-i<=this.FAR_END||planned[c]===15||useBy[c].some(M=>M.a.anchor!==e&&M.b.anchor!==e)) break; ride[c]=1; if(e===b) join[c]=1; } }   /* only track every user of which goes to e */
       const fa=this.flatAxes(a)&(relA?this.sideAxes(a,planned):31), fb=this.flatAxes(b)&(relB?this.sideAxes(b,planned):31), thru=(c,f)=>!!(f&((planned[c]&10)?16:32));
-      const p=await this.findPathA(gen,a,b,forbid,planned,{ride,join,nojunc,nocross:nc,crossCost:this.CROSS,axS:A?0:fa&15,axT:B?0:fb&15,thruS:!!A&&thru(a,fa),thruT:!!B&&thru(b,fb),dryEnd:this.END_DRY});
+      const po={ride,join,nojunc,nocross:nc,crossCost:this.CROSS,diag:!this.noDiag,zigEnd:this.ZIG_END,axS:A?0:fa&15,axT:B?0:fb&15,thruS:!!A&&thru(a,fa),thruT:!!B&&thru(b,fb),dryEnd:this.END_DRY};
+      let p=await this.findPathA(gen,a,b,forbid,planned,po);
+      /* RP1e (30 Nov 2026, tests/autonet_build.py): diagonals use up straight track, and a line needs a straight stretch for a
+         passing loop or it gets one train; a long line with no such stretch is planned the square way instead */
+      if(p&&po.diag&&p.length>=this.LOOP_ROOM_MIN&&!this.loopRoom(p)) p=await this.findPathA(gen,a,b,forbid,planned,{...po,diag:false});
       /* 20 Nov 2026 (tests/loop_fit.py, with the passenger tree planned first): the new line's own other station must be more
          than FAR_END tiles from where it joins a shared line too, or its trains, always on the shared track, starve the
          other line's trains (a short goods line running nearly all along a passenger line into the same station). It was
@@ -9913,7 +9922,7 @@ function drawRival2D(x0,y0,x1,y1,now){
   const L=rivalLiv();
   if(list.length){
     ctx.save(); ctx.lineCap='round'; ctx.lineJoin='round'; ctx.beginPath(); for(const c of list) if(RV.kind[c]!==TUNNEL) railGeom(c,RV.bits[c],ctx,null); ctx.strokeStyle=L.body; ctx.globalAlpha=0.55; ctx.lineWidth=T*0.62*TRACK_K; ctx.stroke(); ctx.restore();
-    const saved=rail; rail={bits:RV.bits,kind:RV.kind,clear:RV.clear}; try{ drawRailTiles(list); } finally { rail=saved; }
+    const saved=rail; rail={bits:RV.bits,kind:RV.kind,clear:RV.clear,stations:[]}; try{ drawRailTiles(list); } finally { rail=saved; }
   }
   // survey pegs for the line being built
   const B=RV.building; if(B){ ctx.fillStyle=L.lining; for(let i=B.built;i<B.tiles.length;i+=2){ const c=B.tiles[i], X=cX(c), Y=cY(c); if(X<x0||X>x1||Y<y0||Y>y1) continue; ctx.beginPath(); ctx.arc((X+0.5)*T,(Y+0.5)*T,T*0.07,0,Math.PI*2); ctx.fill(); } }
