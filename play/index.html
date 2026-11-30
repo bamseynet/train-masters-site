@@ -3150,6 +3150,7 @@ function* findPathIter(s,t,forbid,planned=null,o=null){
   const tx=cX(t), ty=cY(t), hp=new Heap(N*S), rv=rivalMask();
   const ride=o&&o.ride, crossX=o&&o.crossCost!=null?o.crossCost:6, rideX=o&&o.rideCost!=null?o.rideCost:0.8, juncX=o&&o.juncCost!=null?o.juncCost:3;
   const dryE=o&&o.dryEnd||0;
+  const wetBy=c=>{ for(const d of [1,2,4,8]){ const n=nb(c,d); if(n>=0&&n<N&&(w.river[n]||w.lake[n])) return true; } return false; };   /* no staircase step on a river bank: bank tiles stay straight for the bridge's bank spans (tests/wide_bridges.py) */
   const zigE=o&&o.zigEnd||0, sx=cX(s), sy=cY(s), nearEnd=c=>Math.min(Math.max(Math.abs(cX(c)-sx),Math.abs(cY(c)-sy)),Math.max(Math.abs(cX(c)-cX(t)),Math.abs(cY(c)-cY(t))))<=zigE;   /* o.zigEnd: no staircase this close to s or t (straight track out of a station, room for a second platform) */
   const rides=c=>!!(ride&&planned&&planned[c]&&ride[c]);
   const jOK=c=>(zig?planned[c]===5||planned[c]===10:bitCount(planned[c])===2)&&!catOf(c)&&!(o.nojunc&&o.nojunc[c]);   /* (with diagonals, a junction only on a straight piece: never in a staircase) */
@@ -3185,7 +3186,7 @@ function* findPathIter(s,t,forbid,planned=null,o=null){
     const m=planned?planned[c]:0, onR=c!==s&&rides(c), along=onR&&!!(m&OPP[BD[d]]);   /* on a shared line: came along it, or joined it here */
     for(const nd of [d,(d+1)&3,(d+3)&3]){
       const turning=nd!==d, bit=BD[nd], left=nd===((d+3)&3); let rideOn=false;
-      const zigOK=zig&&turning&&r0>RM&&(left?r0===RM+2:r0===RM+1)&&!(zigE&&nearEnd(c));   /* the next step of a staircase: the turn the other way */
+      const zigOK=zig&&turning&&r0>RM&&(left?r0===RM+2:r0===RM+1)&&!(zigE&&nearEnd(c))&&!wetBy(c);   /* the next step of a staircase: the turn the other way */
       if(c===s&&o){
         if(m){ if(m&bit) rideOn=true; else if(!o.thruS||bitCount(m)!==1||((m|bit)!==5&&(m|bit)!==10)) continue; }   /* a shared station: along its track, or straight out of its free end */
         else if(!axOK(o.axS,bit)) continue;
@@ -9747,7 +9748,7 @@ function rivalInit(R,saved){
   if(saved){ RV=R.rival=Object.assign({},saved,{bits:new Uint8Array(N),kind:new Uint8Array(N),clear:new Uint8Array(N),ver:1});
     for(let i=0;i+2<(saved.t||[]).length;i+=3){ RV.bits[saved.t[i]]=saved.t[i+1]; RV.kind[saved.t[i]]=saved.t[i+2]; }
     RV.name=({'Royal Mail Lines':'Severn Vale Railway','Union Pacific & Shire':'Pennine & Shire Railway'})[RV.name]||RV.name;
-    delete RV.t; for(const L of RV.lines) if(L.built>=L.tiles.length) L.P=buildPath(L.tiles,null);   /* (the rival: square for now; diagonals in phase 3) */
+    delete RV.t; for(const L of RV.lines) if(L.built>=L.tiles.length) L.P=buildPath(L.tiles,RV);   /* (RP1e: the rival's own grids give its diagonals) */
     return; }
   const r=mulberry32(hashStr('rival'+state.seed)());
   const used=R.company&&R.company.livery, livs=LIVERIES.filter(l=>l.id!==used&&l.id!=='black'&&l.id!=='green');
@@ -9809,7 +9810,7 @@ function rivalPlan(){
   for(const p of pairs.slice(0,6)){
     const s=rivalEnd(p.a,p.b,forbid), t=rivalEnd(p.b,p.a,forbid); if(s<0||t<0) continue;
     const fb=forbid.slice(); for(let c=0;c<world.N;c++) if(cross[c]) fb[c]=0;
-    const path=findPath(s,t,fb,cross,{crossCost:RV_CROSS}); if(!path||path.length<10) continue;
+    const path=findPath(s,t,fb,cross,{crossCost:RV_CROSS,diag:true,zigEnd:3});   /* RP1e (Peter, 30 Nov 2026): the rival builds diagonals too, straight out of its stations */ if(!path||path.length<10) continue;
     const tiles=path.map(q=>typeof q==='number'?q:q.c);
     if(tiles.some((c,i)=>i>0&&!dirBit(tiles[i-1],c))) continue;
     if(!rvEndsDry(tiles)) continue;   /* a bridge too close to one of its stations */
@@ -9836,7 +9837,7 @@ function rivalTick(mins){
       const cost=k===BRIDGE&&!world.river[c]?tileCost(c,GROUND)+BANK_EXTRA:tileCost(c,k); RV.money-=cost; B.cost+=cost; B.built++; B.next+=k===GROUND?4:9; RV.ver++;
     }
     if(B.built>=B.tiles.length){
-      B.P=buildPath(B.tiles,null); B.train={s:0,dir:1,state:'dwell',until:sim.time+3,v:0}; RV.lines.push(B); RV.building=null; RV.nextAt=sim.time+360+Math.random()*480; RV.ver++;
+      B.P=buildPath(B.tiles,RV); B.train={s:0,dir:1,state:'dwell',until:sim.time+3,v:0}; RV.lines.push(B); RV.building=null; RV.nextAt=sim.time+360+Math.random()*480; RV.ver++;
       toast(`🚂 ${RV.name} opened ${B.nameA} – ${B.nameB}`); Sound.bell();
       // did it beat the player to a link contract?
       if(rail.contracts){ const k=rail.contracts.find(k=>k.kind==='link'&&((k.a===B.a&&k.b===B.b)||(k.a===B.b&&k.b===B.a)));
@@ -9921,7 +9922,7 @@ function drawRival2D(x0,y0,x1,y1,now){
   const T=TS, list=[]; for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){ const c=y*world.W+x; if(RV.bits[c]) list.push(c); }
   const L=rivalLiv();
   if(list.length){
-    ctx.save(); ctx.lineCap='round'; ctx.lineJoin='round'; ctx.beginPath(); for(const c of list) if(RV.kind[c]!==TUNNEL) railGeom(c,RV.bits[c],ctx,null); ctx.strokeStyle=L.body; ctx.globalAlpha=0.55; ctx.lineWidth=T*0.62*TRACK_K; ctx.stroke(); ctx.restore();
+    ctx.save(); ctx.lineCap='round'; ctx.lineJoin='round'; ctx.beginPath(); for(const c of list) if(RV.kind[c]!==TUNNEL) railGeom(c,RV.bits[c],ctx,RV); ctx.strokeStyle=L.body; ctx.globalAlpha=0.55; ctx.lineWidth=T*0.62*TRACK_K; ctx.stroke(); ctx.restore();
     const saved=rail; rail={bits:RV.bits,kind:RV.kind,clear:RV.clear,stations:[]}; try{ drawRailTiles(list); } finally { rail=saved; }
   }
   // survey pegs for the line being built
@@ -27473,10 +27474,13 @@ void main(){ gl_FragColor=texture2D(map,vUv);
   /* 11 Nov 2026: a curve is built along the curve itself (the path the trains take), following the ground. Two straight
      half-tile arms overlapped at different heights on steep hillsides, so the track (and the train on it) jumped. */
   function rvCurve(G,c,arms,bal,sl,rl){
-    const x=cX(c)+0.5, z=cY(c)+0.5, E=b=>[x+(b===2?0.5:b===8?-0.5:0), z+(b===4?0.5:b===1?-0.5:0)], e0=E(arms[0]), e1=E(arms[1]), N=8, P=[];
-    for(let i=0;i<=N;i++){ const t=i/N, u=1-t, px=u*u*e0[0]+2*u*t*x+t*t*e1[0], pz=u*u*e0[1]+2*u*t*z+t*t*e1[1];
-      const tx=2*u*(x-e0[0])+2*t*(e1[0]-x), tz=2*u*(z-e0[1])+2*t*(e1[1]-z), l=Math.hypot(tx,tz)||1;
-      P.push({x:px,z:pz,y:rvYt(c,px,pz),wx:-tz/l,wz:tx/l}); }
+    const x=cX(c)+0.5, z=cY(c)+0.5, E=b=>[x+(b===2?0.5:b===8?-0.5:0), z+(b===4?0.5:b===1?-0.5:0)], e0=E(arms[0]), e1=E(arms[1]), P=[];
+    /* RP1e: a diagonal's chord, eased end or lead-in follows the same shape as its trains (diagPts); else a quarter curve */
+    const D=diagPts(c,arms[0],arms[1],RV,8), Q=D?[e0,...D.map(p=>[p.x/TS,p.y/TS])]:[];
+    if(!D) for(let i=0;i<=8;i++){ const t=i/8, u=1-t; Q.push([u*u*e0[0]+2*u*t*x+t*t*e1[0], u*u*e0[1]+2*u*t*z+t*t*e1[1]]); }
+    const N=Q.length-1;
+    for(let i=0;i<=N;i++){ const a=Q[Math.max(0,i-1)], b=Q[Math.min(N,i+1)], tx=b[0]-a[0], tz=b[1]-a[1], l=Math.hypot(tx,tz)||1;
+      P.push({x:Q[i][0],z:Q[i][1],y:rvYt(c,Q[i][0],Q[i][1]),wx:-tz/l,wz:tx/l}); }
     if(RV.kind[c]===GROUND&&NHv&&NHv.F[c]) embank(G,P,0.25,0.05,0,0,rvEmbCont(c));
     const off=(p,w,dy)=>[p.x+p.wx*w,p.y+dy,p.z+p.wz*w];
     for(let i=0;i<N;i++){ const A=P[i], B=P[i+1];
@@ -27509,7 +27513,7 @@ void main(){ gl_FragColor=texture2D(map,vUv);
         const x=cX(c)+0.5, z=cY(c)+0.5, k=RV.kind[c];
         /* 9 Nov 2026 (Peter: "disconnected and half buried in the hillside"): each half-tile arm is two sloped strips that follow
            the ground, centre -> middle -> edge, meeting the next tile at the same height, instead of flat boxes at the centre height */
-        { const arms=I_BIT.filter(b=>m&b); if(arms.length===2&&m!==5&&m!==10&&!rvStruct(c)){ rvCurve(G,c,arms,bal,sl,rl); continue; } }
+        { const arms=I_BIT.filter(b=>m&b); if(arms.length===2&&!rvStruct(c)&&(m!==5&&m!==10||diagPts(c,arms[0],arms[1],RV,2))){ rvCurve(G,c,arms,bal,sl,rl); continue; } }
         for(const b of I_BIT){ if(!(m&b)) continue; const ux=b===2?1:b===8?-1:0, uz=b===4?1:b===1?-1:0;
           const pts=[[x,rvYt(c,x,z),z]]; for(const f of [0.25,0.5]){ const px=x+ux*f, pz=z+uz*f; pts.push([px,rvYt(c,px,pz),pz]); }
           if(k===GROUND&&NHv.F[c]) embank(G,pts.map(q=>({x:q[0],y:q[1],z:q[2]})),0.25,0.05,0,0,rvEmbCont(c));   /* raised approach to a bridge */
