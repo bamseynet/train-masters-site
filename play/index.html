@@ -1373,7 +1373,7 @@ let autoRun=null;
 let modal=null;
 let shakeAt=-1; const combo={n:0,t:0};
 
-function newRail(N){ return {bits:new Uint8Array(N), kind:new Uint8Array(N), cost:new Float32Array(N), clear:new Uint8Array(N), money:START_FUNDS, stations:[], nextStation:1, signals:{}, held:{}, decor:[], wear:new Float32Array(N), works:new Uint8Array(N), depots:[], nextDepot:1, autoRepair:true}; }
+function newRail(N){ return {bits:new Uint8Array(N), kind:new Uint8Array(N), cost:new Float32Array(N), clear:new Uint8Array(N), money:START_FUNDS, stations:[], nextStation:1, signals:{}, held:{}, pts:{}, decor:[], wear:new Float32Array(N), works:new Uint8Array(N), depots:[], nextDepot:1, autoRepair:true}; }
 const cIdx=(x,y)=>y*world.W+x;
 const cX=c=>c%world.W, cY=c=>(c/world.W)|0;
 function dirBit(a,b){ const W=world.W, d=b-a; if(d===-W)return 1; if(d===1&&cY(a)===cY(b))return 2; if(d===W)return 4; if(d===-1&&cY(a)===cY(b))return 8; return 0; }
@@ -1636,7 +1636,7 @@ function scheduleSave(){ clearTimeout(saveTimer); saveTimer=setTimeout(saveNow,5
 function saveNow(){ if(!rail||!world||Editor.active||(typeof Replay!=='undefined'&&Replay.active))return; clearTimeout(saveTimer); saveNowStore(gameData()); }
 function gameData(){
   const t=[]; for(let i=0;i<world.N;i++) if(rail.bits[i]) t.push([i,rail.bits[i],rail.kind[i],Math.round(rail.cost[i]),rail.clear[i]]);
-  const data={money:rail.money,t,signals:rail.signals,held:rail.held||{},stations:rail.stations,nextStation:rail.nextStation,time:sim.time,nextTrain,
+  const data={money:rail.money,t,signals:rail.signals,held:rail.held||{},pts:rail.pts||{},stations:rail.stations,nextStation:rail.nextStation,time:sim.time,nextTrain,
     trains:trains.map(x=>({id:x.id,type:x.type,name:x.name,color:x.color,stops:x.stops,pattern:x.pattern,dwell:x.dwell,hold:x.hold,at:Math.max(0,x.stops.indexOf(x.lastStation)),dir:x.dir,load:x.load,loadFrom:x.loadFrom,livery:x.livery,tt:x.tt||null,fullLoad:!!x.fullLoad})),
     flyVer:1, playedAt:Date.now(), ind:rail.ind.map(o=>({s:o.stock,m:Math.round(o.made),v:Math.round(o.moved),r:Math.round(o.recv)})),delivered:rail.delivered,contracts:rail.contracts,offers:rail.offers||[],goalsDone:rail.goalsDone,stats:rail.stats,nextContract:rail.nextContract,nextOffer:rail.nextOffer,linked:rail.linked,wx:rail.wx,company:rail.company,rival:RV?(()=>{ const t=[]; for(let i=0;i<world.N;i++) if(RV.bits[i]) t.push(i,RV.bits[i],RV.kind[i]); const {bits,kind,clear,ver,...o}=RV; return {...o,t,lines:RV.lines.map(({P,...l})=>l),building:RV.building?(({P,...b})=>b)(RV.building):null}; })():null,
     seed:state.seed,size:state.size,coast:state.coast,region:world.regionName,mode:state.mode,mapId:state.mapId,scnId:state.scnId,scenario:rail.scenario||null,sandbox:!!rail.sandbox,wxOff:!!rail.wxOff,rivalOff:!!rail.rivalOff,
@@ -1654,7 +1654,7 @@ function loadRail(){
     const d=pendingLoad || JSON.parse(localStorage.getItem(saveKey())||'null'); pendingLoad=null;
     if(d&&Array.isArray(d.t)){
       rail.money=d.money; for(const [i,b,k,c,cl] of d.t){ if(i<world.N){rail.bits[i]=b;rail.kind[i]=k;rail.cost[i]=c;rail.clear[i]=cl;} }
-      rail.signals=d.signals||{}; rail.held=d.held||{}; rail.stations=d.stations||[]; rail.nextStation=d.nextStation||(rail.stations.length+1);
+      rail.signals=d.signals||{}; rail.held=d.held||{}; rail.pts=d.pts||{}; rail.stations=d.stations||[]; rail.nextStation=d.nextStation||(rail.stations.length+1);
       if(d.time) sim.time=d.time; nextTrain=d.nextTrain||1;
       if(Array.isArray(d.wear)) for(let k=0;k+1<d.wear.length;k+=2) if(d.wear[k]<world.N) rail.wear[d.wear[k]]=d.wear[k+1]/1000;
       rail.sandbox=!!d.sandbox; rail.wxOff=!!d.wxOff; rail.rivalOff=!!d.rivalOff; rail.wearOn=!!d.wearOn; rail.wearWarned=!!d.wearWarned; rail.wearNag=d.wearNag||null;
@@ -4162,6 +4162,51 @@ const sigAt=c=>rail.signals[c]|0;
    holds at danger. A train reaching a held signal waits there, calmly (no stuck-train card: it has no train to blame) and, unless
    settings.heldGoRound (off: to try both ways, Peter: "we'll need to test the pros and cons"), it does not go another way round. */
 const heldAt=(c,bit)=>!!(rail.held&&((rail.held[c]|0)&bit));
+/* MC2 hand points (Pro; Peter, 30 Nov 2026: "manual control of track switching"). rail.pts[c]: at a junction (three tracks
+   meeting), the two sides trains must use through it, set by the player; none: the trains choose. A train whose route goes
+   the other way waits at the block before (the signal before the points), calmly, like a held signal (t.heldBy, t.heldPts).
+   A setting no longer fits (the junction was changed): ignored. */
+const ptsAt=c=>{ const p=rail.pts&&rail.pts[c]|0; return p&&bitCount(rail.bits[c])===3&&(rail.bits[c]&p)===p?p:0; };
+function pathAgainstPts(P,k){ const c=P.tiles[k], p=ptsAt(c); if(!p||k<=0||k>=P.tiles.length-1) return false; return (dirBit(c,P.tiles[k-1])|dirBit(c,P.tiles[k+1]))!==p; }
+function setPts(c,mask){ if(!rail.pts) rail.pts={}; if(mask) rail.pts[c]=mask; else delete rail.pts[c]; Sound.signal(); dirty=true; }
+const SIDE_WORD={1:'north',2:'east',4:'south',8:'west'};
+function pointsMenu(c){
+  const m=rail.bits[c], arms=I_BIT.filter(b=>m&b), cur=ptsAt(c), lk=isPro()?'':' '+PRO_TAG, items=[];
+  for(let i=0;i<3;i++) for(let j=i+1;j<3;j++){ const pr=arms[i]|arms[j];
+    items.push({label:`Set the points: ${SIDE_WORD[arms[i]]} ↔ ${SIDE_WORD[arms[j]]}${lk}`,detail:'Trains can only go this way through; others wait at the signal before',cost:cur===pr?'current':'',
+      fn:proGate(()=>{ setPts(c,pr); toast(`Points set: ${SIDE_WORD[arms[i]]} ↔ ${SIDE_WORD[arms[j]]}`); })}); }
+  if(cur) items.push({label:'Let the trains choose',detail:'The points change for each train by themselves again',fn:proGate(()=>{ setPts(c,0); toast('Points: the trains choose again'); })});
+  items.push({label:'Cancel',fn:()=>{}});
+  openModal({title:'Points',text:cur?'You have set these points by hand. Trains that need the other way wait at the signal before them.':'Three tracks meet here. The points change for each train by themselves, or you can set them by hand.',items,onCancel:()=>{}}); }
+/* MC3 the signal box (Pro; Peter, 30 Nov 2026: "Yes, great idea"): a lever frame, one lever per signal (each way it faces)
+   and per junction's points, numbered and named by the nearest station; each lever's card holds / clears or sets them, and
+   shows where it is on the map. Also the "held trains find another way" switch (settings.heldGoRound, off), so both ways
+   can be tried (Peter: "we'll need to test the pros and cons"). Opened from Trains & timetables. */
+const SignalBox={
+  near(c){ let best=null, bd=1e9; for(const st of rail.stations){ const d=Math.hypot(cX(st.c)-cX(c),cY(st.c)-cY(c)); if(d<bd){ bd=d; best=st; } } return best?best.name:'the line'; },
+  levers(){ const L=[];
+    for(const k in rail.signals){ const c=+k, m=rail.signals[k]|0; for(const bit of I_BIT) if(m&bit) L.push({kind:'sig',c,bit}); }
+    for(let c=0;c<world.N;c++) if(rail.bits[c]&&bitCount(rail.bits[c])===3&&!stationAt(c)) L.push({kind:'pts',c});
+    for(const l of L) l.name=this.near(l.c);
+    L.sort((a,b)=>a.name.localeCompare(b.name)||(a.kind===b.kind?a.c-b.c:a.kind==='sig'?-1:1)); return L; },
+  state(l){ if(l.kind==='sig') return heldAt(l.c,l.bit)?'Held':'Auto'; const p=ptsAt(l.c); return p?I_BIT.filter(b=>p&b).map(b=>SIDE_WORD[b]).join(' ↔ '):'Trains choose'; },
+  label(l,n){ return l.kind==='sig'?`Lever ${n} · Signal near ${l.name} ${arrow(l.bit)}`:`Lever ${n} · Points near ${l.name}`; },
+  open(idx){ if(!isPro()){ openUpsell(); return; } const L=this.levers();
+    const items=L.map((l,i)=>({label:this.label(l,i+1),detail:l.kind==='sig'?`For ${dirName(l.bit)} trains`:'Where three tracks meet',cost:this.state(l),fn:()=>this.lever(l,i+1,i)}));
+    if(!L.length) items.push({heading:true,disabled:true,label:'No signals or points yet: add signals with the Signals tool; points come with every junction.'});
+    items.push({label:`Held trains find another way round: ${settings.heldGoRound?'On':'Off'}`,detail:'Off: a train stopped by your signal or points waits for you · On: it looks for another way when there is one',cost:'Change',fn:()=>{ settings.heldGoRound=!settings.heldGoRound; saveSettings(); this.open(L.length); }});
+    items.push({label:'Close',fn:()=>{}});
+    openModal({title:'🕹️ Signal box',text:'One lever for each signal and each set of points. Hold signals at red and set points by hand; the rest work by themselves.',idx:idx||0,items,onCancel:()=>{}}); },
+  lever(l,n,i){ const back=()=>this.open(i), show={label:'Show on the map',fn:()=>this.show(l.c)}, items=[];
+    if(l.kind==='sig'){ const h=heldAt(l.c,l.bit);
+      items.push(h?{label:'Clear: let it work by itself',fn:()=>{ setHeld(l.c,l.bit,false); back(); }}:{label:'Hold at red',detail:'Trains wait here until you clear it',fn:()=>{ setHeld(l.c,l.bit,true); back(); }}); }
+    else { const m=rail.bits[l.c], arms=I_BIT.filter(b=>m&b), cur=ptsAt(l.c);
+      for(let a=0;a<3;a++) for(let b=a+1;b<3;b++){ const pr=arms[a]|arms[b]; items.push({label:`Set the points: ${SIDE_WORD[arms[a]]} ↔ ${SIDE_WORD[arms[b]]}`,cost:cur===pr?'current':'',fn:()=>{ setPts(l.c,pr); back(); }}); }
+      if(cur) items.push({label:'Let the trains choose',fn:()=>{ setPts(l.c,0); back(); }}); }
+    items.push(show,{label:'Back',fn:back});
+    openModal({title:this.label(l,n),text:l.kind==='sig'?`The signal near ${l.name} for ${dirName(l.bit)} trains: ${this.state(l)==='Held'?'held at red by you':'working by itself'}.`:`The points near ${l.name}: ${ptsAt(l.c)?'set by you, '+this.state(l):'the trains choose'}.`,items,onCancel:back}); },
+  show(c){ if(modal) closeModal(); if(V3.active) V3.exit(); cam.z=Math.max(cam.z,1.6); const p=centrePt(c); cam.x=p.x; cam.y=p.y; clampCam(); setCursorTo(c); dirty=true; }
+};
 function setHeld(c,bit,on){ if(!rail.held) rail.held={}; const m=on?(rail.held[c]|0)|bit:(rail.held[c]|0)&~bit; if(m) rail.held[c]=m; else delete rail.held[c]; Sound.signal(); dirty=true; }
 function setSignal(c,mask,quiet){
   if(mask&&isFlyover(c)){ if(!quiet){ Sound.blocked(); toast("Signals can't go on a flyover — put it on the track either side",true); } return; }   // never reserved, so it would always show red
@@ -4185,6 +4230,7 @@ function signalMenu(c){
   const m=rail.bits[c], ax=axisOf(m);
   if(!m){ Sound.blocked(); toast('Lay track here first',true); return; }
   if(m===15&&!stationAt(c)) return crossingMenu(c);
+  if(bitCount(m)===3&&!stationAt(c)) return pointsMenu(c);   /* MC2: a junction: its points */
   if(!ax){ Sound.blocked(); toast('Signals go on straight track',true); return; }
   const [a,b]= ax==='h'?[2,8]:[4,1];
   const cur=sigAt(c);
@@ -5163,6 +5209,8 @@ function tryExtend(t){
   { const hc=P.tiles[t.resEnd]; if(t.resEnd<n-1&&heldAt(hc,dirBit(hc,P.tiles[t.resEnd+1]))){ t.heldBy=hc; t.blocker=0; t.want=null; t.yielded=false; return false; } t.heldBy=null; }   /* MC1: a signal held at red by hand */
   let j=t.resEnd+1; const add=[];
   while(j<n){ add.push(P.tiles[j]); if(isSafe(P,j)) break; j++; }
+  for(let k=t.resEnd+1;k<=Math.min(j,n-1);k++) if(pathAgainstPts(P,k)){ t.heldBy=P.tiles[k]; t.heldPts=true; t.blocker=0; t.want=null; t.yielded=false; return false; }   /* MC2: points set the other way by hand */
+  t.heldPts=false;
   if(!add.length) return false;
   const first=fairFirst(t,add); t.yielded=!!first; if(first){ t.blocker=first.id; t.want=add; return false; }
   for(const c of add) if(!isFlatX(c)&&resv[c]&&resv[c]!==t.id){ t.blocker=resv[c]; t.want=add; return false; }
@@ -5435,7 +5483,7 @@ function trainStatus(t){
     case 'held': return `Held at ${cur?cur.name:'?'}`;
     case 'waitline': return `${t.stuck?'Stuck':'Waiting'} at ${cur?cur.name:'?'} — the line to ${nx?nx.name:'?'} is in use${b?' by '+b.name:''}`;
     case 'moving': { const to=stationById(t.nextStationId);
-      if(t.waiting&&t.heldBy!=null) return `Held at the signal by you · then on to ${to?to.name:'?'}`;   /* MC1 */
+      if(t.waiting&&t.heldBy!=null) return t.heldPts?`Waiting: the points ahead are set the other way by you · then on to ${to?to.name:'?'}`:`Held at the signal by you · then on to ${to?to.name:'?'}`;   /* MC1, MC2 */
       if(t.waiting){ const sg=stationAt(t.path.tiles[t.resEnd]); return `${t.stuck?'Stuck':'Waiting'} at ${sg?sg.name:'a signal'}${b?' for '+b.name:''} · then on to ${to?to.name:'?'}`; }
       return `Running to ${to?to.name:'?'}${t.eta?' · due '+clockTxt(t.eta):''}`; }
     case 'noroute': return `No track route to ${t.blockedName||'next stop'} — check the line`;
@@ -5554,6 +5602,7 @@ function openTrains(idx){
   items.push({label:`Replay ${isPro()?'':PRO_TAG}`,detail:(()=>{ const S=Recorder.span(); return S?`Rewind and watch the last ${Math.round((S.t1-S.t0)/60*10)/10} game hours again`:'Recording starts when your trains run'; })(),fn:proGate(()=>{ const S=Recorder.span(); Replay.start({from:S?S.t0:0,at:S?Math.max(S.t0,S.t1-60):0}); })});
   items.push({label:`Your company: ${rail.company.name}`,detail:'Rename it and choose company colours for your trains',fn:()=>openCompany()});
   if(rivalOn()) items.push({label:`Rival: ${RV.name}`,detail:`${RV.lines.length} line${RV.lines.length===1?'':'s'} · how your two railways are getting on`,fn:()=>openRival()});
+  items.push({label:`🕹️ Signal box${isPro()?'':' '+PRO_TAG}`,detail:'Hold signals at red and set points by hand, lever by lever',fn:proGate(()=>SignalBox.open())});   /* MC3 */
   items.push({label:'Industries & cargo',detail:`${world.industries.length} industries · which station serves what`,fn:()=>openIndustries()});
   if(rail.stations.length) items.push({label:'Station departure boards',detail:`${rail.stations.length} station${rail.stations.length===1?'':'s'}`,fn:()=>openBoards()});
   const back=()=>{ const f=trainsShed; trainsShed=null; if(f) f(); };
@@ -8624,6 +8673,10 @@ function drawRail(now){
         sg.post.moveTo(X+dx*T*0.12,Y+dy*T*0.12); sg.post.lineTo(X+dx*T*0.3,Y+dy*T*0.3); } }
     if(sg){ ctx.fillStyle='rgba(0,0,0,0.35)'; ctx.fill(sg.sh); ctx.fillStyle='#262626'; ctx.fill(sg.body); ctx.fillStyle='#3be35e'; ctx.fill(sg.go); ctx.fillStyle='#ff3b2a'; ctx.fill(sg.stop);
       ctx.strokeStyle='#262626'; ctx.lineWidth=T*0.07; ctx.stroke(sg.post); } }
+  /* MC2: points set by hand: the way through drawn in gold over the track, so you can see how they lie */
+  if(rail.pts) for(const c of list){ const p=ptsAt(c); if(!p) continue; const X=(cX(c)+0.5)*T, Y=(cY(c)+0.5)*T;
+    ctx.beginPath(); for(const bit of I_BIT) if(p&bit){ const dx=bit===2?1:bit===8?-1:0, dy=bit===4?1:bit===1?-1:0; ctx.moveTo(X,Y); ctx.lineTo(X+dx*T*0.5,Y+dy*T*0.5); }
+    ctx.lineCap='round'; ctx.strokeStyle='rgba(0,0,0,0.45)'; ctx.lineWidth=T*0.2; ctx.stroke(); ctx.strokeStyle='#f2c14e'; ctx.lineWidth=T*0.11; ctx.stroke(); ctx.lineCap='butt'; }
   for(const an of anims){
     const t=Math.max(0,(now-an.t0)/240), X=(cX(an.c)+0.5)*T, Y=(cY(an.c)+0.5)*T;
     if(!rail.bits[an.c])continue;
