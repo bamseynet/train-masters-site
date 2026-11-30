@@ -1735,6 +1735,14 @@ const WHISTLES={
   garratt:{notes:[52,56,59],mix:[1,0.85,0.6],len:1.55,att:0.17},   /* Beyer-Garratt (24 Nov 2026): a deep, mellow chime, the lowest steam whistle of all */
   schools:{notes:[81,85,88],mix:[1,0.7,0.35],len:0.7,att:0.04},   /* SR Schools (24 Nov 2026): a bright, sharp Southern hooter, higher and shorter than the Merchant Navy's chime */
   dukedog:{notes:[89,96],mix:[1,0.42],len:0.55,att:0.03},   /* GWR Dukedog (27 Nov 2026): the shrill GWR whistle, the highest and shortest of the Great Western engines' */
+  /* pack Victorian Britain (30 Nov 2026, backlog E3 pack P15) */
+  cal123:{notes:[63,68],mix:[1,0.55],len:0.95,att:0.07},   /* Caledonian Single: the Caley's deep, hooting Drummond whistle */
+  gnrsingle:{notes:[87,92],mix:[1,0.4],len:0.5,att:0.03},   /* GNR Stirling Single: a shrill, clear Victorian whistle */
+  mrcompound:{notes:[82,88],mix:[1,0.48],len:0.6,att:0.035},   /* Midland Compound: the sharp Midland whistle, a shade fuller */
+  h2atl:{notes:[84,91],mix:[1,0.38],len:0.66,att:0.04},   /* H2 Atlantic: a bright Brighton whistle */
+  precedent:{notes:[90,95],mix:[1,0.36],len:0.44,att:0.025},   /* Precedent: the LNWR's high, short whistle */
+  jonesgoods:{notes:[64,69],mix:[1,0.58],len:1.05,att:0.08},   /* Jones Goods: the Highland hooter, deep and long */
+  sdj7f:{notes:[78,83],mix:[1,0.52],len:0.7,att:0.04},   /* S&DJR 7F: a Derby whistle, lower than the Compound's */
   b1:{notes:[81,88],mix:[1,0.42],len:0.7,att:0.035},   /* LNER B1 (24 Nov 2026): the bright, clear single-chime LNER whistle, lower and shorter than the GWR's */
   std5:{notes:[76,83],mix:[1,0.6],len:0.85,att:0.05},   /* BR Standard 5MT (27 Nov 2026): the BR standard whistle, a full, rounded call a shade below the 4MT tank's */
   k4lner:{notes:[79,86],mix:[1,0.45],len:0.78,att:0.04},   /* LNER K4 (27 Nov 2026): the clear single-chime LNER whistle, a shade lower and longer than the B1's, for the glens */
@@ -1947,6 +1955,13 @@ const HERITAGE_SOUNDS={
   planet:{kind:'steam',accent:[1,0.85,0.95,0.82],lilt:[1,1.04,0.97,0.99],rate:1.45,pitch:1.3,len:0.6,thump:0.5,crisp:0.7,lp:7200},   /* Planet (28 Nov 2026): a soft, quick beat from its inside cylinders */
   f9:{kind:'steam',accent:[1,0.78,0.92,0.74],lilt:[1,1.05,0.96,0.99],rate:1.12,pitch:0.68,len:1.32,thump:1.7,crisp:0.18,lp:2900},   /* small wheels, big cylinders: deep and heavy */
   terrier:{kind:'steam',accent:[1,0.88,0.96,0.85],lilt:[1,1.03,0.98,0.99],rate:1.65,pitch:1.38,len:0.52,thump:0.45,crisp:0.7,lp:7500},   /* tiny wheels: sharp, quick and bright */
+  cal123:{kind:'steam',accent:[1,0.87,0.96,0.85],lilt:[1,1.03,0.98,1],rate:1.12,pitch:1.02,len:0.92,thump:0.9,crisp:0.46,lp:5200},   /* Caledonian Single (30 Nov 2026, pack Victorian Britain): two inside cylinders on one huge pair of wheels: a light, quick, crisp beat */
+  gnrsingle:{kind:'steam',accent:[1,0.84,0.95,0.83],lilt:[1,1.04,0.97,1.01],rate:1.15,pitch:1.04,len:0.9,thump:0.86,crisp:0.5,lp:5400},   /* GNR Stirling Single: two outside cylinders on the 8 ft wheels: quick and bright */
+  mrcompound:{kind:'steam',accent:[1,0.92,0.97,0.9],lilt:[1,1.01,1,0.99],rate:1.05,pitch:0.96,len:1.0,thump:0.98,crisp:0.36,lp:4600},   /* Midland Compound: three cylinders working the steam twice: a soft, even beat */
+  h2atl:{kind:'steam',accent:[1,0.85,0.96,0.84],lilt:[1,1.02,0.99,1],rate:1.08,pitch:0.98,len:0.98,thump:1.0,crisp:0.42,lp:4800},   /* H2 Atlantic: a crisp express beat */
+  precedent:{kind:'steam',accent:[1,0.86,0.95,0.84],lilt:[1,1.03,0.98,0.99],rate:1.2,pitch:1.08,len:0.86,thump:0.8,crisp:0.52,lp:5600},   /* Precedent: the Jumbo's sharp, quick little bark */
+  jonesgoods:{kind:'steam',accent:[1,0.84,0.94,0.82],lilt:[1,1.03,0.98,1.01],rate:1.04,pitch:0.94,len:1.04,thump:1.08,crisp:0.38,lp:4300},   /* Jones Goods: a sturdy beat for the hills */
+  sdj7f:{kind:'steam',accent:[1,0.83,0.94,0.81],lilt:[1,1.03,0.97,1.02],rate:0.96,pitch:0.86,len:1.12,thump:1.2,crisp:0.33,lp:3900},   /* S&DJR 7F: a heavy, slogging goods beat */
   c47:{kind:'diesel',pulse:[4.8,7.8],fire:[1,0.62,0.86,0.7,0.95,0.58],thump:58,dec:0.045,tw:0.6,body:1.6,rasp:0.7,rc:1100,rdec:0.05,clat:0.12,jit:0.07,lump:0.14,lp:[1500,3400],whine:[1100,1900],wv:0.045,vol:0.07},
   croc:{kind:'electric',hum:100,whine:[160,980],lp:1400,vol:0.06},
   c91:{kind:'electric',hum:100,whine:[260,1650],lp:2200,vol:0.05},   /* Class 91 (24 Nov 2026): a smooth modern hum, its motors' whine rising high with speed */
@@ -3586,6 +3601,25 @@ const TRAIN_TYPES={
      frames; chocolate and cream coaches */
   dukedog:{name:'GWR Dukedog 4-4-0',short:'Dukedog',group:'Steam',era:'1936',desc:'A Victorian-looking Great Western 4-4-0 of 1936, built from the parts of two older classes for the light, curving lines of mid Wales: double frames with the coupling rods worked by cranks outside them, 5 ft 8 in driving wheels under curved splashers, a leading bogie, a domed boiler with a copper-capped chimney and a brass safety-valve cover, a Belpaire firebox, a small open-sided cab and a small tender, in GWR green lined orange and black. A charming branch-line engine with chocolate and cream coaches',cost:42000,speed:3.0,steam:true,run:420,fare:6.6,goods:false,hero:true,
     consist:['engF','engR','tender','coach','coach','coach','coach'],liv:{body:'#1f5a2c',lining:'#e8892e',chimney:'#b8693a',dome:'#d4a73a',smokebox:'#1a1a1a',coachLo:'#5a2e1b',coachHi:'#eadfc6',roof:'#6d6a66',roof2:'#5d5a56',wheel:'#1f5a2c',frames:'#1c1c1c'}},
+  /* pack Victorian Britain (backlog E3 pack P15, 30 Nov 2026): ENGINE_SKUS.cal123 / gnrsingle / mrcompound / h2atl /
+     precedent / jonesgoods / sdj7f, not Pro and not Heritage, soon until their store items exist; hero models near the
+     camera (heroVic, each one's look in VIC). Colours of their companies, generic: body, lining (with lining2 inside it),
+     frame (frames and valances), wheel, beam (buffer beams), dome and chimney; period coaches in their companies' colours
+     (coachLo below, coachHi above), the two goods engines with wagons. No crest, name or number */
+  cal123:{name:'Caledonian Single 4-2-2',short:'Caley Single',group:'Steam',era:'1886',desc:'The Caledonian Railway’s famous single-wheeler of 1886: one huge pair of 7 ft driving wheels under a big brass-edged splasher, a leading bogie and a trailing axle, inside cylinders so nothing shows outside but the wheels, a domed boiler with the safety valves on the dome, a Drummond chimney and a cab with a cut-out side, with a six-wheeled tender, in Caledonian blue lined in black and white with purple-brown frames. It raced the night expresses to Edinburgh in 1888; 75 mph with four purple-brown and white coaches',cost:50000,speed:3.75,steam:true,run:540,fare:7.4,goods:false,hero:true,
+    consist:['engF','engR','tender','coach','coach','coach','coach'],liv:{body:'#2f64ae',lining:'#f1ede2',lining2:'#121212',frame:'#4a2131',beam:'#b3262b',wheel:'#2f64ae',dome:'#2f64ae',chimney:'#151515',smokebox:'#161616',coachLo:'#4b2030',coachHi:'#ece6d6',roof:'#6d6a66',roof2:'#5d5a56'}},
+  gnrsingle:{name:'GNR Stirling Single 4-2-2',short:'Stirling Single',group:'Steam',era:'1870',desc:'Patrick Stirling’s famous “eight-footer” of 1870 for the Great Northern: one enormous pair of 8 ft 1 in driving wheels under a slotted, brass-edged splasher, outside cylinders driving them straight from the front, a leading bogie and a trailing axle, a slim domeless boiler with a tall chimney and a brass safety-valve cover, an open spectacle-plate cab and a six-wheeled tender, in Great Northern green lined in black and white with brown frames. One of the fastest engines of Victorian times; 80 mph with four varnished teak coaches',cost:52000,speed:4.0,steam:true,run:560,fare:7.5,goods:false,hero:true,
+    consist:['engF','engR','tender','coach','coach','coach','coach'],liv:{body:'#4e7b3a',lining:'#f1ede2',lining2:'#141414',frame:'#5a2c1c',beam:'#b3262b',wheel:'#4e7b3a',chimney:'#151515',smokebox:'#161616',coachLo:'#8a5a2b',coachHi:'#9c6a36',roof:'#6d6a66',roof2:'#5d5a56'}},
+  mrcompound:{name:'Midland Compound 4-4-0',short:'Compound',group:'Steam',era:'1902',desc:'The Midland Railway’s three-cylinder compound of 1902: the steam used first in one cylinder between the frames and then again in two big ones outside, two pairs of 7 ft coupled wheels under brass-edged splashers, a leading bogie, a domed boiler with a square-shouldered Belpaire firebox, a roomy cab and a six-wheeled tender, all in Midland crimson lake lined in yellow and black. Smooth, quiet and thrifty with coal; 75 mph with five crimson coaches',cost:56000,speed:3.75,steam:true,run:600,fare:7.6,goods:false,hero:true,
+    consist:['engF','engR','tender','coach','coach','coach','coach','coach'],liv:{body:'#7b1f25',lining:'#e2b44a',lining2:'#141414',frame:'#7b1f25',beam:'#b3262b',wheel:'#7b1f25',dome:'#7b1f25',cylinder:'#7b1f25',chimney:'#151515',smokebox:'#161616',coachLo:'#741d22',coachHi:'#741d22',roof:'#6d6a66',roof2:'#5d5a56'}},
+  h2atl:{name:'LB&SCR H2 Atlantic 4-4-2',short:'H2 Atlantic',group:'Steam',era:'1911',desc:'Douglas Marsh’s express Atlantic of 1911 for the Brighton line: a big domed boiler on two pairs of 6 ft 7½ in coupled wheels, a leading bogie and a trailing axle under a wide firebox, outside cylinders with the valve gear hidden between the frames, a high running board over small splashers and a roomy cab with side windows, with a six-wheeled tender, in the Brighton’s umber brown lined in gold and black. It ran the fast trains from London to the south coast; 80 mph with five umber and cream coaches',cost:62000,speed:4.0,steam:true,run:660,fare:7.8,goods:false,hero:true,
+    consist:['engF','engR','tender','coach','coach','coach','coach','coach'],liv:{body:'#5b3b22',lining:'#d9b24c',lining2:'#121212',frame:'#2b1d14',beam:'#b3262b',wheel:'#5b3b22',dome:'#5b3b22',cylinder:'#5b3b22',chimney:'#151515',smokebox:'#161616',coachLo:'#5b3b22',coachHi:'#e8dcc0',roof:'#6d6a66',roof2:'#5d5a56'}},
+  precedent:{name:'LNWR Precedent 2-4-0',short:'Precedent',group:'Steam',era:'1874',desc:'Francis Webb’s little express engine of 1874 for the London and North Western, nicknamed the Jumbo: two pairs of 6 ft 7½ in coupled wheels under one long brass-edged splasher, a single leading axle, inside cylinders so only the coupling rods show, a slim domeless boiler with a tall capped chimney and Ramsbottom safety valves, a little cab with a short roof and a six-wheeled tender, in LNWR blackberry black lined in red, cream and grey. One ran from Crewe to Carlisle at 67 mph in the races of 1895; 70 mph with four plum and spilt-milk coaches',cost:44000,speed:3.5,steam:true,run:480,fare:7.0,goods:false,hero:true,
+    consist:['engF','engR','tender','coach','coach','coach','coach'],liv:{body:'#171717',lining:'#c23b2b',lining2:'#e4dcc6',frame:'#171717',beam:'#b3262b',wheel:'#171717',chimney:'#141414',smokebox:'#141414',coachLo:'#5b2733',coachHi:'#ece2cb',roof:'#6d6a66',roof2:'#5d5a56'}},
+  jonesgoods:{name:'Highland Jones Goods 4-6-0',short:'Jones Goods',group:'Steam',era:'1894',desc:'The first 4-6-0 to run in Britain, built in 1894 for the Highland Railway’s steep line over the Grampian mountains: three pairs of 5 ft 3 in coupled wheels, a leading bogie, outside cylinders, a domed boiler with the safety valves on the dome, David Jones’s chimney with its louvred front, a cab with a cut-out side and a six-wheeled tender, in Highland green lined in white and dark green. Strong and steady on the hills; 50 mph with a train of vans and wagons',cost:40000,speed:2.5,steam:true,run:420,fare:5.0,goods:true,hero:true,
+    consist:['engF','engR','tender','van','open','van','open','van','open'],liv:{body:'#3e6b3c',lining:'#efe9d6',lining2:'#24402a',frame:'#2a3b28',beam:'#b3262b',wheel:'#3e6b3c',dome:'#3e6b3c',cylinder:'#3e6b3c',chimney:'#151515',smokebox:'#161616'}},
+  sdj7f:{name:'S&DJR 7F 2-8-0',short:'S&DJR 7F',group:'Steam',era:'1914',desc:'The heavy goods engine built at Derby in 1914 for the Somerset and Dorset line over the Mendip Hills: four pairs of 4 ft 7½ in coupled wheels and a pony truck, outside cylinders with Walschaerts valve gear in full view, a domed boiler with a square-shouldered Belpaire firebox, a Midland cab and a six-wheeled tender, in plain black. In summer they even hauled holiday trains over the hills to Bournemouth; 45 mph with a long coal train',cost:46000,speed:2.25,steam:true,run:480,fare:5.2,goods:true,hero:true,
+    consist:['engF','engR','tender','open','open','open','open','open','open','open','open'],liv:{body:'#1b1b1b',frame:'#1b1b1b',beam:'#b3262b',wheel:'#1b1b1b',dome:'#1b1b1b',cylinder:'#1b1b1b',chimney:'#151515',smokebox:'#151515'}},
   /* fifth batch of single-purchase engines (24 Nov 2026): ENGINE_SKUS.b1 / tgv / c33, not Pro and not Heritage; hero
      models near the camera. The LNER B1: two carriage places and a group-standard tender, LNER apple green lined black and
      white (lining: the white), varnished teak coaches */
@@ -7011,6 +7045,69 @@ HERIT_2D.dukedog=(part,box,dt,poly,L)=>{ const b=L.body, ln=L.lining||'#e8892e',
   box(b,-0.48,-0.2,-0.13,0.13,0.02); box(hi,-0.48,-0.2,-0.05,-0.005); dt(BR,-0.27,0,0.03);        /* Belpaire firebox, the brass safety-valve cover */
   box('#2b2928',-0.76,-0.5,-0.2,0.2,0.03); box('rgba(255,255,255,0.12)',-0.75,-0.51,-0.07,-0.03);   /* cab roof */
   box('#b3262b',0.78,0.81,-0.21,0.21); for(const z of [-0.13,0.13]) dt('#2a2a2a',0.845,z,0.033); };
+/* Victorian Britain (30 Nov 2026, backlog E3 pack P15): seven British engines of 1870-1914 on one builder (heroVic), each
+   one's look here (see heroVic for what each part means). rD and dx: the driving wheels (HERO_SPEC takes them from here);
+   YB, RB: the boiler's height and radius; X0..X1 the boiler barrel, X1..XS the smokebox; RBY the running board; CF..CB the
+   cab; EAVE its roof; XB the front buffer beam; bands along the boiler; tender.H the tender's height */
+const VIC={
+  /* Caledonian No. 123 (1886): one 7 ft pair of driving wheels under a big splasher, inside cylinders, the Drummond dome
+     with its safety valves on top, a cab with a cut-out side */
+  cal123:{rD:0.156,dx:[-0.06],YB:0.43,RB:0.11,X0:-0.26,X1:0.54,XS:0.76,RBY:0.25,CF:-0.5,CB:-0.77,EAVE:0.6,XB:0.795,
+    splash:'single',dome:[0.13,0.048,0.62],domeSV:true,chim:[0.665,0.085,'cap'],cab:'cut',bands:[0.42,0.27,-0.04,-0.17],tender:{H:0.47},spokes:20,seg:24},
+  /* GNR Stirling Single (1870): the 8 ft 1 in driving wheels under the slotted splasher, outside cylinders, a slim
+     domeless boiler, the brass safety-valve cover on the firebox, the tall chimney, an open cab */
+  gnrsingle:{rD:0.18,dx:[-0.1],YB:0.445,RB:0.1,X0:-0.28,X1:0.54,XS:0.76,RBY:0.27,CF:-0.5,CB:-0.77,EAVE:0.61,XB:0.795,
+    splash:'single',slots:true,sv:'brass',svX:-0.39,chim:[0.67,0.13,'tall'],cab:'open',cyl:[0.47,0.64],cr:0.045,bands:[0.42,0.28,0.12,-0.04,-0.18],tender:{H:0.46},spokes:24,seg:28},
+  /* Midland Compound (1902): 7 ft coupled wheels under two splashers, the two low-pressure cylinders outside, a domed
+     boiler, a Belpaire firebox with Ramsbottom safety valves, the Deeley cab */
+  mrcompound:{rD:0.156,dx:[0.12,-0.3],YB:0.465,RB:0.122,X0:-0.22,X1:0.56,XS:0.775,RBY:0.272,CF:-0.5,CB:-0.77,EAVE:0.635,XB:0.815,
+    splash:'each',dome:[0.17,0.05,0.55],sv:'ramsbottom',svX:-0.34,belp:true,chim:[0.685,0.075,'cap'],cab:'cut',cabWin:true,cyl:[0.555,0.71],cr:0.052,bands:[0.44,0.3,0.04,-0.1],tender:{H:0.5},spokes:18,seg:22},
+  /* LB&SCR H2 (1911): a big domed boiler, 6 ft 7.5 in coupled wheels under small splashers below a high running board,
+     outside cylinders, the wide firebox over the trailing wheels, a cab with side windows */
+  h2atl:{rD:0.147,dx:[0.1,-0.24],YB:0.49,RB:0.135,X0:-0.2,X1:0.57,XS:0.785,RBY:0.3,CF:-0.56,CB:-0.8,EAVE:0.67,XB:0.815,
+    splash:'each',dome:[0.15,0.05,0.5],sv:'pop',svX:-0.31,wide:-0.4,chim:[0.69,0.06,'cap'],cab:'cut',cabWin:true,cyl:[0.545,0.71],cr:0.055,bands:[0.46,0.3,0.04,-0.1],tender:{H:0.5},spokes:18,seg:22},
+  /* LNWR Precedent (1874): 6 ft 7.5 in coupled wheels under one long splasher, a leading axle, inside cylinders, a slim
+     domeless boiler with Ramsbottom safety valves on the firebox, a tall capped chimney, an open cab */
+  precedent:{rD:0.147,dx:[0.1,-0.26],YB:0.43,RB:0.105,X0:-0.26,X1:0.54,XS:0.76,RBY:0.25,CF:-0.5,CB:-0.74,EAVE:0.59,XB:0.795,
+    splash:'long',sv:'ramsbottom',svX:-0.38,chim:[0.665,0.105,'cap'],cab:'open',bands:[0.42,0.28,0.1,-0.08],tender:{H:0.46},spokes:18,seg:22},
+  /* Highland Jones Goods (1894): three 5 ft 3 in coupled axles below the running board, outside cylinders, the dome with
+     its safety valves, the louvred chimney, a cab with a cut-out side */
+  jonesgoods:{rD:0.117,dx:[0.22,-0.06,-0.34],YB:0.455,RB:0.122,X0:-0.24,X1:0.56,XS:0.775,RBY:0.27,CF:-0.52,CB:-0.78,EAVE:0.63,XB:0.815,
+    splash:'none',dome:[0.12,0.05,0.55],domeSV:true,chim:[0.68,0.08,'louvre'],cab:'cut',cyl:[0.47,0.64],cr:0.05,bands:[0.44,0.28,-0.02,-0.15],tender:{H:0.48},spokes:14,seg:18},
+  /* S&DJR 7F (1914): four 4 ft 7.5 in coupled axles and a pony truck under a high running board, outside cylinders with
+     valve chests and Walschaerts gear, a domed boiler, a Belpaire firebox, the Midland cab with a side window */
+  sdj7f:{rD:0.102,dx:[0.38,0.14,-0.1,-0.34],YB:0.47,RB:0.135,X0:-0.22,X1:0.56,XS:0.775,RBY:0.31,CF:-0.52,CB:-0.79,EAVE:0.66,XB:0.815,
+    splash:'none',dome:[0.12,0.05,0.5],sv:'pop',svX:-0.32,belp:true,chim:[0.685,0.055,'cap'],cab:'cut',cabWin:true,cyl:[0.5,0.66],cr:0.055,vchest:true,pony:true,bands:[0.44,0.28,0.02,-0.12],tender:{H:0.5},spokes:14,seg:16},
+};
+/* the seven from above: the running board, the splashers with their brass edges, cylinders and rods, the boiler with its
+   lined bands, the smokebox, chimney, dome and safety valves, the firebox (wide on the Atlantic), the cab roof, the
+   buffer beam; the tender with its coal */
+function heritVic(id,part,box,dt,poly,L){ const o=VIC[id], b=L.body, ln=L.lining||null, l2=L.lining2||'#141414', hi='rgba(255,255,255,0.15)', lo='rgba(0,0,0,0.26)', dark='#1b1b1b', BR='#d4a73a', BM=L.beam||'#b3262b', SM=L.smokebox||'#1a1a1a';
+  if(part==='tender'){ box(b,-0.37,0.34,-0.2,0.2,0.03); box(b,-0.36,0.33,-0.212,-0.196); box(b,-0.36,0.33,0.196,0.212); box(lo,-0.37,0.34,0.15,0.2,0.02); box(hi,-0.37,0.34,-0.17,-0.13);
+    box('#121212',-0.08,0.33,-0.16,0.16,0.03); for(let q=0;q<8;q++) dt(q%2?'#2b2b2b':'#222',-0.04+((q*37)%34)/100,(((q*53)%100)/100-0.5)*0.26,0.03);
+    if(ln) for(const z of [-0.204,0.204]) box(ln,-0.35,0.32,z-0.003,z+0.003);
+    dt('#2c2c2c',-0.26,0,0.033); box(BM,-0.39,-0.37,-0.2,0.2); return; }
+  const {YB,RB,X0,X1,XS,CF,CB,XB,rD,dx}=o, CW=o.CW||0.205, R=rD+0.02, ay=rD+0.01, hw=Math.sqrt(Math.max(0,R*R-(o.RBY-ay)**2)), RF=o.cab==='open'?CF-0.17:CB;
+  box(dark,CB,XB,-0.215,0.215,0.02);                                                           /* running board */
+  for(const s of [-1,1]){ const Z=(a,c)=>s>0?[a,c]:[-c,-a];
+    if(o.cyl) box(L.cylinder||b,o.cyl[0],o.cyl[1],...Z(0.2,0.24),0.01);
+    if(o.cyl||dx.length>1) box('#b9bcbf',o.cyl?dx[dx.length-1]-0.03:dx[dx.length-1]-0.02,o.cyl?o.cyl[0]:dx[0]+0.02,...Z(0.222,0.232));   /* rods */
+    if(ay+R>o.RBY+0.008&&o.splash!=='none'){ const spans=o.splash==='long'?[[dx[dx.length-1]-hw,dx[0]+hw]]:dx.map(x=>[x-hw,x+hw]);
+      for(const [a,c] of spans){ box(b,a,c,...Z(0.14,0.214),0.03); box(BR,a,c,...Z(0.209,0.214)); } } }
+  box(b,X0,X1,-RB,RB,0.03); box(hi,X0,X1,-RB*0.45,-RB*0.05); box(lo,X0,X1,RB*0.5,RB);              /* boiler */
+  for(const x of o.bands){ box(ln||'#141414',x-0.007,x+0.007,-RB,RB); if(ln) box(l2,x-0.0035,x+0.0035,-RB,RB); }
+  box(SM,X1,XS,-RB-0.008,RB+0.008,0.03); box('rgba(255,255,255,0.07)',X1,XS,-RB*0.45,-RB*0.2);
+  dt(L.chimney||'#151515',o.chim[0],0,0.036*RB/0.12+0.006); dt('#0b0b0b',o.chim[0],0,0.024*RB/0.12);   /* chimney */
+  if(o.chim[2]==='louvre') box(L.chimney||'#151515',o.chim[0]+0.036,o.chim[0]+0.05,-0.03,0.03);
+  if(o.dome){ dt(L.dome||b,o.dome[0],0,o.dome[1]); dt(hi,o.dome[0]-0.01,-0.014,o.dome[1]*0.4); if(o.domeSV) dt(BR,o.dome[0],0,0.016); }
+  const fw=o.wide?0.17:o.belp?RB+0.012:RB+0.006, fx=o.wide||X0;
+  if(o.wide) box(b,fx,X0,-RB-0.006,RB+0.006,0.02);
+  box(b,CF,fx,-fw,fw,0.02); box(hi,CF,fx,-fw*0.45,-fw*0.05);                                       /* firebox */
+  if(o.sv) dt(BR,o.svX,0,o.sv==='brass'?0.04:0.026);
+  box('#2b2928',RF,CF+0.015,-CW-0.01,CW+0.01,0.03); box('rgba(255,255,255,0.12)',RF+0.01,CF,-0.07,-0.03);   /* cab roof */
+  if(o.cab==='open') for(const s of [-1,1]) box(b,CB,RF,s>0?CW-0.012:-CW,s>0?CW:-CW+0.012);          /* the open cab's low sides */
+  box(BM,XB-0.015,XB+0.015,-0.21,0.21); for(const z of [-0.13,0.13]) dt('#2a2a2a',XB+0.05,z,0.033); }
+for(const id of Object.keys(VIC)) HERIT_2D[id]=(part,box,dt,poly,L)=>heritVic(id,part,box,dt,poly,L);
 /* LNER K4 from above (27 Nov 2026): the B1's picture on its own chassis: the cylinders over the pony truck, the high
    boiler with its lined bands, the dome set forward, the very short chimney, the round-topped firebox, the cab roof; the
    group-standard tender with its flared top */
@@ -10341,6 +10438,13 @@ ENGINE_SKUS.nelson={sku:'trainmasters.engine.nelson',added:'2026-11-27'};   /* o
 ENGINE_SKUS.garratt={sku:'trainmasters.engine.garratt'};   /* Beyer-Garratt (24 Nov 2026): soon until its store item exists */
 ENGINE_SKUS.schools={sku:'trainmasters.engine.schools'};   /* SR Schools (24 Nov 2026): soon until its store item exists */
 ENGINE_SKUS.dukedog={sku:'trainmasters.engine.dukedog',added:'2026-11-27'};   /* on sale 27 Nov 2026 (Amazon item Approved, Play product active; New for 14 days) */   /* GWR Dukedog 4-4-0 (27 Nov 2026, pack Steam favourites II): soon until its store items exist */
+ENGINE_SKUS.cal123={sku:'trainmasters.engine.cal123',added:'2026-11-30'};   /* on sale 2026-11-30 (Amazon item Approved, Play product active; New for 14 days) */   /* Caledonian Single 4-2-2 (30 Nov 2026, pack Victorian Britain): soon until its store items exist */
+ENGINE_SKUS.gnrsingle={sku:'trainmasters.engine.gnrsingle',added:'2026-11-30'};   /* on sale 2026-11-30 (Amazon item Approved, Play product active; New for 14 days) */   /* GNR Stirling Single 4-2-2 (30 Nov 2026, pack Victorian Britain): soon until its store items exist */
+ENGINE_SKUS.mrcompound={sku:'trainmasters.engine.mrcompound',added:'2026-11-30'};   /* on sale 2026-11-30 (Amazon item Approved, Play product active; New for 14 days) */   /* Midland Compound 4-4-0 (30 Nov 2026, pack Victorian Britain): soon until its store items exist */
+ENGINE_SKUS.h2atl={sku:'trainmasters.engine.h2atl',added:'2026-11-30'};   /* on sale 2026-11-30 (Amazon item Approved, Play product active; New for 14 days) */   /* LB&SCR H2 Atlantic 4-4-2 (30 Nov 2026, pack Victorian Britain): soon until its store items exist */
+ENGINE_SKUS.precedent={sku:'trainmasters.engine.precedent',added:'2026-11-30'};   /* on sale 2026-11-30 (Amazon item Approved, Play product active; New for 14 days) */   /* LNWR Precedent 2-4-0 (30 Nov 2026, pack Victorian Britain): soon until its store items exist */
+ENGINE_SKUS.jonesgoods={sku:'trainmasters.engine.jonesgoods',added:'2026-11-30'};   /* on sale 2026-11-30 (Amazon item Approved, Play product active; New for 14 days) */   /* Highland Jones Goods 4-6-0 (30 Nov 2026, pack Victorian Britain): soon until its store items exist */
+ENGINE_SKUS.sdj7f={sku:'trainmasters.engine.sdj7f',added:'2026-11-30'};   /* on sale 2026-11-30 (Amazon item Approved, Play product active; New for 14 days) */   /* S&DJR 7F 2-8-0 (30 Nov 2026, pack Victorian Britain): soon until its store items exist */
 ENGINE_SKUS.c35={sku:'trainmasters.engine.c35',added:'2026-11-28'};   /* on sale 28 Nov 2026 (Amazon item Approved, Play product active; New for 14 days) */   /* Class 35 Hymek (27 Nov 2026, pack BR diesels II): soon until its store items exist */
 ENGINE_SKUS.c42={sku:'trainmasters.engine.c42',added:'2026-11-28'};   /* on sale 28 Nov 2026 (Amazon item Approved, Play product active; New for 14 days) */   /* Class 42 Warship (27 Nov 2026, pack BR diesels II): soon until its store items exist */
 ENGINE_SKUS.c25={sku:'trainmasters.engine.c25',added:'2026-11-28'};   /* on sale 28 Nov 2026 (Amazon item Approved, Play product active; New for 14 days) */   /* Class 25 (27 Nov 2026, pack BR diesels II): soon until its store items exist */
@@ -10501,6 +10605,10 @@ const ENGINE_PACKS=[
      soon (hidden everywhere) until its store items and its engines' exist */
   {id:'steam2',    name:'Steam favourites II',             blurb:'Seven more British steam favourites, from a Southern express to a Great Western 4-4-0',
     types:['nelson','std5','wd','crab','fowler4f','k4lner','dukedog'], added:'2026-11-27'},
+  /* Victorian Britain (backlog E3 pack P15, 30 Nov 2026): seven British engines of 1870-1914, built whole and released
+     together; soon (hidden everywhere) until its store items and its engines' exist */
+  {id:'victorian', name:'Victorian Britain',               blurb:'Seven engines from the age of steam’s first great races, from the eight-foot Stirling Single to the first British 4-6-0',
+    types:['cal123','gnrsingle','mrcompound','h2atl','precedent','jonesgoods','sdj7f'], added:'2026-11-30'},
   /* BR diesels II (backlog E3 pack P2, 27 Nov 2026): seven British diesels, built whole and released together; soon
      (hidden everywhere) until its store items and its engines' exist */
   {id:'diesels2',  name:'BR diesels II',                   blurb:'Seven more British diesels, from the Western’s hydraulics to Britain’s first main-line diesel',
@@ -13913,6 +14021,27 @@ void main(){ gl_FragColor=texture2D(map,vUv);
     bx(-0.74,-0.5,0.4,0,0.29,0.42,body); bx(-0.76,-0.49,0.58,0,0.02,0.43,ROOF);
     for(const s of [-1,1]){ bx(-0.4,0.3,0.136,s*0.226,0.018,0.012,ROD); for(const x of [0.14,-0.24]) bx(x-0.14,x+0.14,0.265,s*0.183,0.035,0.064,body); }
     wh([0.14,-0.24],0.126,C(L.wheel)); wh([0.66,0.46],0.069,DK); };
+  /* Victorian Britain far away (30 Nov 2026, pack Victorian Britain): the running board and frames, the buffer beam, the
+     boiler, smokebox, chimney and dome, the firebox (wide on the Atlantic), the cab and its roof, the splashers, cylinders
+     and rods, the wheels; the tender with its coal */
+  function heroFarVic(K,part,id){ const {bx,cx,up,wh,C,body,L}=K, o=VIC[id], sp=HERO_SPEC[id], DK=C('#222'), FRM=C(L.frame||'#1c1c1c'), BM=C(L.beam||'#b3262b'), SMK=C(L.smokebox||'#1a1a1a'), ROD=C('#9a9a9a'), ROOF=C('#2b2928'), COAL=C('#181818'), WH=C(L.wheel||L.body), CHM=C(L.chimney||'#151515');
+    if(part==='tender'){ const H=o.tender.H; bx(-0.37,0.34,(0.22+H)/2,0,H-0.22,0.4,body); bx(-0.37,0.34,H+0.015,0,0.03,0.43,body); bx(-0.08,0.33,H+0.045,0,0.04,0.32,COAL); bx(-0.38,0.35,0.18,0,0.04,0.42,FRM);
+      wh(sp.small.filter(w=>w[2]==='t').map(w=>w[0]),0.08,DK); bx(-0.4,-0.37,0.215,0,0.1,0.42,BM); return; }
+    const {YB,RB,X0,X1,XS,RBY,CF,CB,EAVE,XB}=o, CW=o.CW||0.205, ay=sp.rD+0.01, R=sp.rD+0.02, d0=sp.dx[0], d1=sp.dx[sp.dx.length-1], RF=o.cab==='open'?CF-0.17:CB;
+    bx(CB,XB,RBY,0,0.014,0.43,DK); bx(XB-0.015,XB+0.015,0.215,0,0.1,0.42,BM); bx(CB+0.02,XB-0.03,(0.12+RBY)/2,0,RBY-0.12,0.27,FRM);
+    if(RBY>0.285) bx(XB-0.02,XB+0.01,(0.265+RBY)/2,0,RBY-0.265,0.42,FRM);
+    cx(X0,X1,YB,0,RB,body,12); cx(X1,XS,YB,0,RB+0.008,SMK,12);
+    const fw=o.wide?0.34:2*(RB+0.01); bx(CF,o.wide||X0,(RBY+YB+RB)/2,0,YB+RB-RBY,fw,body); if(o.wide) bx(o.wide,X0,(RBY+YB+RB)/2,0,YB+RB-RBY,2*RB,body);
+    up(o.chim[0],YB+RB+0.016+o.chim[1]/2,0,0.03*RB/0.12+0.004,o.chim[1]+0.02,CHM); if(o.dome) up(o.dome[0],YB+RB+0.012,0,o.dome[1],0.04,C(L.dome||L.body));
+    if(o.cab==='open'){ bx(CF-0.012,CF+0.006,(RBY+EAVE)/2,0,EAVE-RBY,2*CW,body); bx(CB,CF,RBY+0.06,0,0.12,2*CW,body); }
+    else bx(CB,CF,(RBY+EAVE)/2,0,EAVE-RBY,2*CW,body);
+    bx(RF-0.01,CF+0.015,EAVE+0.015,0,0.025,2*CW+0.03,ROOF);
+    for(const s of [-1,1]){
+      if(ay+R>RBY+0.008&&o.splash!=='none'){ const hw=Math.sqrt(Math.max(0,R*R-(RBY-ay)**2)); for(const [a,b] of o.splash==='long'?[[d1-hw,d0+hw]]:sp.dx.map(x=>[x-hw,x+hw])) bx(a,b,(RBY+ay+R)/2,s*0.177,ay+R-RBY,0.074,body); }
+      if(o.cyl) cx(o.cyl[0],o.cyl[1],sp.yc,s*0.245,o.cr||0.05,body,8);
+      if(sp.gear!=='hidden') bx(d1-0.03,o.cyl?o.cyl[0]:d0+0.03,o.cyl?sp.yc:ay,s*0.226,0.018,0.012,ROD); }
+    wh(sp.dx,sp.rD,WH); for(const [x,r,on] of sp.small) if(on==='e') wh([x],r,DK); }
+  for(const id of Object.keys(VIC)) HERO_FAR[id]=(K,part)=>heroFarVic(K,part,id);
   /* Jinty far away: footplate, side tanks, boiler, smokebox, chimney, dome, cab and roof, bunker, buffer beams, rods and
      six wheels */
   HERO_FAR.jinty=(K)=>{ const {bx,cx,up,wh,C,body,L}=K, DK=C('#202020'), SMK=C(L.smokebox||'#151515'), WIN=C('#26303a'), ROD=C('#9a9a9a'), RED=C('#b3262b'), ROOF=C('#1d1d1d');
@@ -15414,6 +15543,34 @@ void main(){ gl_FragColor=texture2D(map,vUv);
        part of its driving wheels' own model); a small six-wheeled tender */
     dukedog:{rD:0.126, dx:[0.14,-0.24], main:0, small:[[0.66,0.069,'e'],[0.46,0.069,'e'],[0.24,0.075,'t'],[0,0.075,'t'],[-0.24,0.075,'t']], gear:'none',
       wz:0.19, rc:0.044, yc:0.12, lcr:0.3, build:(L,sp)=>heroDukedog(L,sp)},
+    /* pack Victorian Britain (30 Nov 2026, backlog E3 pack P15), each on heroVic with its look in VIC. Caledonian 123
+       4-2-2: a leading bogie, one pair of 7 ft driving wheels, a trailing axle; inside cylinders, so nothing turns outside
+       but the wheels (gear 'hidden'); a six-wheeled tender */
+    cal123:{rD:VIC.cal123.rD, dx:VIC.cal123.dx, main:0, small:[[0.66,0.072,'e'],[0.44,0.072,'e'],[-0.48,0.095,'e'],[0.24,0.08,'t'],[0,0.08,'t'],[-0.24,0.08,'t']], gear:'hidden',
+      wz:0.19, rc:0.05, yc:0.12, lcr:0.3, build:(L,sp)=>heroVic(L,sp,VIC.cal123)},
+    /* GNR Stirling Single 4-2-2: a leading bogie, one pair of 8 ft 1 in driving wheels, a trailing axle; two outside
+       cylinders drive them straight, the valve gear between the frames (connecting rods only; single: no coupling rod) */
+    gnrsingle:{rD:VIC.gnrsingle.rD, dx:VIC.gnrsingle.dx, main:0, small:[[0.7,0.07,'e'],[0.48,0.07,'e'],[-0.54,0.088,'e'],[0.24,0.08,'t'],[0,0.08,'t'],[-0.24,0.08,'t']], gear:'rods', single:true,
+      wz:0.19, rc:0.052, yc:0.215, lcr:0.5, pr:0.17, build:(L,sp)=>heroVic(L,sp,VIC.gnrsingle)},
+    /* Midland Compound 4-4-0: a leading bogie, two coupled axles on 7 ft wheels; the two outside (low-pressure) cylinders
+       drive the front axle, the valve gear between the frames */
+    mrcompound:{rD:VIC.mrcompound.rD, dx:VIC.mrcompound.dx, main:0, small:[[0.68,0.068,'e'],[0.48,0.068,'e'],[0.24,0.08,'t'],[0,0.08,'t'],[-0.24,0.08,'t']], gear:'rods',
+      wz:0.19, rc:0.05, yc:0.21, lcr:0.36, pr:0.17, build:(L,sp)=>heroVic(L,sp,VIC.mrcompound)},
+    /* LB&SCR H2 Atlantic 4-4-2: a leading bogie, two coupled axles on 6 ft 7.5 in wheels, a trailing axle under the wide
+       firebox; outside cylinders driving the front axle, Stephenson gear between the frames */
+    h2atl:{rD:VIC.h2atl.rD, dx:VIC.h2atl.dx, main:0, small:[[0.68,0.066,'e'],[0.48,0.066,'e'],[-0.52,0.088,'e'],[0.24,0.08,'t'],[0,0.08,'t'],[-0.24,0.08,'t']], gear:'rods',
+      wz:0.19, rc:0.05, yc:0.215, lcr:0.37, pr:0.17, build:(L,sp)=>heroVic(L,sp,VIC.h2atl)},
+    /* LNWR Precedent 2-4-0: a leading axle, two coupled axles on 6 ft 7.5 in wheels; inside cylinders (coupling rods only) */
+    precedent:{rD:VIC.precedent.rD, dx:VIC.precedent.dx, main:0, small:[[0.6,0.08,'e'],[0.24,0.08,'t'],[0,0.08,'t'],[-0.24,0.08,'t']], gear:'none',
+      wz:0.19, rc:0.045, yc:0.12, lcr:0.3, build:(L,sp)=>heroVic(L,sp,VIC.precedent)},
+    /* Highland Jones Goods 4-6-0: a leading bogie, three coupled axles on 5 ft 3 in wheels; outside cylinders driving the
+       middle axle (connecting rods and crossheads; the valve gear's links left out) */
+    jonesgoods:{rD:VIC.jonesgoods.rD, dx:VIC.jonesgoods.dx, main:1, small:[[0.72,0.066,'e'],[0.52,0.066,'e'],[0.24,0.08,'t'],[0,0.08,'t'],[-0.24,0.08,'t']], gear:'rods',
+      wz:0.19, rc:0.045, yc:0.2, lcr:0.46, pr:0.17, build:(L,sp)=>heroVic(L,sp,VIC.jonesgoods)},
+    /* S&DJR 7F 2-8-0: a pony truck, four coupled axles on 4 ft 7.5 in wheels; outside cylinders driving the third axle with
+       outside Walschaerts gear (the WD Austerity's layout) */
+    sdj7f:{rD:VIC.sdj7f.rD, dx:VIC.sdj7f.dx, main:2, small:[[0.66,0.062,'e'],[0.24,0.08,'t'],[0,0.08,'t'],[-0.24,0.08,'t']],
+      wz:0.19, rc:0.04, yc:0.18, lcr:0.46, K:[0.02,0.2], V:[0.41,0.235], Le:0.13, build:(L,sp)=>heroVic(L,sp,VIC.sdj7f)},
     /* LNER B1 (24 Nov 2026): the Jubilee's 4-6-0 layout on 6'2" coupled wheels and a 3'2" bogie; two outside cylinders
        behind the bogie centre drive the middle axle with outside Walschaerts gear; a six-wheeled group-standard tender */
     b1:{rD:0.137, dx:[0.2,-0.12,-0.44], main:1, small:[[0.68,0.062,'e'],[0.5,0.062,'e'],[0.26,0.08,'t'],[0,0.08,'t'],[-0.26,0.08,'t']],
@@ -16214,7 +16371,7 @@ void main(){ gl_FragColor=texture2D(map,vUv);
           const X=M[0]+dr*Math.sqrt(lc*lc-(yc-M[1])**2);
           rod(M[0],M[1],X,yc,s*0.237,0.012,0.007,HERO_POLISH); heroPut('box',E.box,nb,hAt(hE,X,yc,s*0.24,0,0.04,0.028,0.016),HERO_STEEL); rod(X+dr*0.02,yc,X+dr*0.2,yc,s*0.24,0.007,0.007);
           for(const k of st.ax) pin(pins[k][0],pins[k][1],s*0.231,0.009,0.03); pin(X,yc,s*0.247,0.006,0.016); }); continue; }
-      rod(p0[0]-0.026,p0[1],p1[0]+0.026,p1[1],s*0.226,0.012,0.007,HERO_POLISH);                       /* coupling rod (polished) */
+      if(!sp.single) rod(p0[0]-0.026,p0[1],p1[0]+0.026,p1[1],s*0.226,0.012,0.007,HERO_POLISH);   /* coupling rod (polished; none on a single-wheeler, sp.single: the Stirling Single, 30 Nov 2026) */
       if(s>0) info.rod=[+((p0[0]+p1[0])/2).toFixed(4),+p0[1].toFixed(4)];
       if(sp.gear==='none'){ for(const q of pins) pin(q[0],q[1],s*0.231,0.009,0.03); continue; }   /* inside cylinders: only the coupling rods show */
       /* crosshead, on the cylinder's line: level at height yc, or (sp.incl, the LMS Crab's steeply angled cylinders, 27 Nov
@@ -19078,6 +19235,153 @@ void main(){ gl_FragColor=texture2D(map,vUv);
       return W; };
     return {eng:G, ten:T, drvR:drv(1), drvL:drv(-1),
       whlR:heroWheel(1,1,{...wc,rimIn:null,th:0.03,seg:9,spokes:8,hub:0.28}), whlL:heroWheel(1,-1,{...wc,rimIn:null,th:0.03,seg:9,spokes:8,hub:0.28})};
+  }
+  /* ---- Victorian Britain (30 Nov 2026, pack Victorian Britain, backlog E3 pack P15; each sold on its own as
+     trainmasters.engine.<id>): seven British engines of 1870-1914 from one builder, each with its own wheels, boiler, cab
+     and fittings (o: the engine's own look, VIC[id]; sp: its wheels and rods). Common to all: inside plate frames
+     (L.frame) with a valance under a low running board; a smokebox door with its dart and hinges; a parallel boiler with
+     lined bands; a cab with round spectacle windows; a six-wheeled tender with coal rails and lined panels. Each its own:
+     o.splash 'single' (one huge splasher over a single pair of driving wheels; o.slots: the Stirling's slotted one),
+     'each' (one over each coupled wheel), 'long' (one over both, the LNWR way) or 'none' (wheels below a high running
+     board), all with brass beading; o.cyl outside cylinders (o.vchest: valve chests on top; none: between the frames);
+     o.dome (domeless when not given; o.domeSV: Drummond's and Jones's safety valves on the dome), o.sv the safety valves
+     on the firebox ('ramsbottom', 'brass' the Stirling's brass cover, 'pop'); a round-topped firebox, a Belpaire (o.belp),
+     or the Atlantic's wide one behind o.wide; o.chim [x, height, style: 'cap', 'tall' the Stirling's, 'louvre' the
+     Jones chimney's louvred front]; o.cab 'cut' (side sheets with a cut-out under a full roof; o.cabWin a window ahead
+     of it) or 'open' (a spectacle plate and a short roof). Lining (L.lining with L.lining2 inside it) along the bands,
+     the valances, the splashers, the cab and the tender. No crest, name or number. ---- */
+  function heroVic(L,sp,o){
+    const c=heroCols(L), {C,body,bodyDk,line,BLK,DK,SMK,STEEL,BRASS,WIN,ROOF,COAL,COAL2}=c, FRM=C(L.frame||'#1c1c1c'), BEAM=C(L.beam||'#b3262b'), HR=C('#c9ccc8'),
+      LN=L.lining?line:null, LN2=C(L.lining2||'#141414'), DOM=C(L.dome||L.body), CHM=C(L.chimney||'#151515'), CYL=C(L.cylinder||L.body), WH=C(L.wheel||L.body), INS=C('#151515');
+    const {YB,RB,X0,X1,XS,RBY,CF,CB,EAVE,XB}=o, CW=o.CW||0.205, ay=sp.rD+0.01, SZ=0.214, q=RB/0.12, open=o.cab==='open';
+    const G=new Geo(), k=heroKitSteam(G), {B,coneX,discX,rod3,plateZ,LZ}=k;
+    /* lining on a flat side: the line (L.lining) with a finer band of lining2 down its middle */
+    const gl=(x,y,z,sx,sy,s)=>{ if(!LN) return; const v=sx<sy; LZ(x,y,z,sx+(v?0.0075:0),sy+(v?0:0.0075),s,LN); LZ(x,y,z+s*0.0004,sx+(v?0.0035:0),sy+(v?0:0.0035),s,LN2); };
+    const band=(x,r)=>{ if(LN){ coneX(x-0.0085,x+0.0085,YB,0,r+0.003,r+0.003,LN,12,-2.0,2.0); coneX(x-0.0055,x+0.0055,YB,0,r+0.0045,r+0.0045,LN2,12,-2.0,2.0); } else coneX(x-0.005,x+0.005,YB,0,r+0.003,r+0.003,DK,12,-2.0,2.0); };
+    const eW=sp.small.filter(w=>w[2]==='e'), lead=eW.filter(w=>w[0]>sp.dx[0]).map(w=>w[0]), trail=eW.filter(w=>w[0]<sp.dx[sp.dx.length-1]), d0=sp.dx[0];
+    /* ---- inside plate frames, the bogie (or leading axle, or pony truck), the trailing axle's boxes and springs, brake
+       blocks, guard irons ---- */
+    heroBoth(s=>B((XB+CB)/2-0.012,(0.11+RBY)/2-0.004,s*0.13,XB-CB-0.03,RBY-0.118,0.014,FRM));
+    if(lead.length>1){ const m=(lead[0]+lead[1])/2, w=lead[0]-lead[1]; B(m,0.095,0,w*0.7,0.04,0.25,FRM);
+      heroBoth(s=>{ B(m,0.085,s*0.145,w+0.1,0.05,0.012,FRM); for(const x of lead) B(x,0.079,s*0.158,0.04,0.04,0.02,DK); B(m,0.118,s*0.15,0.15,0.012,0.016,DK); }); }
+    else if(lead.length){ const x=lead[0]; B(x,0.09,0,0.1,0.035,0.27,FRM);
+      if(o.pony){ rod3([x,0.1,0],[d0+0.04,0.15,0],0.03,FRM); heroBoth(s=>{ B(x,0.074,s*0.226,0.05,0.046,0.018,DK); B(x,0.108,s*0.226,0.1,0.009,0.016,DK); }); }
+      else heroBoth(s=>{ B(x,0.09,s*0.158,0.05,0.05,0.02,DK); for(let n=0;n<2;n++) B(x,0.128+n*0.01,s*0.155,0.12-n*0.04,0.009,0.016,DK); }); }
+    for(const [x,r] of trail) heroBoth(s=>{ B(x,r+0.01,s*0.158,0.05,0.05,0.02,DK); for(let n=0;n<2;n++) B(x,r+0.048+n*0.01,s*0.155,0.12-n*0.04,0.009,0.016,DK); });
+    for(const x of sp.dx) heroBoth(s=>{ B(x-sp.rD-0.012,ay*0.62,s*0.175,0.016,0.07,0.024,DK); B(x,ay,s*0.152,0.05,0.05,0.016,DK); });
+    heroBoth(s=>B(XB-0.04,0.1,s*0.19,0.012,0.12,0.022,FRM));
+    /* ---- the outside cylinders (the body colour, lined), slide bars, the motion plate, drain cocks; valve chests on top
+       and the Walschaerts gear's brackets and reach rod (o.vchest, the 7F) ---- */
+    if(o.cyl){ const [c0,c1]=o.cyl, CR=o.cr||0.05, yc=sp.yc, xa=sp.dx[sp.main]+sp.lcr-sp.rc-0.05;
+      heroBoth(s=>{ const z=s*0.245;
+        coneX(c0,c1,yc,z,CR,CR,CYL,12); discX(c1,yc,z,CR,1,DK,12); discX(c0,yc,z,CR,-1,DK,12);
+        for(const x of [c0+0.008,c1-0.008]) coneX(x-0.004,x+0.004,yc,z,CR+0.003,CR+0.003,LN||DK,10,-2.4,2.4);
+        if(o.vchest){ const yv=yc+CR+0.034; coneX(c0-0.01,c1+0.01,yv,z-s*0.01,0.034,0.034,CYL,10); discX(c1+0.01,yv,z-s*0.01,0.034,1,DK,10); discX(c0-0.01,yv,z-s*0.01,0.034,-1,DK,10); }
+        B(c0+0.035,yc-CR-0.008,z,0.01,0.02,0.008,BRASS); B(c1-0.035,yc-CR-0.008,z,0.01,0.02,0.008,BRASS);
+        B((xa+c0)/2,yc+0.026,z,c0-xa,0.01,0.014,STEEL); B((xa+c0)/2,yc-0.026,z,c0-xa,0.01,0.014,STEEL);
+        B(xa-0.012,(yc+0.03+RBY)/2,s*0.205,0.022,RBY-yc-0.03,0.05,FRM);
+        if(sp.K){ B(sp.K[0],sp.K[1]+0.034,s*0.25,0.016,0.024,0.02,FRM); B(sp.K[0]-0.012,RBY-0.04,s*0.228,0.036,0.04,0.012,FRM); B((sp.K[0]+CF)/2,RBY-0.03,s*0.223,Math.abs(sp.K[0]-CF),0.009,0.008,STEEL); } });
+      B((c0+c1)/2,(yc+RBY)/2,0,c1-c0,RBY-yc,0.24,BLK); }
+    /* ---- the running board and its valance (cut away where the wheels and cylinders rise through it), steps, the front
+       plate up to a high running board ---- */
+    const holes=[...sp.dx.map(x=>[x,sp.rD]),...eW.map(w=>[w[0],w[1]])].filter(([x,r])=>2*r+0.01>RBY-0.045).map(([x,r])=>[x-r-0.015,x+r+0.015]);
+    if(o.cyl&&sp.yc+(o.cr||0.05)+(o.vchest?0.07:0)>RBY-0.045) holes.push([o.cyl[0]-0.012,o.cyl[1]+0.012]);
+    holes.sort((a,b)=>a[0]-b[0]); const runs=[]; let xa=CB-0.01;
+    for(const [a,b] of holes){ if(a>xa+0.01) runs.push([xa,a]); xa=Math.max(xa,b); } if(XB-0.015>xa+0.01) runs.push([xa,XB-0.015]);
+    B((CB+XB)/2-0.012,RBY,0,XB-CB-0.005,0.014,0.43,DK);
+    heroBoth(s=>{ for(const [a,b] of runs){ B((a+b)/2,RBY-0.024,s*0.2125,b-a,0.034,0.005,FRM); if(b-a>0.06) gl((a+b)/2,RBY-0.024,s*0.2155,b-a-0.03,0.0035,s); }
+      B(XB-0.06,0.17,s*0.212,0.05,0.006,0.03,DK); B(XB-0.06,0.205,s*0.222,0.006,0.075,0.006,DK); });
+    if(RBY>0.285) B(XB-0.004,(0.265+RBY)/2,0,0.03,RBY-0.265,0.42,FRM);
+    heroBeam(k,{...c,RED:BEAM},XB,1);
+    /* ---- the splashers: curved tops between the two side plates, brass beading along the edge, a lined arc (or the
+       Stirling's slots showing the spokes through it) ---- */
+    const arc=(x,a0,a1,n)=>{ const R=sp.rD+0.02, P=[]; for(let i=0;i<=n;i++){ const a=a0+(a1-a0)*i/n; P.push([x+Math.sin(a)*R,ay+Math.cos(a)*R]); } return P; };
+    const spl=P=>{ const n=P.length;
+      for(let i=0;i<n-1;i++){ const a=P[i], b=P[i+1], h=[a[1]-b[1],b[0]-a[0],0]; heroBoth(s=>G.quad([a[0],a[1],s*0.14],[b[0],b[1],s*0.14],[b[0],b[1],s*SZ],[a[0],a[1],s*SZ],body,h)); }
+      heroBoth(s=>{ plateZ(P,s*SZ,0.004,body); plateZ(P,s*0.14,0.004,body);
+        for(let i=0;i<n-1;i++) rod3([P[i][0],P[i][1],s*(SZ+0.0015)],[P[i+1][0],P[i+1][1],s*(SZ+0.0015)],0.006,BRASS); }); };
+    const R=sp.rD+0.02, a0=Math.acos(Math.min(1,(RBY-ay)/R));
+    if(ay+R>RBY+0.008&&o.splash==='long'){ const xr=sp.dx[sp.dx.length-1]; spl([...arc(xr,-a0,0,6),...arc(d0,0,a0,6)]);
+      if(LN) heroBoth(s=>{ const r=R*0.8, b0=-a0*0.85; for(const [x,u0,u1] of [[xr,b0,0],[d0,0,-b0]]) for(let i=0;i<4;i++){ const u=u0+(u1-u0)*i/4, v=u0+(u1-u0)*(i+1)/4; rod3([x+Math.sin(u)*r,ay+Math.cos(u)*r,s*(SZ+0.003)],[x+Math.sin(v)*r,ay+Math.cos(v)*r,s*(SZ+0.003)],0.004,LN); }
+        rod3([xr,ay+r,s*(SZ+0.003)],[d0,ay+r,s*(SZ+0.003)],0.004,LN); }); }
+    else if(ay+R>RBY+0.008&&o.splash!=='none') for(const x of sp.dx){ const n=o.splash==='single'?14:10; spl(arc(x,-a0,a0,n));
+      if(o.slots) heroBoth(s=>{ const z=s*(SZ+0.0025), m=11; for(let i=0;i<m;i++){ const a=-a0*0.82+1.64*a0*i/(m-1), cs=Math.cos(a), sn=Math.sin(a), r0=R*0.52, r1=R*0.86;
+          if(ay+cs*r0<RBY+0.012) continue; const w=0.0075, Pq=(r,d)=>[x+sn*r+cs*w*d,ay+cs*r-sn*w*d,z]; G.quad(Pq(r0,-1),Pq(r0,1),Pq(r1,1),Pq(r1,-1),INS,[0,0,s]); } });
+      else if(LN) heroBoth(s=>{ const r=R*0.82; for(let i=0;i<8;i++){ const u=-a0*0.85+1.7*a0*i/8, v=-a0*0.85+1.7*a0*(i+1)/8; rod3([x+Math.sin(u)*r,ay+Math.cos(u)*r,s*(SZ+0.003)],[x+Math.sin(v)*r,ay+Math.cos(v)*r,s*(SZ+0.003)],0.004,LN); } }); }
+    /* ---- the smokebox on its saddle, the door with its hinges and dart, the handrail and lamp iron; the chimney ---- */
+    B((X1+XS)/2,(RBY+YB)/2,0,XS-X1-0.04,YB-RBY,0.17,BLK);
+    coneX(X1,XS-0.006,YB,0,RB+0.008,RB+0.008,SMK,20); coneX(XS-0.008,XS,YB,0,RB+0.012,RB+0.012,SMK,20);
+    coneX(XS,XS+0.011,YB,0,RB+0.002,RB-0.018,SMK,20); discX(XS+0.011,YB,0,RB-0.018,1,SMK,20);
+    for(const dy of [0.04,-0.04]) B(XS+0.012,YB+dy*q,0.03,0.005,0.012,0.11*q,C('#2c2c2c'));
+    B(XS+0.016,YB,0,0.01,0.02,0.02,STEEL); B(XS+0.024,YB,0,0.005,0.006,0.045,STEEL);
+    B(XS-0.004,YB+RB-0.016,0,0.008,0.024,0.012,BLK); rod3([XS+0.006,YB+0.072*q,-0.06*q],[XS+0.006,YB+0.072*q,0.06*q],0.007,HR);
+    { const [x,h,st]=o.chim, r=0.03*q, y0=YB+RB+0.006, tall=st==='tall';
+      G.cyl(x,y0+0.008,0,r+0.014,0.02,'y',SMK,12);
+      if(tall){ G.cyl(x,y0+0.018+h*0.25,0,r+0.004,h*0.5,'y',CHM,12); G.cyl(x,y0+0.018+h*0.75,0,r,h*0.5,'y',CHM,12); }
+      else G.cyl(x,y0+0.018+h/2,0,r,h,'y',CHM,12);
+      const yt=y0+0.018+h; G.cyl(x,yt+0.005,0,r+(tall?0.006:0.008),0.012,'y',CHM,14); G.cyl(x,yt+0.0115,0,r-0.004,0.002,'y',C('#070707'),10);
+      if(st==='louvre'){ B(x+r+0.006,yt-0.022,0,0.014,0.052,1.7*r,CHM); for(let n=0;n<4;n++) B(x+r+0.0135,yt-0.04+n*0.012,0,0.002,0.005,1.4*r,INS); } }
+    /* ---- the boiler with its lined bands, the dome (with the safety valves on it on some), handrails, a clack ---- */
+    coneX(X0,X1,YB,0,RB,RB,body,20);
+    for(const x of o.bands) band(x,RB); band(X1-0.01,RB);
+    if(o.dome){ const [x,r,h]=o.dome; G.cyl(x,YB+RB-0.002,0,r,0.03,'y',DOM,14); G.dome(x,YB+RB+0.013,0,r,DOM,14,3,h);
+      if(o.domeSV){ const yt=YB+RB+0.013+r*h; for(const z of [-0.012,0.012]) G.cyl(x,yt+0.01,z,0.008,0.03,'y',BRASS,8); B(x-0.01,yt+0.026,0,0.04,0.005,0.006,BRASS); } }
+    heroBoth(s=>{ const yh=YB+0.065*q, zb=Math.sqrt(RB**2-(0.065*q)**2)+0.02; rod3([XS-0.03,yh,s*(zb-0.002)],[CF+0.01,yh,s*zb],0.007,HR);
+      for(const x of [X1-0.02,(X0+X1)/2,X0+0.04]) B(x,yh,s*(zb-0.011),0.006,0.006,0.022,STEEL);
+      B(X1-0.1,YB+0.02,s*(RB+0.004),0.03,0.02,0.012,BRASS); });
+    /* ---- the firebox: round-topped (its flat sides down to the running board), a Belpaire with lined panels, or the
+       Atlantic's wide firebox; the safety valves and whistle ---- */
+    let fbTop=YB+RB+0.006;
+    const round=(a,b)=>{ coneX(a,b,YB,0,RB+0.006,RB+0.006,body,20,-Math.PI/2-0.25,Math.PI/2+0.25); heroBoth(s=>B((a+b)/2,(RBY+YB)/2,s*(RB-0.005),b-a,YB-RBY,0.04,body)); };
+    if(o.belp){ const W=RB+0.012, xm=(CF+X0)/2, L0=X0-CF; B(xm,(RBY+YB+RB)/2-0.001,0,L0,YB+RB-RBY,2*W,body); G.arc(xm,YB+RB-0.002,0,L0,2*W-0.004,0.026,0.026,body,6); fbTop=YB+RB+0.024;
+      heroBoth(s=>{ const z=s*(W+0.0005); gl(xm,YB+RB-0.03,z,L0-0.04,0.0035,s); gl(xm,RBY+0.035,z,L0-0.04,0.0035,s); gl(X0-0.02,(YB+RB+RBY)/2,z,0.0035,YB+RB-RBY-0.065,s); gl(CF+0.02,(YB+RB+RBY)/2,z,0.0035,YB+RB-RBY-0.065,s); }); }
+    else if(o.wide){ const W=0.17, xm=(CF+o.wide)/2, L0=o.wide-CF; round(o.wide,X0); B(xm,(RBY+YB+RB)/2,0,L0,YB+RB-RBY,2*W,body); G.arc(xm,YB+RB-0.002,0,L0,2*W-0.004,0.05,0.03,body,8); fbTop=YB+RB+0.045;
+      heroBoth(s=>{ const z=s*(W+0.0005); gl(xm,YB+RB-0.03,z,L0-0.04,0.0035,s); gl(xm,RBY+0.035,z,L0-0.04,0.0035,s); }); band(o.wide-0.01,RB+0.006); }
+    else round(CF-0.005,X0+0.005);
+    band(X0+0.008,RB+0.006);
+    if(o.sv==='brass'){ const x=o.svX, y=fbTop-0.004; G.cyl(x,y+0.006,0,0.042,0.012,'y',BRASS,14); G.cyl(x,y+0.024,0,0.032,0.026,'y',BRASS,14); G.cyl(x,y+0.05,0,0.024,0.028,'y',BRASS,14); G.cyl(x,y+0.068,0,0.03,0.008,'y',BRASS,14); G.cyl(x,y+0.0725,0,0.02,0.002,'y',C('#2a2a2a'),10); }
+    else if(o.sv==='ramsbottom'){ const x=o.svX, y=fbTop; B(x,y+0.004,0,0.05,0.008,0.05,BRASS); for(const z of [-0.013,0.013]) G.cyl(x,y+0.024,z,0.009,0.036,'y',BRASS,8); B(x-0.02,y+0.044,0,0.06,0.005,0.006,BRASS); }
+    else if(o.sv==='pop'){ const x=o.svX, y=fbTop; for(const z of [-0.016,0.016]){ G.cyl(x,y+0.01,z,0.011,0.026,'y',BRASS,8); G.cyl(x,y+0.026,z,0.007,0.006,'y',BRASS,6); } }
+    G.cyl(CF+0.035,fbTop+0.01,0.04,0.004,0.03,'y',BRASS,5); G.cyl(CF+0.035,fbTop+0.033,0.04,0.011,0.02,'y',BRASS,8);
+    /* ---- the cab: the spectacle plate with its round windows, side sheets (cut out, or low on an open cab), lined
+       panels, the roof (short on an open cab), the backhead and the fire's glow, handrails, steps ---- */
+    const RF=open?CF-0.17:CB, cut=RBY+(o.cutH||0.15);
+    B(CF,(RBY+EAVE)/2,0,0.012,EAVE-RBY,2*CW,body);
+    heroBoth(s=>{ const y=EAVE-0.072; discX(CF+0.0065,y,s*0.12,0.031,1,BRASS,12); discX(CF+0.0085,y,s*0.12,0.025,1,WIN,12); });
+    heroBoth(s=>{ const z=s*CW;
+      if(open){ B((CF+CB)/2,RBY+0.06,z,CF-CB,0.12,0.012,body); B(CF-0.04,(RBY+0.12+EAVE)/2,z,0.08,EAVE-RBY-0.12,0.012,body);
+        gl((CF+CB)/2,RBY+0.1,s*(CW+0.0065),CF-CB-0.03,0.0035,s); gl((CF+CB)/2,RBY+0.025,s*(CW+0.0065),CF-CB-0.03,0.0035,s); }
+      else { B((CF+CB)/2,(RBY+cut)/2,z,CF-CB,cut-RBY,0.012,body); const fw=o.cabWin?0.11:0.045; B(CF-fw/2,(cut+EAVE)/2,z,fw,EAVE-cut,0.012,body); B(CB+0.015,(cut+EAVE)/2,z,0.03,EAVE-cut,0.012,body); B((CF+CB)/2,EAVE-0.013,z,CF-CB,0.026,0.012,body);   /* the rear pillar and the rail under the roof, framing the cut-out */
+        if(o.cabWin) LZ(CF-0.058,(cut+EAVE)/2+0.01,s*(CW+0.0065),0.06,0.085,s,WIN);
+        gl((CF+CB)/2,cut-0.022,s*(CW+0.0065),CF-CB-0.035,0.0035,s); gl((CF+CB)/2,RBY+0.025,s*(CW+0.0065),CF-CB-0.035,0.0035,s);
+        gl(CB+0.02,(RBY+cut)/2,s*(CW+0.0065),0.0035,cut-RBY-0.045,s); gl(CF-0.017,(RBY+cut)/2,s*(CW+0.0065),0.0035,cut-RBY-0.045,s); }
+      rod3([CB+0.004,RBY+0.01,s*(CW+0.004)],[CB+0.004,cut+0.04,s*(CW+0.004)],0.007,HR);
+      B(CB+0.03,0.19,s*0.214,0.06,0.006,0.03,DK); B(CB+0.03,0.13,s*0.214,0.06,0.006,0.03,DK); B(CB+0.058,0.165,s*0.222,0.006,0.09,0.006,DK); B(CB+0.002,0.165,s*0.222,0.006,0.09,0.006,DK); });
+    G.arc((CF+RF)/2-0.004,EAVE,0,CF-RF+0.03,2*CW+0.03,0.03,0.014,ROOF,8); heroBoth(s=>B((CF+RF)/2,EAVE+0.006,s*(CW-0.01),CF-RF+0.02,0.005,0.006,BLK));
+    B(CF-0.012,(RBY+fbTop)/2,0,0.01,fbTop-RBY,0.26,BLK); B(CF-0.019,RBY+0.07,0,0.003,0.04,0.06,C('#ff8a2a'));
+    B((CF+CB)/2,RBY+0.009,0,CF-CB-0.03,0.004,2*CW-0.03,INS); B(CB-0.012,RBY-0.004,0,0.03,0.008,0.3,DK);
+    /* ---- the six-wheeled tender: lined flat sides with a flared top, coal rails, the coal behind the front plate, the
+       tank top and water filler at the back, handrails, steps, the buffer beam ---- */
+    const T=new Geo(), kt=heroKitSteam(T), {B:TB,rod3:trod,LZ:TLZ}=kt, H=o.tender.H, tw=sp.small.filter(w=>w[2]==='t').map(w=>w[0]);
+    const tgl=(x,y,z,sx,sy,s)=>{ if(!LN) return; const v=sx<sy; TLZ(x,y,z,sx+(v?0.0075:0),sy+(v?0:0.0075),s,LN); TLZ(x,y,z+s*0.0004,sx+(v?0.0035:0),sy+(v?0:0.0035),s,LN2); };
+    heroTenderFrame(kt,{...c,FR:FRM},tw,-0.37,0.34);
+    TB(-0.015,(0.22+H)/2,0,0.71,H-0.22,0.4,body);
+    heroBoth(s=>{ T.hexa([[-0.37,H-0.002,s*0.195],[0.34,H-0.002,s*0.195],[0.34,H-0.002,s*0.203],[-0.37,H-0.002,s*0.203],[-0.37,H+0.03,s*0.208],[0.34,H+0.03,s*0.208],[0.34,H+0.03,s*0.216],[-0.37,H+0.03,s*0.216]],body);
+      tgl(-0.015,H-0.025,s*0.2006,0.65,0.0035,s); tgl(-0.015,0.245,s*0.2006,0.65,0.0035,s); tgl(0.31,(H+0.22)/2,s*0.2006,0.0035,H-0.27,s); tgl(-0.34,(H+0.22)/2,s*0.2006,0.0035,H-0.27,s);
+      trod([0.355,0.24,s*0.195],[0.355,H+0.01,s*0.195],0.007,HR); trod([-0.378,0.24,s*0.165],[-0.378,H+0.01,s*0.165],0.006,HR);
+      for(const x of [0.32,0.17,0.02,-0.12]) trod([x,H+0.028,s*0.205],[x,H+0.07,s*0.205],0.006,body); trod([-0.13,H+0.07,s*0.205],[0.33,H+0.07,s*0.205],0.007,body);
+      TB(0.32,H+0.03,s*0.14,0.05,0.035,0.08,body); });
+    TB(0.342,H+0.03,0,0.01,0.06,0.32,body);
+    T.arc(0.1,H,0,0.44,0.37,0.075,0.03,COAL,8);
+    for(let n=0;n<10;n++){ const x=-0.1+((n*37)%42)/100, z=((((n*53)%100)/100)-0.5)*0.28; T.pyr(x,H+0.075*(1-(z/0.185)**2)-0.01,z,0.02,0.018,n%2?COAL2:COAL); }
+    TB(-0.25,H+0.003,0,0.23,0.008,0.38,DK); T.cyl(-0.28,H+0.013,0,0.033,0.02,'y',DK,10); TB(-0.28,H+0.025,0,0.05,0.006,0.008,STEEL);
+    TB(0.348,(0.22+H)/2,0,0.01,H-0.23,0.38,bodyDk); for(let n=0;n<4;n++) TB(-0.376,0.27+n*0.05,0,0.004,0.004,0.13,STEEL);
+    heroBeam(kt,{...c,RED:BEAM},-0.382,-1,{lamps:false});
+    /* ---- the wheels: the driving wheels in the body colour (spokes, a balance weight, the crank boss where rods show) ---- */
+    const wc=heroWC(c,{rim:WH,rimIn:WH.clone().multiplyScalar(0.72)}), crank=sp.gear==='hidden'?0:sp.rc;
+    const dw=s=>heroWheel(sp.rD,s,{...wc,th:0.035,seg:o.seg||18,spokes:o.spokes||16,hub:0.2,weight:true,crank});
+    return {eng:G, ten:T, drvR:dw(1), drvL:dw(-1),
+      whlR:heroWheel(1,1,{...wc,rimIn:null,th:0.03,seg:10,spokes:8,hub:0.28}), whlL:heroWheel(1,-1,{...wc,rimIn:null,th:0.03,seg:10,spokes:8,hub:0.28})};
   }
   /* ---- LNER B1 4-6-0 (1942; sold on its own as trainmasters.engine.b1): Thompson's mixed-traffic engine in two carriage
      places with a group-standard tender. A leading bogie and three coupled axles on 6'2" spoked wheels, no trailing
@@ -28613,6 +28917,13 @@ const SHED_HISTORY={
   garratt:'First built in Manchester in 1909, the Garratt idea was simple: hang a big boiler on a frame slung between two swivelling engine units, so a huge engine could run on light, curving track. From the late 1920s big Garratts like this one hauled mail trains and heavy freight across southern and eastern Africa and in Australia, climbing steep grades with ease. Some were still at work in the 1990s.',
   schools:'Built from 1930 for the Southern Railway\'s Hastings line, whose narrow tunnels needed a short engine with its cab sides curved in at the top. Forty were made, and with three cylinders on just four coupled wheels they were among the most powerful 4-4-0s in Europe. They raced holiday expresses to the Kent and Sussex coasts, and later many were given a wide chimney to steam even better.',
   dukedog:'In the 1930s the Great Western needed light engines for the curving lines of mid Wales, so at its Swindon works it took the boilers and cabs of one old class of 4-4-0s and put them on the sturdy double frames of another: twenty-nine were made this way from 1936, and they looked like engines from forty years before. The first were to carry the names of earls, and so they were called Earls, but the railwaymen named them Dukedogs after the two classes they came from. They worked until 1960, and one survives.',
+  cal123:'In the summer of 1888 the railways racing from London to Edinburgh cut hours off the journey, and the Caledonian\'s new single-wheeler, built in Glasgow two years before, ran the last stretch from Carlisle night after night, with one huge pair of driving wheels and a light train behind it. It worked expresses and later the directors\' saloon for decades, was kept when it retired, and has steamed again since; today it stands in Glasgow\'s Riverside Museum.',
+  gnrsingle:'From 1870 Patrick Stirling built about fifty of these graceful engines for the Great Northern\'s expresses between London, York and Edinburgh. Their single pair of 8 ft driving wheels let them run very fast with a light train, and in the races to Scotland of 1888 and 1895 they ran their stretches of the line at great speed. They were thought the most beautiful engines of their day, and the first of them is kept at the National Railway Museum in York.',
+  mrcompound:'In 1902 the Midland Railway built the first of its compounds, which used their steam twice: first in a small cylinder between the frames and then again in two big ones outside. They were smooth, quiet and thrifty, and after 1923 the LMS built nearly two hundred more, which worked expresses all over its lines for thirty years. The first, No. 1000, is kept at the National Railway Museum and has steamed on special trains.',
+  h2atl:'In 1911 the London, Brighton and South Coast Railway built six of these big Atlantics to haul its fast trains, including the famous all-Pullman Southern Belle, between London and the south coast. They were handsome, free-running engines, and the last of them worked boat trains to Newhaven until 1958. None was kept, so volunteers on the Bluebell Railway have built a new one, Beachy Head, from the original drawings.',
+  precedent:'From 1874 the London and North Western built these small but very fast engines at Crewe, and the crews nicknamed them Jumbos. In the races to Scotland in 1895, Hardwicke ran the 141 miles from Crewe to Carlisle, over Shap summit, at an average of 67 mph, a famous run for such a little engine. Hardwicke is kept at the National Railway Museum and has steamed again.',
+  jonesgoods:'In 1894 the Highland Railway bought fifteen engines for heavy trains on its steep line from Perth over the Grampian mountains to Inverness, and they were the first engines in Britain with the 4-6-0 wheel arrangement, later used by thousands more. Designed by David Jones, they were strong and reliable for forty years. The first of them, No. 103, is kept in Glasgow\'s Riverside Museum.',
+  sdj7f:'The Somerset and Dorset line climbed steeply over the Mendip Hills, and in 1914 the Midland Railway\'s works at Derby built six powerful 2-8-0s to haul its coal trains; five more came in 1925. They worked the line for fifty years, and on summer Saturdays they even took holiday trains full of families over the hills to the seaside at Bournemouth. Two have been saved and restored.',
   c35:'Built from 1961 to 1964 at Manchester, these 101 diesel-hydraulics were the Western Region’s mixed-traffic engines, at home on stopping trains, expresses and goods alike. Their smart looks came from industrial designers, and their name from the Hydraulic Mekydro gearbox behind their single fast-running engine. Four are kept in working order on heritage railways today.',
   c42:'In the late 1950s the Western Region chose to copy the German way of building diesels: light, fast-running engines driving the wheels through hydraulic gearboxes. Swindon works built a slimmer version of the German V200 to fit British bridges and tunnels, and from 1958 these engines, each named after a Royal Navy warship, took over the expresses to Devon and Cornwall. The last ran in 1972, and two have been saved.',
   c25:'Over three hundred of these Sulzer-engined diesels were built from 1961 to 1967, making them one of the biggest families of British diesels. They worked all over the Midlands, Wales and the North, on stopping trains, parcels and goods alike, and in summer often hauled holiday trains to the coast. The last ones ran in 1987, and nearly twenty have been saved.',
