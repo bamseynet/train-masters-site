@@ -1743,6 +1743,14 @@ const WHISTLES={
   precedent:{notes:[90,95],mix:[1,0.36],len:0.44,att:0.025},   /* Precedent: the LNWR's high, short whistle */
   jonesgoods:{notes:[64,69],mix:[1,0.58],len:1.05,att:0.08},   /* Jones Goods: the Highland hooter, deep and long */
   sdj7f:{notes:[78,83],mix:[1,0.52],len:0.7,att:0.04},   /* S&DJR 7F: a Derby whistle, lower than the Compound's */
+  /* pack Railcars & geared engines (30 Nov 2026, backlog E3 pack P17) */
+  rdc:{horn:true,notes:[61,65,68],step:0,len:0.9,lp:1700,vol:0.14},   /* Budd RDC: a clear three-chime air horn on the roof */
+  ge44:{horn:true,notes:[69],step:0,len:0.55,lp:2100,vol:0.13},   /* GE 44-tonner: a single short, high toot for the yard */
+  goose:{horn:true,notes:[66,61],step:0.2,len:0.24,lp:2600,vol:0.13},   /* Galloping Goose: a motor car's honking two-note klaxon */
+  doodle:{horn:true,notes:[58,63],step:0,len:1.1,lp:1500,vol:0.14},   /* Doodlebug: a low, mournful two-chime air horn */
+  bilevel:{horn:true,notes:[64,68],step:0,len:0.8,lp:1900,vol:0.14},   /* bi-level commuter set: a bright two-chime for the busy suburban stops */
+  climax:{notes:[57,61,64],mix:[1,0.78,0.52],len:1.45,att:0.18},   /* Climax: a deep three-chime that carries through the woods, a shade above the Shay's */
+  heisler:{notes:[63,68],mix:[1,0.6],len:1.15,att:0.12},   /* Heisler: a shorter, brighter two-note whistle */
   b1:{notes:[81,88],mix:[1,0.42],len:0.7,att:0.035},   /* LNER B1 (24 Nov 2026): the bright, clear single-chime LNER whistle, lower and shorter than the GWR's */
   std5:{notes:[76,83],mix:[1,0.6],len:0.85,att:0.05},   /* BR Standard 5MT (27 Nov 2026): the BR standard whistle, a full, rounded call a shade below the 4MT tank's */
   k4lner:{notes:[79,86],mix:[1,0.45],len:0.78,att:0.04},   /* LNER K4 (27 Nov 2026): the clear single-chime LNER whistle, a shade lower and longer than the B1's, for the glens */
@@ -1781,6 +1789,12 @@ const WHISTLES={
   camel:{notes:[67,71,74],mix:[1,0.78,0.52],len:1.05,att:0.1,bell:true},   /* Camelback Atlantic (28 Nov 2026): a bright, quick chime for a fast express, then its bell */
   mogul:{notes:[70,74],mix:[1,0.6],len:1.15,att:0.1,bell:true},   /* American Mogul (28 Nov 2026): an old-time two-note whistle, then its bell */
   rdg484:{notes:[54,58,61,65],mix:[1,0.94,0.8,0.5],len:1.8,att:0.2,bell:true},   /* Reading-style 4-8-4 (28 Nov 2026): a deep, long, mournful chime, a shade above the Challenger's, then its bell */
+  /* pack American pioneers (30 Nov 2026, backlog E3 pack P16) */
+  sw060:{notes:[67,70,74],mix:[1,0.8,0.55],len:0.8,att:0.06,bell:true},   /* 0-6-0 switcher: a short, bright yard whistle, then its bell */
+  pioneer:{notes:[86,91],mix:[1,0.5],len:0.5,att:0.03},   /* 1831 pioneer: a thin, piping little whistle */
+  johnbull:{notes:[79,84],mix:[1,0.55],len:0.7,att:0.05,bell:true},   /* John Bull style: a plain old two-note whistle, then a ring of its bell */
+  forney:{notes:[72,76,79],mix:[1,0.75,0.45],len:0.75,att:0.05,bell:true},   /* Forney tank: a quick city whistle, then its bell */
+  mason:{notes:[62,66,69],mix:[1,0.85,0.6],len:1.2,att:0.12,bell:true},   /* Mason Bogie: a mellow, hooting chime for the mountains, then its bell */
   br18:{notes:[84,91],mix:[1,0.3],len:0.9,att:0.04},   /* BR 18 4-6-2 (28 Nov 2026, pack German railways): a bright, clear Bavarian whistle with a faint higher note, shorter than the BR 01's */
   br44:{notes:[60,65],mix:[1,0.45],len:1.4,att:0.17},   /* BR 44 2-10-0 (28 Nov 2026): a deep, long, booming goods-engine whistle, a shade higher and rounder than the Kriegslok's */
   br23:{notes:[79,88],mix:[1,0.28],len:0.95,att:0.05},   /* BR 23 2-6-2 (28 Nov 2026): the clear single-note Bundesbahn whistle, a touch lower than the BR 01's */
@@ -1924,6 +1938,7 @@ const WHISTLES={
 /* the Lord Nelson (27 Nov 2026): four cylinders with the cranks set at 135 degrees, not paired, so its eight beats a turn
    are all separate: the soft, quick "eight-beat" for which the class is known */
 const STEAM_BPT={mn:6,wc:6,rscot:6,jub:6,v2:6,a1pc:6,a2:6,schools:6,nelson:8,k4lner:6,br44:6,vics:6,shay:0,sentinel:0,fairlie:8};   /* (28 Nov 2026: the Sentinel's quick engine is geared to its wheels by chains, like the Shay's; the Fairlie's two engines, four beats each) */   /* (the LNER K4: three cylinders, 27 Nov 2026; the BR 44 too, 28 Nov 2026) */
+STEAM_BPT.climax=0; STEAM_BPT.heisler=0;   /* (30 Nov 2026, pack Railcars & geared engines: the geared Climax and Heisler, like the Shay) */
 const beatsPerTurn=k=>STEAM_BPT[k]!=null?STEAM_BPT[k]:4;
 STEAM_BPT.cz498=6;   /* the 498 Albatross: three cylinders (30 Nov 2026, pack Europe's grand expresses) */
 const HERITAGE_SOUNDS={
@@ -1962,6 +1977,13 @@ const HERITAGE_SOUNDS={
   precedent:{kind:'steam',accent:[1,0.86,0.95,0.84],lilt:[1,1.03,0.98,0.99],rate:1.2,pitch:1.08,len:0.86,thump:0.8,crisp:0.52,lp:5600},   /* Precedent: the Jumbo's sharp, quick little bark */
   jonesgoods:{kind:'steam',accent:[1,0.84,0.94,0.82],lilt:[1,1.03,0.98,1.01],rate:1.04,pitch:0.94,len:1.04,thump:1.08,crisp:0.38,lp:4300},   /* Jones Goods: a sturdy beat for the hills */
   sdj7f:{kind:'steam',accent:[1,0.83,0.94,0.81],lilt:[1,1.03,0.97,1.02],rate:0.96,pitch:0.86,len:1.12,thump:1.2,crisp:0.33,lp:3900},   /* S&DJR 7F: a heavy, slogging goods beat */
+  rdc:{kind:'diesel',pulse:[5.4,8.6],fire:[1,0.8,0.9,0.78,0.94,0.8],thump:64,dec:0.034,tw:0.45,body:1.9,rasp:0.62,rc:1250,rdec:0.04,clat:0.14,jit:0.06,lump:0.11,lp:[2000,3700],tc:0.5,whine:[620,1250],wv:0.035,vol:0.066},   /* Budd RDC (30 Nov 2026, pack Railcars & geared engines): two buzzy two-stroke engines under the floor and the torque converters' whine */
+  ge44:{kind:'diesel',pulse:[5.2,8.4],fire:[1,0.7,0.88,0.68,0.92,0.72],thump:60,dec:0.04,tw:0.5,body:1.7,rasp:0.66,rc:1100,rdec:0.05,clat:0.2,jit:0.08,lump:0.17,lp:[1500,3300],whine:[480,860],wv:0.02,vol:0.066},   /* GE 44-tonner: its two small engines chugging a little out of step */
+  goose:{kind:'diesel',pulse:[6.2,9.6],fire:[1,0.9,0.95,0.88],thump:48,dec:0.03,tw:0.35,body:1.4,rasp:0.5,rc:1600,rdec:0.03,clat:0.1,jit:0.05,lump:0.08,lp:[2400,4200],whine:[700,1500],wv:0.05,vol:0.06},   /* Galloping Goose: a petrol lorry engine's quick, smooth hum and its gearbox's whine */
+  doodle:{kind:'diesel',pulse:[4.6,7.6],fire:[1,0.62,0.84,0.58,0.88,0.64],thump:70,dec:0.036,tw:0.45,body:2.1,rasp:0.6,rc:1050,rdec:0.04,clat:0.3,jit:0.09,lump:0.24,lp:[1700,3400],tc:0.5,whine:[380,720],wv:0.03,vol:0.066},   /* Doodlebug: a big, slow, lumpy petrol engine turning its generator */
+  bilevel:{kind:'electric',hum:60,whine:[170,1250],lp:1600,vol:0.056},   /* bi-level commuter set: the overhead current's faint hum under the motors' rising whine */
+  climax:{kind:'steam',accent:[1,0.82,0.92,0.84],lilt:[1,1.03,0.97,1.01],rate:2.3,pitch:1.04,len:0.58,thump:0.74,crisp:0.56,lp:5800},   /* Climax: two cylinders geared fast: a busy, quick beat at a walking pace */
+  heisler:{kind:'steam',accent:[1,0.86,0.94,0.85],lilt:[1,1.02,0.98,1],rate:2.1,pitch:1.0,len:0.62,thump:0.8,crisp:0.5,lp:5400},   /* Heisler: its V-twin geared a little slower: a steady, quick beat */
   c47:{kind:'diesel',pulse:[4.8,7.8],fire:[1,0.62,0.86,0.7,0.95,0.58],thump:58,dec:0.045,tw:0.6,body:1.6,rasp:0.7,rc:1100,rdec:0.05,clat:0.12,jit:0.07,lump:0.14,lp:[1500,3400],whine:[1100,1900],wv:0.045,vol:0.07},
   croc:{kind:'electric',hum:100,whine:[160,980],lp:1400,vol:0.06},
   c91:{kind:'electric',hum:100,whine:[260,1650],lp:2200,vol:0.05},   /* Class 91 (24 Nov 2026): a smooth modern hum, its motors' whine rising high with speed */
@@ -2033,6 +2055,12 @@ const HERITAGE_SOUNDS={
   p36:{kind:'steam',accent:[1,0.82,0.94,0.8],lilt:[1,1.04,0.97,1.02],rate:0.98,pitch:0.8,len:1.15,thump:1.25,crisp:0.33,lp:3800},   /* P36: two big cylinders: a deep, strong, heavy beat */
   ol49:{kind:'steam',accent:[1,0.85,0.95,0.83],lilt:[1,1.02,0.98,1.01],rate:1.02,pitch:0.88,len:1.08,thump:1.1,crisp:0.35,lp:4200},   /* Ol49: two cylinders: a sturdy, plain beat */
   cz498:{kind:'steam',accent:[1,0.9,0.95,0.88,0.97,0.9],lilt:[1,1.01,0.99,1,1.01,0.99],rate:1.0,pitch:0.86,len:1.05,thump:1.1,crisp:0.33,lp:4100},   /* 498 Albatross: three cylinders, six even beats a turn */
+  /* pack American pioneers (30 Nov 2026, backlog E3 pack P16) */
+  sw060:{kind:'steam',accent:[1,0.84,0.95,0.82],lilt:[1,1.03,0.98,1],rate:1.25,pitch:1.0,len:0.85,thump:0.95,crisp:0.5,lp:5000},   /* 0-6-0 switcher: a busy, barking yard beat */
+  pioneer:{kind:'steam',accent:[1,0.8,0.93,0.78],lilt:[1,1.06,0.96,1.02],rate:1.6,pitch:1.42,len:0.5,thump:0.4,crisp:0.75,lp:7800},   /* 1831 pioneer: a tiny, uneven puffing */
+  johnbull:{kind:'steam',accent:[1,0.83,0.94,0.8],lilt:[1,1.05,0.97,1.01],rate:1.5,pitch:1.34,len:0.56,thump:0.48,crisp:0.72,lp:7400},   /* John Bull style: a light, quick beat from its inside cylinders */
+  forney:{kind:'steam',accent:[1,0.86,0.95,0.84],lilt:[1,1.03,0.98,0.99],rate:1.4,pitch:1.2,len:0.65,thump:0.62,crisp:0.62,lp:6600},   /* Forney tank: a quick, crisp city beat */
+  mason:{kind:'steam',accent:[1,0.85,0.96,0.83],lilt:[1,1.02,0.97,1.01],rate:1.35,pitch:1.12,len:0.7,thump:0.7,crisp:0.58,lp:6200},   /* Mason Bogie: a soft, chattering narrow-gauge beat */
   c121:{kind:'diesel',pulse:[5.1,8.1],fire:[1,0.6,0.86,0.56,0.9,0.62],thump:72,dec:0.032,tw:0.4,body:2,rasp:0.58,rc:1150,rdec:0.036,clat:0.32,jit:0.09,lump:0.22,lp:[2100,3800],tc:0.5,whine:[420,780],wv:0.03,vol:0.065},   /* Class 121 (28 Nov 2026): the lumpy, clattering chug of its two old bus-type engines and the mechanical gearbox's low whine */
   c150:{kind:'diesel',pulse:[5.6,8.8],fire:[1,0.76,0.9,0.72,0.92,0.74],thump:80,dec:0.026,tw:0.4,body:2,rasp:0.5,rc:1350,rdec:0.03,clat:0.16,jit:0.06,lump:0.12,lp:[2200,4000],tc:0.5,whine:[800,1500],wv:0.035,vol:0.06},   /* Class 150 (28 Nov 2026): a busy, steady underfloor chug, the gearbox singing as it gathers speed */
   c156:{kind:'diesel',pulse:[5.7,9.0],fire:[1,0.78,0.9,0.75,0.93,0.76],thump:82,dec:0.025,tw:0.4,body:2,rasp:0.48,rc:1400,rdec:0.029,clat:0.14,jit:0.055,lump:0.11,lp:[2200,4000],tc:0.5,whine:[900,1650],wv:0.035,vol:0.058},   /* Class 156 (28 Nov 2026): the Class 150's sister: the same chug, a little smoother and higher */
@@ -3620,6 +3648,35 @@ const TRAIN_TYPES={
     consist:['engF','engR','tender','van','open','van','open','van','open'],liv:{body:'#3e6b3c',lining:'#efe9d6',lining2:'#24402a',frame:'#2a3b28',beam:'#b3262b',wheel:'#3e6b3c',dome:'#3e6b3c',cylinder:'#3e6b3c',chimney:'#151515',smokebox:'#161616'}},
   sdj7f:{name:'S&DJR 7F 2-8-0',short:'S&DJR 7F',group:'Steam',era:'1914',desc:'The heavy goods engine built at Derby in 1914 for the Somerset and Dorset line over the Mendip Hills: four pairs of 4 ft 7½ in coupled wheels and a pony truck, outside cylinders with Walschaerts valve gear in full view, a domed boiler with a square-shouldered Belpaire firebox, a Midland cab and a six-wheeled tender, in plain black. In summer they even hauled holiday trains over the hills to Bournemouth; 45 mph with a long coal train',cost:46000,speed:2.25,steam:true,run:480,fare:5.2,goods:true,hero:true,
     consist:['engF','engR','tender','open','open','open','open','open','open','open','open'],liv:{body:'#1b1b1b',frame:'#1b1b1b',beam:'#b3262b',wheel:'#1b1b1b',dome:'#1b1b1b',cylinder:'#1b1b1b',chimney:'#151515',smokebox:'#151515'}},
+  /* pack Railcars & geared engines (backlog E3 pack P17, 30 Nov 2026): ENGINE_SKUS.rdc / ge44 / goose / climax / heisler
+     / doodle / bilevel, not Pro and not Heritage, soon until their store items exist; hero models near the camera. Generic
+     colours, no names, numbers or emblems. The railcars carry their passengers themselves (unitPax, unit): the RDC one car
+     with a cab at both ends, the Goose one railbus, the Doodlebug with its trailer coach, the bi-level set four tall
+     gallery cars (gallery: its middle cars, see buildCarGeo) with the far driving car turned round (pcR, pcF). The
+     44-tonner a switcher in one carriage place; the Climax and Heisler geared engines (two trucks each) with log cars.
+     RDC: stainless steel (body) */
+  rdc:{name:'Budd RDC Railcar',short:'Budd RDC',group:'Diesel',era:'1949',desc:'The shining stainless steel railcar of 1949: one self-propelled car with a cab at both ends, fluted sides, a long row of windows, a headlight in the curve of the roof at each end and two diesel engines under the floor, so it needs no locomotive and never has to turn round. 85 mph on quiet branch lines and busy suburban runs all over North America',cost:30000,speed:4.25,steam:false,run:260,fare:6.0,goods:false,hero:true,unitPax:2,unit:'a single railcar',
+    consist:['engF','engR'],liv:{body:'#c9cdd1',roof:'#b6babe',wheel:'#202020'}},
+  /* the GE 44-tonner: one carriage place and a short goods train; green (body) with yellow handrails (rail) and frame line (lining) */
+  ge44:{name:'GE 44-Tonner',short:'44-Tonner',group:'Diesel',era:'1940',desc:'The little centre-cab switcher of 1940: a tall cab in the middle with windows all round, a low hood either side for each of its two engines, sloping down to a radiator grille at each end, walkways with handrails and two four-wheeled bogies, in green with yellow handrails. Light enough for the flimsiest branch line and the tightest factory siding; 35 mph with a short goods train',cost:30000,speed:1.75,steam:false,run:380,fare:5.0,goods:true,hero:true,
+    consist:['engT','open','van','open','flat','tankw'],liv:{body:'#2f4b3a',lining:'#e2b43a',rail:'#e2b43a',roof:'#2f4b3a',wheel:'#1e1e1e'}},
+  /* the Galloping Goose style railbus: one car (engF, engR); silver (body), black mudguards (fender), a red stripe along
+     the box (stripe), a grey roof */
+  goose:{name:'Galloping Goose Railbus',short:'Railbus',group:'Diesel',era:'1931',desc:'A railbus in the style of the famous Galloping Goose of 1931: the front of a big motor car, its radiator, long hood, mudguards and headlamps, with a cab for a few passengers, joined to a tall box for the mail and parcels behind, all on railway trucks. Built from old cars and lorries, with a petrol engine under the hood, to keep a poor mountain railway running, it waddled along at 35 mph, silver with black mudguards and a red stripe',cost:12000,speed:1.75,steam:false,run:140,fare:4.6,goods:false,hero:true,unitPax:1,unit:'a single railbus',
+    consist:['engF','engR'],liv:{body:'#b7bbbe',fender:'#1c1c1c',roof:'#9a9ea2',stripe:'#a8322a',wheel:'#202020'}},
+  /* the Climax: two carriage places on two trucks, log cars behind; black with a green cab and tank (lining) */
+  climax:{name:'Climax Geared Logging Engine',short:'Climax',group:'Steam',era:'1893',desc:'A geared logging engine of 1893 from the North American woods: two steeply inclined cylinders, one on each side of the boiler, turn a crankshaft across the frame, and its gears drive a spinning line-shaft down the middle to a gearbox on every axle of its two swivelling trucks. A diamond spark-arresting stack, a wooden cab and a water tank stacked with cordwood, in black with a green cab. 18 mph, hauling log cars up steep, rough tracks',cost:26000,speed:0.9,steam:true,run:270,fare:4.6,goods:true,hero:true,
+    consist:['engF','engR','open','open','open','open','open'],liv:{body:'#1c1c1c',lining:'#2f4a35',smokebox:'#2d2c2b',chimney:'#1c1c1c',dome:'#1c1c1c',wheel:'#1c1c1c',wagon:'#3b3029',load:'#8a6440',logs:true}},
+  /* the Heisler: two carriage places on two trucks, log cars behind; black with a dark red cab and tank (lining) */
+  heisler:{name:'Heisler Geared Logging Engine',short:'Heisler',group:'Steam',era:'1894',desc:'The fastest of the geared logging engines, from 1894: two cylinders set in a V under the boiler, one each side at 45 degrees, turn a crankshaft along the middle of the frame, and a line-shaft takes the drive to each of its two swivelling trucks, where side rods outside the wheels couple the axles. A straight capped stack, a wooden cab and a tank with coal behind, in black with a dark red cab. 25 mph with a train of log cars',cost:28000,speed:1.25,steam:true,run:290,fare:4.7,goods:true,hero:true,
+    consist:['engF','engR','open','open','open','open','open'],liv:{body:'#1c1c1c',lining:'#6b2a22',smokebox:'#2d2c2b',chimney:'#1c1c1c',dome:'#1c1c1c',wheel:'#1c1c1c',wagon:'#3b3029',load:'#8a6440',logs:true}},
+  /* the Doodlebug: the motor car (engF, engR) and its trailer coach; Pullman green (body), a black roof */
+  doodle:{name:'Doodlebug Gas-Electric Railcar',short:'Doodlebug',group:'Diesel',era:'1928',desc:'The gas-electric railcar of 1928, nicknamed the Doodlebug: a flat front with three windows and a big headlight on the roof, a petrol engine turning a generator for the electric motors on its front truck, the radiators along the roof, a baggage room with a big sliding door and seats for passengers behind, in Pullman green with a black roof. 60 mph on quiet country branch lines, pulling a trailer coach',cost:20000,speed:3.0,steam:false,run:200,fare:5.4,goods:false,hero:true,unitPax:2,unit:'a railcar and its trailer',
+    consist:['engF','engR','coach'],liv:{body:'#36553f',roof:'#232323',wheel:'#202020',coachLo:'#36553f',coachHi:'#36553f',roof2:'#232323'}},
+  /* the bi-level commuter set: four tall gallery cars (engF, engR, two middle cars (gallery), pcR, pcF); stainless steel
+     (body) with a blue stripe (stripe) */
+  bilevel:{name:'Bi-Level Commuter Set',short:'Bi-Level Set',group:'Electric',era:'1971',desc:'An electric commuter set of 1971 built of tall gallery cars: four stainless steel cars, each with two decks of seats, the big windows of the lower deck below the smaller ones of the gallery above, wide doors in the middle of each side, a pantograph on the roof, and a driving cab at both ends of the set, with a blue stripe. 75 mph, carrying crowds of commuters in and out of the city',cost:56000,speed:3.75,steam:false,run:560,fare:6.8,goods:false,hero:true,unitPax:6,unit:'a four-car bi-level set',
+    consist:['engF','engR','coach','coach','pcR','pcF'],liv:{body:'#c9cdd1',roof:'#b6babe',stripe:'#2d5aa0',wheel:'#202020',coachLo:'#c9cdd1',coachHi:'#c9cdd1',coachLine:'#2d5aa0',roof2:'#b6babe',gallery:true}},
   /* fifth batch of single-purchase engines (24 Nov 2026): ENGINE_SKUS.b1 / tgv / c33, not Pro and not Heritage; hero
      models near the camera. The LNER B1: two carriage places and a group-standard tender, LNER apple green lined black and
      white (lining: the white), varnished teak coaches */
@@ -3794,6 +3851,22 @@ const TRAIN_TYPES={
     consist:['engF','engR','tender','van','open','van','van','tankw','van'],liv:{body:'#1c1c1c',lining:'#c9a23a',chimney:'#151515',dome:'#cfa53e',smokebox:'#2d2c2b',wheel:'#1c1c1c',cab:'#6e3a20',pilot:'#a3262b',van:'#7a3524'}},
   rdg484:{name:'Reading-style 4-8-4 Freight',short:'Reading 4-8-4',group:'Steam',era:'1945',desc:'A mighty American freight engine of 1945, rebuilt from old freight engines for heavy coal trains: four pairs of 70-inch driving wheels between four-wheeled trucks front and back, a huge boiler, the very wide firebox for burning small anthracite coal, two air pumps hung on the smokebox front, a feedwater heater across its top, the headlight and bell in the middle, white-walled tyres and a big tender on six-wheeled trucks, in black with a graphite smokebox. 60 mph with a long train of coal hoppers',cost:98000,speed:3.0,steam:true,run:1040,fare:6.0,goods:true,hero:true,
     consist:['engF','engR','tender','open','open','open','van','open','open','open','tankw','open','open','open','van'],liv:{body:'#161616',chimney:'#151515',dome:'#161616',smokebox:'#555b61',wheel:'#161616',tyre:'#e4e4de',wagon:'#3b2e26',load:'#262626',van:'#6e3220'}},
+  /* pack American pioneers (30 Nov 2026, backlog E3 pack P16): ENGINE_SKUS.sw060 / pioneer / johnbull / forney / mason, not
+     Pro and not Heritage, soon until their store items exist; hero models near the camera (their looks in USP). Each in one
+     carriage place: the switcher and the two engines of 1831 with a tender, the Forney and the Mason Bogie tank engines
+     with none. frame: the 1831 pioneer's red wooden frame; cab and pilot: varnished wooden cabs and red cowcatchers; stage:
+     the two 1831 engines' little coaches made from stagecoach bodies (coachLo the body, coachHi its panels). Generic
+     colours: no railroad name, herald or number */
+  sw060:{name:'0-6-0 Switcher',short:'Switcher',group:'Steam',era:'1918',desc:'The American yard switcher of 1918, built in hundreds to a standard design: six coupled 51-inch driving wheels and no leading wheels, outside cylinders with Walschaerts valve gear, footboards for the yard crew in place of a cowcatcher, a headlight at each end, a bell on the boiler and a slope-backed tender, cut low at the back so the driver can see where he is backing, in plain black with a graphite smokebox. Busy and patient, 30 mph shuffling a train of boxcars',cost:20000,speed:1.5,steam:true,run:220,fare:4.6,goods:true,hero:true,
+    consist:['engT','tender','van','open','van','tankw','van','open'],liv:{body:'#1a1a1a',chimney:'#151515',dome:'#1a1a1a',smokebox:'#4b5157',wheel:'#1a1a1a',van:'#7a3524'}},
+  pioneer:{name:'1831 Pioneer 0-4-0',short:'Pioneer',group:'Steam',era:'1831',desc:'One of America’s very first engines, in the style of 1831: a little level boiler lagged in green with brass bands on a red wooden frame and four yellow wheels, a very tall smokestack, the cylinders at the back sloping down to the front wheels with long rods, the wheels coupled, no cab at all (the driver stood on an open platform behind the boiler) and a little four-wheeled tender with two water barrels and a pile of firewood. 25 mph with three coaches made from stagecoach bodies',cost:14000,speed:1.25,steam:true,run:160,fare:5.5,goods:false,hero:true,
+    consist:['engT','tender','coach','coach','coach'],liv:{body:'#2f5536',lining:'#cfa53e',chimney:'#1a1a1a',dome:'#cfa53e',smokebox:'#1d1d1d',frame:'#7a2a1e',wheel:'#d2a23a',coachLo:'#d9a92e',coachHi:'#3b2a1c',roof:'#2a2420',roof2:'#2a2420',stage:true}},
+  johnbull:{name:'John Bull-style 2-4-0',short:'John Bull',group:'Steam',era:'1831',desc:'An early American engine in the style of the famous John Bull, built in England in 1831 for a railroad in New Jersey: two pairs of coupled 54-inch red wheels with the cylinders hidden inside under the smokebox and, added in America, a two-wheeled truck with a cowcatcher in front, a tall stack, a big square headlamp, a bell and a little wooden cab; a four-wheeled tender with a water tank and firewood. 30 mph with three coaches made from stagecoach bodies',cost:15000,speed:1.5,steam:true,run:170,fare:5.6,goods:false,hero:true,
+    consist:['engT','tender','coach','coach','coach'],liv:{body:'#3e3024',lining:'#cfa53e',cab:'#c9973a',chimney:'#1a1a1a',dome:'#cfa53e',smokebox:'#1d1d1d',frame:'#262626',pilot:'#a3262b',wheel:'#a3262b',coachLo:'#2f5a3a',coachHi:'#d9b45a',roof:'#2a2420',roof2:'#2a2420',stage:true}},
+  forney:{name:'Forney 0-4-4T',short:'Forney',group:'Steam',era:'1878',desc:'The tank engine Matthias Forney designed for city lines, built in hundreds from 1878 for New York’s elevated railways: two pairs of coupled 42-inch wheels under the boiler, outside cylinders, and the cab, water tank and coal bunker all carried on a four-wheeled truck at the back, so it ran as well backwards as forwards with no tender to turn; a straight stack, a box headlamp at each end, a brass dome and bell and a little cowcatcher, in maroon lined in gold. Quick off the mark, 35 mph with three wooden coaches',cost:19000,speed:1.75,steam:true,run:200,fare:5.8,goods:false,hero:true,
+    consist:['engT','coach','coach','coach'],liv:{body:'#5e1f24',lining:'#d4b04a',chimney:'#161616',dome:'#cfa53e',smokebox:'#1a1a1a',wheel:'#5e1f24',pilot:'#5e1f24',coachLo:'#7a4a24',coachHi:'#7a4a24',roof:'#3b3530',roof2:'#4a4038'}},
+  mason:{name:'Mason Bogie 0-6-4T',short:'Mason Bogie',group:'Steam',era:'1874',desc:'William Mason’s bogie engine of the 1870s for the narrow, twisting lines of the Rocky Mountains: the boiler rests on a swivelling power truck with three pairs of coupled 42-inch wheels, its cylinders at the back of the truck worked by Walschaerts valve gear, one of the first in America, so it could take curves no ordinary engine could; the cab, water tank and fuel ride on a four-wheeled truck behind; a balloon stack, a box headlamp, a red cowcatcher, brass domes and bell, a blue-grey Russia iron boiler and a varnished wooden cab. 30 mph with four little coaches',cost:21000,speed:1.5,steam:true,run:230,fare:5.8,goods:false,hero:true,
+    consist:['engT','coach','coach','coach','coach'],liv:{body:'#56616b',lining:'#cfa53e',cab:'#8a4a24',chimney:'#1a1a1a',dome:'#cfa53e',smokebox:'#1c1c1c',pilot:'#a3262b',wheel:'#a3262b',coachLo:'#2f4f3a',coachHi:'#2f4f3a',roof:'#3b3530',roof2:'#4a4038'}},
   /* pack German railways (28 Nov 2026, backlog E3 pack P6): five Reichsbahn and Bundesbahn steam engines, ENGINE_SKUS.br18
      / br44 / br23 / br64 / br80, not Pro and not Heritage, soon until their store items exist; hero models near the camera
      (heroDRS, each one's look in DRS). Black (the BR 18 green, lined yellow: lining) with red frames and wheels (frame,
@@ -7108,6 +7181,59 @@ function heritVic(id,part,box,dt,poly,L){ const o=VIC[id], b=L.body, ln=L.lining
   if(o.cab==='open') for(const s of [-1,1]) box(b,CB,RF,s>0?CW-0.012:-CW,s>0?CW:-CW+0.012);          /* the open cab's low sides */
   box(BM,XB-0.015,XB+0.015,-0.21,0.21); for(const z of [-0.13,0.13]) dt('#2a2a2a',XB+0.05,z,0.033); }
 for(const id of Object.keys(VIC)) HERIT_2D[id]=(part,box,dt,poly,L)=>heritVic(id,part,box,dt,poly,L);
+/* pack Railcars & geared engines (30 Nov 2026, backlog E3 pack P17): the railcars' shapes (heroUSRail, its far model and
+   its picture from above): XE the front end (x), both: a cab at both ends (the RDC), YC the cantrail's height (the bi-level
+   cars taller), flutes: [from y, to y, step] for the stainless cars' fluting, stripeY / stripeH the stripe's height */
+const USRAIL={
+  rdc:{XE:0.8, both:true, YC:0.555, flutes:[[0.205,0.42,0.016],[0.528,0.548,0.01]]},
+  bilevel:{XE:0.8, both:false, YC:0.655, flutes:[[0.395,0.5,0.0175],[0.59,0.64,0.0167]], stripeY:0.25, stripeH:0.05},
+  doodle:{XE:0.8, both:false, YC:0.555},
+};
+/* the geared engines' drives (heroGeared, heroPoseGeared): YB, RB the boiler's height and radius; the Climax: the
+   crankshaft across the frame at O, its cylinders inclined at a (radians) on each side at zc, crank radius rc,
+   connecting rods lr long, the guides from g0 and the cylinders from c0 to c1 along that line, radius cr; the Heisler:
+   the crankshaft along the frame at (XK, YK), its two cranks dx either side of XK, each cylinder's line at 45 degrees */
+const GEARED={
+  climax:{YB:0.37, RB:0.1, O:[0.06,0.15], a:0.5, zc:0.2, rc:0.035, lr:0.16, g0:0.1, c0:0.22, c1:0.35, cr:0.046},
+  heisler:{YB:0.42, RB:0.095, XK:0.22, YK:0.23, dx:0.04, rc:0.03, lr:0.1, g0:0.05, c0:0.16, c1:0.28, cr:0.04},
+};
+/* pack Railcars & geared engines from above: the railcars' roofs (the RDC's exhaust stacks and headlights at both ends,
+   the bi-level car's pantograph, the Doodlebug's radiators and headlight), their sides and fronts */
+function usRail2D(k,part,box,dt,poly,L){ if(part==='tender') return; const o=USRAIL[k], b=L.body, R=L.roof||b, hi='rgba(255,255,255,0.14)', lo='rgba(0,0,0,0.18)', xe=o.XE, xb=o.both?-xe:-0.81;
+  box(b,xb,xe,-0.205,0.205,0.035); box(R,xb+0.02,xe-0.02,-0.188,0.188,0.04); box(hi,xb+0.04,xe-0.04,-0.08,-0.02); box(lo,xb+0.04,xe-0.04,0.11,0.188);
+  if(k==='rdc'){ for(const m of [1,-1]){ dt('#fff3c4',m*(xe-0.012),0,0.024); box('#141414',m>0?xe:-xe-0.04,m>0?xe+0.04:-xe,-0.03,0.03); } for(const x of [0.28,-0.28]) dt('#141414',x,0.05,0.016); box('rgba(0,0,0,0.2)',-0.25,0.25,-0.06,0.06); }
+  if(k==='bilevel'){ box('#232323',-0.55,-0.35,-0.08,0.08); box('#9a9ea2',-0.485,-0.455,-0.12,0.12); dt('#fff3c4',xe-0.01,0.135,0.016); dt('#fff3c4',xe-0.01,-0.135,0.016); box('#141414',xb-0.012,xb,-0.13,0.13); box('#141414',xe,xe+0.04,-0.03,0.03); }
+  if(k==='doodle'){ for(const z of [-0.115,0.115]){ box('#232323',0.45,0.75,z-0.025,z+0.025); for(let q=0;q<5;q++) box('#5a5d60',0.45,0.75,z-0.02+q*0.01,z-0.016+q*0.01); }
+    dt('#141414',0.42,0,0.02); dt('#c9a240',0.76,0,0.02); dt('#fff3c4',xe-0.01,0,0.03); for(let i=0;i<5;i++) box('rgba(0,0,0,0.25)',-0.12-i*0.14,-0.08-i*0.14,-0.025,0.025);
+    box('#141414',xb-0.012,xb,-0.12,0.12); box('#1b1b1b',xe,xe+0.07,-0.17,0.17,0.02); } }
+for(const id of Object.keys(USRAIL)) HERIT_2D[id]=(part,box,dt,poly,L)=>usRail2D(id,part,box,dt,poly,L);
+/* the Galloping Goose from above: the box's roof, the cab's roof, the hood with its louvres, the black mudguards and the
+   headlamps, the radiator and bumper, the cowcatcher */
+HERIT_2D.goose=(part,box,dt,poly,L)=>{ if(part==='tender') return; const b=L.body, R=L.roof||'#9a9ea2', hi='rgba(255,255,255,0.14)', lo='rgba(0,0,0,0.2)', F=L.fender||'#1c1c1c';
+  box(b,-0.81,0.13,-0.205,0.205,0.02); box(R,-0.8,0.12,-0.19,0.19,0.04); box(hi,-0.78,0.1,-0.08,-0.02); box(lo,-0.78,0.1,0.11,0.19);
+  box(b,0.12,0.55,-0.185,0.185,0.03); box(R,0.14,0.54,-0.16,0.16,0.04); box('#22303c',0.53,0.55,-0.16,0.16);
+  for(const s of [-1,1]) box(F,0.55,0.79,s>0?0.14:-0.205,s>0?0.205:-0.14,0.03);
+  box(b,0.54,0.79,-0.11,0.11,0.03); box(hi,0.56,0.78,-0.06,-0.02); for(let q=0;q<8;q++){ box('rgba(0,0,0,0.25)',0.62+q*0.018,0.625+q*0.018,-0.1,-0.08); box('rgba(0,0,0,0.25)',0.62+q*0.018,0.625+q*0.018,0.08,0.1); }
+  box('#dfe2e5',0.79,0.81,-0.1,0.1); box('#dfe2e5',0.835,0.847,-0.2,0.2); for(const z of [-0.165,0.165]) dt('#fff3c4',0.76,z,0.026);
+  box('#1b1b1b',0.81,0.89,-0.17,0.17,0.02); box('#141414',-0.85,-0.81,-0.03,0.03); };
+/* the GE 44-tonner from above: the deck and its handrails, the two hoods with their stacks and headlights, the cab roof */
+HERIT_2D.ge44=(part,box,dt,poly,L)=>{ if(part==='tender') return; const b=L.body, RL=L.rail||'#e2b43a', hi='rgba(255,255,255,0.14)';
+  box('#2b2b2b',-0.39,0.39,-0.21,0.21,0.01); for(const z of [-0.2,0.2]) box(RL,-0.38,0.38,z-0.004,z+0.004);
+  box(b,-0.37,0.37,-0.12,0.12,0.02); box(hi,-0.36,0.36,-0.07,-0.03); for(const m of [1,-1]){ dt('#141414',m*0.2,0.03,0.014); dt('#fff3c4',m*0.355,0,0.018); box('rgba(0,0,0,0.25)',m>0?0.26:-0.32,m>0?0.32:-0.26,-0.06,0.06); }
+  box(b,-0.11,0.11,-0.2,0.2,0.01); box(L.roof||b,-0.12,0.12,-0.205,0.205,0.02); box(hi,-0.1,0.1,-0.12,-0.04); dt('#3a3a3a',0.03,0,0.014); };
+/* the Climax and Heisler from above: the boiler down the middle with its domes, bell and stack, the cylinders (the
+   Climax's either side, the Heisler's V below), the cab roof, the tank with cordwood or coal */
+function geared2D(k,part,box,dt,poly,L){ if(part==='tender') return; const b=L.body, R=L.lining||'#2f4a35', hi='rgba(255,255,255,0.14)', lo='rgba(0,0,0,0.26)', he=k==='heisler';
+  box('#232323',-0.85,0.85,-0.19,0.19,0.02); box('#6b4a2e',0.815,0.855,-0.2,0.2); box('#6b4a2e',-0.855,-0.815,-0.2,0.2);
+  if(!he) for(const s of [-1,1]){ box('#2d2c2b',0.2,0.36,s>0?0.16:-0.212,s>0?0.212:-0.16,0.02); dt('#1c1c1c',0.06,s*0.19,0.02); }
+  else for(const s of [-1,1]) box('#2d2c2b',0.17,0.27,s>0?0.12:-0.19,s>0?0.19:-0.12,0.02);
+  box(b,-0.02,0.74,-0.1,0.1,0.1); box(hi,0.0,0.72,-0.06,-0.03); box(lo,0.0,0.72,0.04,0.1); box(L.smokebox||'#2d2c2b',0.62,0.74,-0.11,0.11,0.04);
+  dt('#0e0e0e',0.69,0,he?0.05:0.088); dt('#2a2826',0.69,0,he?0.036:0.07); dt(b,0.3,0,0.045); dt(b,0.48,0,0.035); dt('#c9a240',0.4,0,0.028); box(R,0.74,0.8,-0.035,0.035);
+  box('#232323',-0.34,0.0,-0.24,0.24,0.04); box(hi,-0.33,-0.01,-0.2,-0.12); box('#1b1b1b',-0.21,-0.13,-0.04,0.04);
+  box(R,-0.83,-0.36,-0.2,0.2,0.02); box('rgba(0,0,0,0.22)',-0.83,-0.36,0.14,0.2); dt('#232323',-0.42,0,0.03);
+  if(!he) for(let q=0;q<5;q++) box(q%2?'#4f3620':'#6b4a2e',-0.79,-0.47,-0.15+q*0.06,-0.1+q*0.06,0.02);
+  else { box('#161616',-0.79,-0.48,-0.17,0.17,0.04); for(let q=0;q<6;q++) dt('#262626',-0.75+q*0.05,((q*37)%11-5)/40,0.02); } }
+for(const id of Object.keys(GEARED)) HERIT_2D[id]=(part,box,dt,poly,L)=>geared2D(id,part,box,dt,poly,L);
 /* LNER K4 from above (27 Nov 2026): the B1's picture on its own chassis: the cylinders over the pony truck, the high
    boiler with its lined bands, the dome set forward, the very short chimney, the round-topped firebox, the cab roof; the
    group-standard tender with its flared top */
@@ -7581,6 +7707,92 @@ function heritUSS2(id,part,box,dt,poly,L){ const o=USS2[id], b=L.body, hi='rgba(
   if(o.camel) box(RC,o.FX0-0.04,o.FX0+0.08,-0.2,0.2,0.02);   /* the fireman's hood */
 }
 for(const id of Object.keys(USS2)) HERIT_2D[id]=(part,box,dt,poly,L)=>heritUSS2(id,part,box,dt,poly,L);
+/* American pioneers (30 Nov 2026, pack American pioneers, backlog E3 pack P16): each engine's own look, shared by its hero
+   model, its far model and its picture from above. Model units as the other heroes (x along the engine, front +; y up),
+   all five in one carriage place. YB, R: the boiler's centre height and radius from X0 (its back) to X1, the smokebox to
+   XS; FX0 / FB: the firebox's back; RBY: the running board (deck: the 1831 pioneer's open platform); CF, CB: the cab's
+   front and back, EAVE its roof, CW its half width; TB, TH: the tank engines' tank and bunker behind the cab (its back
+   and top); XB / XP: the front beam (XP the switcher's footboards); cyl: the outside cylinders' front and back (the
+   pioneer's: along its sloping line, from the front axle); stackX / stackH, lampX, domeX, sandX, bellX: where the
+   fittings stand; bands: the boiler bands; tender: the switcher's slope-backed tender (H its top at the front, H1 at the
+   back, xs where the slope starts) */
+const USP={
+  /* 0-6-0 switcher (1918): six coupled wheels, outside cylinders with Walschaerts gear, footboards front and back, a
+     headlight on the smokebox door, a steel cab, the slope-backed tender */
+  sw060:{YB:0.38,R:0.09,X0:-0.06,X1:0.25,XS:0.37,FX0:-0.21,RBY:0.26,CF:-0.15,CB:-0.39,EAVE:0.64,CW:0.205,XP:0.42,cyl:[0.31,0.4],
+    stackX:0.3,sandX:0.12,domeX:-0.01,bellX:0.2,bands:[0.17,0.05,-0.04],tender:{H:0.47,H1:0.3,xs:-0.02}},
+  /* 1831 pioneer (DeWitt Clinton style): a little level boiler, a very tall stack at its front, the dome over the
+     firebox, an open platform at the back, the cylinders beside it sloping down to the front axle */
+  pioneer:{YB:0.29,R:0.072,X0:-0.2,X1:0.21,XS:0.27,FB:-0.265,deck:0.215,XB:0.33,XR:-0.375,stackX:0.24,stackH:0.38,domeX:-0.15,bands:[0.13,0.02,-0.09],cyl:[0.375,0.485]},
+  /* John Bull style (1831, as it ran in America): inside cylinders, a two-wheeled truck with a cowcatcher, a tall stack,
+     the big square headlamp, a bell on its frame, a tall dome over the firebox, a little wooden cab */
+  johnbull:{YB:0.31,R:0.078,X0:-0.17,X1:0.2,XS:0.29,RBY:0.225,CF:-0.27,CB:-0.385,EAVE:0.58,CW:0.19,XB:0.36,stackX:0.225,stackH:0.27,lampX:0.305,domeX:-0.205,bellX:0.08,bands:[0.12,0.0,-0.11]},
+  /* Forney 0-4-4T (1878): outside cylinders, a straight stack, the box headlamp, a closed cab, the tank and coal bunker
+     behind it on the four-wheeled truck */
+  forney:{YB:0.34,R:0.078,X0:-0.06,X1:0.24,XS:0.355,FX0:-0.13,RBY:0.24,CF:-0.1,CB:-0.27,TB:-0.42,EAVE:0.6,CW:0.2,TH:0.45,XB:0.37,cyl:[0.25,0.34],
+    stackX:0.285,lampX:0.35,domeX:0.03,bellX:0.14,bands:[0.17,0.08,-0.01]},
+  /* Mason Bogie 0-6-4T (1874): the boiler on the swivelling power truck (its cowcatcher and cylinders on the truck), a
+     balloon stack, the box headlamp, brass bell and dome, a wooden cab, the tank and fuel behind it on a four-wheeled truck
+     (its axles at trail) */
+  mason:{YB:0.35,R:0.08,X0:-0.03,X1:0.2,XS:0.36,FX0:-0.1,RBY:0.24,CF:-0.08,CB:-0.26,TB:-0.42,EAVE:0.62,CW:0.2,TH:0.44,
+    stackX:0.24,lampX:0.335,domeX:0.0,bellX:0.1,bands:[0.15,0.06],trail:[-0.22,-0.34]},
+};
+/* the five from above: running boards and platforms, pilots or footboards, cylinders and rods, the boiler with its bands,
+   the smokebox, stack, domes, bell and headlamp, the cab roof, the tank and bunker; the tenders with their coal, barrels
+   or firewood; the wheels just showing outside the early engines' frames */
+function heritUSP(id,part,box,dt,poly,L){ const o=USP[id], b=L.body, hi='rgba(255,255,255,0.15)', lo='rgba(0,0,0,0.28)', dark='#1b1b1b', BR='#cfa53e', SM=L.smokebox||'#1d1d1d', ST=L.chimney||'#1a1a1a', WD='#7a5030', WD2='#5e3c22';
+  const boiler=(x0,x1,r)=>{ box(b,x0,x1,-r,r,0.02); box(hi,x0,x1,-r*0.48,-r*0.08); box(lo,x0,x1,r*0.5,r); for(const x of o.bands||[]) box(L.lining||'#0e0e0e',x-0.005,x+0.005,-r,r); };
+  const logs=(x0,x1,w)=>{ box(WD2,x0,x1,-w,w,0.01); for(let i=0;x0+0.02+i*0.04<x1;i++){ const x=x0+0.02+i*0.04; box(i%2?WD:WD2,x-0.017,x+0.017,-w+0.01,w-0.01,0.01); box('rgba(255,255,255,0.12)',x-0.011,x-0.004,-w+0.01,w-0.01); } };
+  const pilot=(x,col,l=0.105)=>{ poly(col,[[x,-0.2],[x+l,0],[x,0.2]]); for(let i=1;i<6;i++){ const z=-0.2+i*0.0667; box('rgba(0,0,0,0.3)',x,x+l*(1-Math.abs(z)/0.2),z-0.003,z+0.003); } };
+  const lamp=x=>{ box('#141414',x-0.035,x+0.035,-0.035,0.035,0.006); box(BR,x-0.03,x+0.03,-0.03,0.03); box('#141414',x-0.02,x+0.02,-0.02,0.02); };
+  if(id==='sw060'){ const XS=o.XS, XP=o.XP;
+    if(part==='tender'){ const t=o.tender; box(dark,-0.37,0.36,-0.215,0.215,0.02); box(b,-0.36,0.35,-0.21,0.21,0.03); box('rgba(255,255,255,0.1)',-0.36,t.xs,-0.21,0.21,0.03); box(hi,-0.36,0.35,-0.16,-0.11);
+      box('#121212',0.06,0.34,-0.19,0.19,0.02); for(let q=0;q<7;q++) dt(q%2?'#2b2b2b':'#222',0.09+((q*37)%22)/100,(((q*53)%100)/100-0.5)*0.28,0.03);
+      dt('#2c2c2c',-0.15,0,0.035); dt('#555',-0.15,0,0.018); dt('#fff2b8',-0.33,0,0.022);
+      box('#141414',-0.39,-0.37,-0.21,0.21); for(const s of [-1,1]) box(dark,-0.45,-0.38,s>0?0.06:-0.2,s>0?0.2:-0.06); box('#2a2a2a',-0.44,-0.39,-0.03,0.03); return; }
+    for(const s of [-1,1]){ box(b,o.cyl[0],o.cyl[1],s>0?0.2:-0.24,s>0?0.24:-0.2,0.01); box('#b9bcbf',-0.2,o.cyl[0],s>0?0.222:-0.232,s>0?0.232:-0.222); box(dark,XP+0.01,XP+0.06,s>0?0.06:-0.2,s>0?0.2:-0.06); }   /* cylinders, rods, footboards */
+    box(dark,o.CB+0.01,XS+0.01,-0.22,0.22,0.02); box('#141414',XP-0.015,XP+0.015,-0.21,0.21); box('#2a2a2a',XP+0.02,XP+0.06,-0.03,0.03);   /* running board, pilot beam, coupler */
+    box(b,o.FX0,o.X0,-o.R-0.006,o.R+0.006,0.02); boiler(o.X0,o.X1,o.R);
+    box(SM,o.X1,XS,-o.R-0.01,o.R+0.01,0.03); box('rgba(255,255,255,0.08)',o.X1,XS,-0.05,-0.02); dt('#fff2b8',XS+0.03,0,0.022);
+    dt(ST,o.stackX,0,0.042); dt('#0a0a0a',o.stackX,0,0.03); dt(b,o.sandX,0,0.04); dt(b,o.domeX,0,0.045); dt(hi,o.domeX-0.01,-0.012,0.018); dt(BR,o.bellX,0,0.026);
+    dt(BR,o.X0-0.04,-0.02,0.012); dt(BR,o.X0-0.04,0.02,0.012);
+    box('#101010',o.CB-0.01,o.CF+0.025,-o.CW-0.015,o.CW+0.015,0.03); box('rgba(255,255,255,0.1)',o.CB,o.CF,-0.08,-0.03); box('#2a2a2a',(o.CB+o.CF)/2-0.06,(o.CB+o.CF)/2+0.06,-0.04,0.04); return; }
+  if(id==='pioneer'){ const FR=L.frame||'#7a2a1e', WH=L.wheel||'#d2a23a';
+    if(part==='tender'){ box(WD,-0.36,0.36,-0.22,0.22,0.01); for(const s of [-1,1]){ box(WD2,-0.35,0.35,s>0?0.205:-0.225,s>0?0.225:-0.205); box(WH,-0.22,-0.12,s>0?0.19:-0.205,s>0?0.205:-0.19); box(WH,0.12,0.22,s>0?0.19:-0.205,s>0?0.205:-0.19); }
+      for(let i=0;i<7;i++) box('rgba(0,0,0,0.18)',-0.33+i*0.1,-0.325+i*0.1,-0.2,0.2);   /* planks */
+      for(const z of [-0.1,0.1]){ dt('#3a2a1c',-0.2,z,0.088); dt(WD,-0.2,z,0.08); dt('#262626',-0.2,z,0.07); dt(WD2,-0.2,z,0.062); }   /* the water barrels */
+      logs(0.0,0.33,0.18); box(FR,0.34,0.37,-0.21,0.21); box(FR,-0.37,-0.34,-0.21,0.21); return; }
+    for(const s of [-1,1]){ for(const x of [0.11,-0.11]) box(WH,x-0.09,x+0.09,s>0?0.19:-0.205,s>0?0.205:-0.19);
+      box(FR,-0.37,0.34,s>0?0.125:-0.145,s>0?0.145:-0.125);
+      box(b,-0.37,-0.26,s>0?0.205:-0.24,s>0?0.24:-0.205,0.01); box(BR,-0.27,-0.26,s>0?0.205:-0.24,s>0?0.24:-0.205); box('#c9ccc8',-0.22,0.12,s>0?0.235:-0.24,s>0?0.24:-0.235); }   /* wheels, frames, cylinders, rods */
+    box(WD2,o.XR,o.FB,-0.21,0.21,0.01); for(let i=0;i<4;i++) box('rgba(0,0,0,0.2)',o.XR+0.02+i*0.028,o.XR+0.024+i*0.028,-0.2,0.2);   /* the platform */
+    for(const s of [-1,1]) box('#8f9498',o.XR+0.01,o.FB,s>0?0.19:-0.2,s>0?0.2:-0.19);
+    box(b,o.FB,o.X0,-o.R-0.01,o.R+0.01,0.03); boiler(o.X0,o.X1,o.R); box(SM,o.X1,o.XS,-o.R-0.006,o.R+0.006,0.02);
+    dt('#0a0a0a',o.stackX,0,0.04); dt(ST,o.stackX,0,0.034); dt('#000',o.stackX,0,0.022); dt(L.dome||BR,o.domeX,0,0.04); dt('rgba(255,255,255,0.35)',o.domeX-0.01,-0.01,0.014);
+    box(FR,o.XB-0.015,o.XB+0.015,-0.21,0.21); for(const z of [-0.13,0.13]) dt(WD2,o.XB+0.035,z,0.028); return; }
+  if(id==='johnbull'){ const CAB=L.cab||'#c9973a', CABD='#6e4c22', PIL=L.pilot||'#a3262b', WH=L.wheel||'#a3262b';
+    if(part==='tender'){ box(dark,-0.36,0.36,-0.215,0.215,0.01); for(const s of [-1,1]) for(const x of [0.17,-0.17]) box(WH,x-0.055,x+0.055,s>0?0.19:-0.205,s>0?0.205:-0.19);
+      box(CAB,-0.34,-0.0,-0.205,0.205,0.02); box(hi,-0.33,-0.01,-0.16,-0.11); box(CABD,-0.34,-0.0,-0.205,-0.198); box(CABD,-0.34,-0.0,0.198,0.205); dt('#2a2a2a',-0.2,0,0.035);
+      logs(0.02,0.34,0.19); box(PIL,0.34,0.37,-0.21,0.21); box(PIL,-0.37,-0.34,-0.21,0.21); return; }
+    pilot(o.XB+0.015,PIL); box(PIL,o.XB-0.015,o.XB+0.015,-0.21,0.21);
+    for(const s of [-1,1]){ for(const x of [0.09,-0.15]) box(WH,x-0.1,x+0.1,s>0?0.19:-0.205,s>0?0.205:-0.19); box(WH,0.24,0.34,s>0?0.19:-0.205,s>0?0.205:-0.19); box('#c9ccc8',-0.18,0.12,s>0?0.222:-0.23,s>0?0.23:-0.222); }
+    box(dark,o.CB,o.CF+0.01,-0.2,0.2,0.01); box(b,o.CF,o.X0,-o.R-0.01,o.R+0.01,0.03); boiler(o.X0,o.X1,o.R); box(SM,o.X1,o.XS,-o.R-0.008,o.R+0.008,0.02);
+    dt('#0a0a0a',o.stackX,0,0.05); dt(ST,o.stackX,0,0.045); dt('#000',o.stackX,0,0.03); lamp(o.lampX); dt(BR,o.bellX,0,0.026); dt(L.dome||BR,o.domeX,0,0.045); dt('rgba(255,255,255,0.35)',o.domeX-0.012,-0.012,0.016);
+    box(CABD,o.CB-0.015,o.CF+0.02,-o.CW-0.02,o.CW+0.02,0.03); box('rgba(255,255,255,0.12)',o.CB,o.CF,-0.08,-0.03); return; }
+  if(id==='forney'||id==='mason'){ if(part==='tender') return; const ma=id==='mason', CAB=ma?(L.cab||'#8a4a24'):b, ROOF=ma?'#5a3018':'#2a2624', PIL=L.pilot||'#a3262b', LN=L.lining||null, XB=ma?0.36:o.XB;
+    pilot(XB+0.015,PIL,ma?0.105:0.09); box(ma?PIL:'#141414',XB-0.015,XB+0.015,-0.21,0.21);
+    for(const s of [-1,1]){ const cy=ma?[-0.205,-0.125]:o.cyl; box(b,cy[0],cy[1],s>0?0.2:-0.24,s>0?0.24:-0.2,0.01); box('#b9bcbf',ma?-0.1:-0.08,ma?0.24:o.cyl[0],s>0?0.222:-0.232,s>0?0.232:-0.222); }   /* cylinders (the Mason's at the back of its power truck), rods */
+    box(dark,o.TB,o.XS+0.01,-0.215,0.215,0.02); if(LN){ box(LN,o.CB,o.XS,-0.217,-0.211); box(LN,o.CB,o.XS,0.211,0.217); }
+    box(b,o.FX0,o.X0,-o.R-0.006,o.R+0.006,0.02); boiler(o.X0,o.X1,o.R); box(SM,o.X1,o.XS,-o.R-0.008,o.R+0.008,0.03); box('rgba(255,255,255,0.08)',o.X1,o.XS,-0.05,-0.02);
+    if(ma){ dt('rgba(0,0,0,0.3)',o.stackX+0.005,0.012,0.08); dt(ST,o.stackX,0,0.078); dt('#333',o.stackX,0,0.066); dt('#0a0a0a',o.stackX,0,0.054); }   /* the balloon stack */
+    else { dt(ST,o.stackX,0,0.036); dt('#0a0a0a',o.stackX,0,0.026); }
+    lamp(o.lampX); dt(L.dome||BR,o.domeX,0,0.042); dt('rgba(255,255,255,0.35)',o.domeX-0.01,-0.012,0.015); dt(BR,o.bellX,0,0.026);
+    box(CAB,o.CB,o.CF,-o.CW,o.CW,0.02); box(ROOF,o.CB-0.015,o.CF+0.02,-o.CW-0.012,o.CW+0.012,0.03); box('rgba(255,255,255,0.12)',o.CB,o.CF,-0.08,-0.03);
+    box(b,o.TB,o.CB,-0.2,0.2,0.02); box(hi,o.TB,o.CB,-0.16,-0.11); if(LN){ box(LN,o.TB+0.01,o.CB-0.01,-0.2,-0.194); box(LN,o.TB+0.01,o.CB-0.01,0.194,0.2); }
+    box('#121212',o.CB-0.09,o.CB-0.01,-0.17,0.17,0.02); for(let q=0;q<5;q++) dt(q%2?'#2b2b2b':'#222',o.CB-0.08+((q*37)%7)/100,(((q*53)%100)/100-0.5)*0.26,0.025);   /* the coal at the front of the tank */
+    dt('#2c2c2c',o.TB+0.07,0,0.03); lamp(o.TB+0.03); box('#141414',o.TB-0.03,o.TB,-0.2,0.2); box('#2a2a2a',o.TB-0.06,o.TB-0.03,-0.03,0.03); return; }
+}
+for(const id of Object.keys(USP)) HERIT_2D[id]=(part,box,dt,poly,L)=>heritUSP(id,part,box,dt,poly,L);
 /* German railways steam (28 Nov 2026, pack German railways): each engine's own look, shared by its hero model (heroDRS), its
    far model and its picture from above. Model units as the other heroes (x along the engine, front +; y up). rD, dx: the
    coupled wheels (HERO_SPEC takes them from here); YB, RB: the boiler's centre height and radius (parallel boilers); X0 the
@@ -8899,6 +9111,11 @@ function drawCar2D(t,kind,i,len,wid){
       break; }
     case 'coach': case 'emu': {
       const lo=L.coachLo||L.body, hi=L.coachHi||L.body;
+      if(kind==='coach'&&L.stage){ const ls=len*0.6, h=ls/2;   /* pack American pioneers (30 Nov 2026): a coach made from a stagecoach body (the 1831 engines' trains): the underframe, the body, the roof with its luggage and the driver's seat, link couplings */
+        fill('#2a2420',-len*0.38,-hw*0.8,len*0.76,wid*0.8); fill(lo,-h,-hw*0.9,ls,wid*0.9,wid*0.3); fill(L.roof2||L.roof||'#2a2420',-h+ls*0.06,-hw*0.7,ls*0.88,wid*0.7,wid*0.2);
+        fill('#5a4632',-h+ls*0.22,-hw*0.42,ls*0.42,wid*0.42,wid*0.05); fill(hi,h-ls*0.16,-hw*0.6,ls*0.1,wid*0.6);
+        fill('#1a1a1a',len*0.38,-wid*0.04,len*0.06,wid*0.08); fill('#1a1a1a',-len*0.44,-wid*0.04,len*0.06,wid*0.08);
+        break; }
       if(kind==='coach'&&L.short4){ const l4=len*0.74, h4=l4/2;   /* the Terrier's short four-wheeled coaches */
         fill(lo,-h4,-hw*0.92,l4,wid*0.92,wid*0.1); fill(L.roof2||L.roof||'#6a6a6a',-h4+l4*0.03,-hw*0.7,l4*0.94,wid*0.7,wid*0.25);
         ctx.fillStyle='rgba(0,0,0,0.2)'; for(let k=0;k<3;k++) ctx.fillRect(-h4+l4*(0.2+k*0.3),-hw*0.12,l4*0.05,wid*0.12);   /* lamp tops */
@@ -10445,6 +10662,13 @@ ENGINE_SKUS.h2atl={sku:'trainmasters.engine.h2atl',added:'2026-11-30'};   /* on 
 ENGINE_SKUS.precedent={sku:'trainmasters.engine.precedent',added:'2026-11-30'};   /* on sale 2026-11-30 (Amazon item Approved, Play product active; New for 14 days) */   /* LNWR Precedent 2-4-0 (30 Nov 2026, pack Victorian Britain): soon until its store items exist */
 ENGINE_SKUS.jonesgoods={sku:'trainmasters.engine.jonesgoods',added:'2026-11-30'};   /* on sale 2026-11-30 (Amazon item Approved, Play product active; New for 14 days) */   /* Highland Jones Goods 4-6-0 (30 Nov 2026, pack Victorian Britain): soon until its store items exist */
 ENGINE_SKUS.sdj7f={sku:'trainmasters.engine.sdj7f',added:'2026-11-30'};   /* on sale 2026-11-30 (Amazon item Approved, Play product active; New for 14 days) */   /* S&DJR 7F 2-8-0 (30 Nov 2026, pack Victorian Britain): soon until its store items exist */
+ENGINE_SKUS.rdc={sku:'trainmasters.engine.rdc',soon:true};   /* Budd RDC railcar (30 Nov 2026, pack Railcars & geared engines): soon until its store items exist */
+ENGINE_SKUS.ge44={sku:'trainmasters.engine.ge44',soon:true};   /* GE 44-tonner (30 Nov 2026, pack Railcars & geared engines): soon until its store items exist */
+ENGINE_SKUS.goose={sku:'trainmasters.engine.goose',soon:true};   /* Galloping Goose style railbus (30 Nov 2026, pack Railcars & geared engines): soon until its store items exist */
+ENGINE_SKUS.climax={sku:'trainmasters.engine.climax',soon:true};   /* Climax geared engine (30 Nov 2026, pack Railcars & geared engines): soon until its store items exist */
+ENGINE_SKUS.heisler={sku:'trainmasters.engine.heisler',soon:true};   /* Heisler geared engine (30 Nov 2026, pack Railcars & geared engines): soon until its store items exist */
+ENGINE_SKUS.doodle={sku:'trainmasters.engine.doodle',soon:true};   /* Doodlebug gas-electric railcar (30 Nov 2026, pack Railcars & geared engines): soon until its store items exist */
+ENGINE_SKUS.bilevel={sku:'trainmasters.engine.bilevel',soon:true};   /* bi-level commuter set (30 Nov 2026, pack Railcars & geared engines): soon until its store items exist */
 ENGINE_SKUS.c35={sku:'trainmasters.engine.c35',added:'2026-11-28'};   /* on sale 28 Nov 2026 (Amazon item Approved, Play product active; New for 14 days) */   /* Class 35 Hymek (27 Nov 2026, pack BR diesels II): soon until its store items exist */
 ENGINE_SKUS.c42={sku:'trainmasters.engine.c42',added:'2026-11-28'};   /* on sale 28 Nov 2026 (Amazon item Approved, Play product active; New for 14 days) */   /* Class 42 Warship (27 Nov 2026, pack BR diesels II): soon until its store items exist */
 ENGINE_SKUS.c25={sku:'trainmasters.engine.c25',added:'2026-11-28'};   /* on sale 28 Nov 2026 (Amazon item Approved, Play product active; New for 14 days) */   /* Class 25 (27 Nov 2026, pack BR diesels II): soon until its store items exist */
@@ -10487,6 +10711,11 @@ ENGINE_SKUS.tenwheel={sku:'trainmasters.engine.tenwheel',added:'2026-11-28'};   
 ENGINE_SKUS.camel={sku:'trainmasters.engine.camel',added:'2026-11-28'};   /* on sale 2026-11-28 (Amazon item Approved, Play product active; New for 14 days) */   /* Camelback Atlantic 4-4-2 (28 Nov 2026, pack American steam II): soon until its store items exist */
 ENGINE_SKUS.mogul={sku:'trainmasters.engine.mogul',added:'2026-11-28'};   /* on sale 2026-11-28 (Amazon item Approved, Play product active; New for 14 days) */   /* American Mogul 2-6-0 (28 Nov 2026, pack American steam II): soon until its store items exist */
 ENGINE_SKUS.rdg484={sku:'trainmasters.engine.rdg484',added:'2026-11-28'};   /* on sale 2026-11-28 (Amazon item Approved, Play product active; New for 14 days) */   /* Reading-style 4-8-4 Freight (28 Nov 2026, pack American steam II): soon until its store items exist */
+ENGINE_SKUS.sw060={sku:'trainmasters.engine.sw060',added:'2026-11-30'};   /* on sale 2026-11-30 (Amazon item Approved, Play product active; New for 14 days) */   /* 0-6-0 switcher (30 Nov 2026, pack American pioneers): soon until its store items exist */
+ENGINE_SKUS.pioneer={sku:'trainmasters.engine.pioneer',added:'2026-11-30'};   /* on sale 2026-11-30 (Amazon item Approved, Play product active; New for 14 days) */   /* 1831 pioneer 0-4-0 (30 Nov 2026, pack American pioneers): soon until its store items exist */
+ENGINE_SKUS.johnbull={sku:'trainmasters.engine.johnbull',added:'2026-11-30'};   /* on sale 2026-11-30 (Amazon item Approved, Play product active; New for 14 days) */   /* John Bull-style 2-4-0 (30 Nov 2026, pack American pioneers): soon until its store items exist */
+ENGINE_SKUS.forney={sku:'trainmasters.engine.forney',added:'2026-11-30'};   /* on sale 2026-11-30 (Amazon item Approved, Play product active; New for 14 days) */   /* Forney 0-4-4T (30 Nov 2026, pack American pioneers): soon until its store items exist */
+ENGINE_SKUS.mason={sku:'trainmasters.engine.mason',added:'2026-11-30'};   /* on sale 2026-11-30 (Amazon item Approved, Play product active; New for 14 days) */   /* Mason Bogie 0-6-4T (30 Nov 2026, pack American pioneers): soon until its store items exist */
 ENGINE_SKUS.br18={sku:'trainmasters.engine.br18',added:'2026-11-28'};   /* on sale 2026-11-28 (Amazon item Approved, Play product active; New for 14 days) */   /* BR 18 4-6-2 (28 Nov 2026, pack German railways): soon until its store items exist */
 ENGINE_SKUS.br44={sku:'trainmasters.engine.br44',added:'2026-11-28'};   /* on sale 2026-11-28 (Amazon item Approved, Play product active; New for 14 days) */   /* BR 44 2-10-0 (28 Nov 2026, pack German railways): soon until its store items exist */
 ENGINE_SKUS.br23={sku:'trainmasters.engine.br23',added:'2026-11-28'};   /* on sale 2026-11-28 (Amazon item Approved, Play product active; New for 14 days) */   /* BR 23 2-6-2 (28 Nov 2026, pack German railways): soon until its store items exist */
@@ -10609,6 +10838,10 @@ const ENGINE_PACKS=[
      together; soon (hidden everywhere) until its store items and its engines' exist */
   {id:'victorian', name:'Victorian Britain',               blurb:'Seven engines from the age of steam’s first great races, from the eight-foot Stirling Single to the first British 4-6-0',
     types:['cal123','gnrsingle','mrcompound','h2atl','precedent','jonesgoods','sdj7f'], added:'2026-11-30'},
+  /* Railcars & geared engines (backlog E3 pack P17, 30 Nov 2026): seven American railcars, a little switcher and two geared
+     logging engines, built whole and released together; soon (hidden everywhere) until its store items and its engines' exist */
+  {id:'railcars',  name:'Railcars & geared engines',       blurb:'Seven American workers, from the shining stainless railcar to the geared engines of the logging woods',
+    types:['rdc','ge44','goose','climax','heisler','doodle','bilevel'], soon:true},
   /* BR diesels II (backlog E3 pack P2, 27 Nov 2026): seven British diesels, built whole and released together; soon
      (hidden everywhere) until its store items and its engines' exist */
   {id:'diesels2',  name:'BR diesels II',                   blurb:'Seven more British diesels, from the Western’s hydraulics to Britain’s first main-line diesel',
@@ -10625,6 +10858,10 @@ const ENGINE_PACKS=[
      together; soon (hidden everywhere) until its store items and its engines' exist */
   {id:'ussteam2',  name:'American steam II',               blurb:'Six more North American steam engines, from an old-time Mogul to a heavy 4-8-4 coal hauler',
     types:['mikado','consol','tenwheel','camel','mogul','rdg484'], added:'2026-11-28'},
+  /* American pioneers (backlog E3 pack P16, 30 Nov 2026): five North American engines from 1831 to 1918, built whole and
+     released together; soon (hidden everywhere) until its store items and its engines' exist */
+  {id:'uspioneers', name:'American pioneers',              blurb:'Five American engines, from the very first railroads of 1831 with their stagecoach trains to the busy yard switcher',
+    types:['sw060','pioneer','johnbull','forney','mason'], added:'2026-11-30'},
   /* German railways (backlog E3 pack P6, 28 Nov 2026): eight German engines, steam, diesel and electric, built whole and
      released together; soon (hidden everywhere) until its store items and its engines' exist */
   {id:'germany',   name:'German railways',                 blurb:'Eight German engines, from a little shunting tank to the fast electrics and the white high-speed train',
@@ -14042,6 +14279,39 @@ void main(){ gl_FragColor=texture2D(map,vUv);
       if(sp.gear!=='hidden') bx(d1-0.03,o.cyl?o.cyl[0]:d0+0.03,o.cyl?sp.yc:ay,s*0.226,0.018,0.012,ROD); }
     wh(sp.dx,sp.rD,WH); for(const [x,r,on] of sp.small) if(on==='e') wh([x],r,DK); }
   for(const id of Object.keys(VIC)) HERO_FAR[id]=(K,part)=>heroFarVic(K,part,id);
+  /* pack Railcars & geared engines far away (30 Nov 2026): the railcars' bodies, roofs, window rows, ends and wheels (the
+     RDC's headlights at both ends, the bi-level car's stripe and pantograph, the Doodlebug's radiators and headlight) */
+  function heroFarUSRail(K,k){ const {bx,cx,up,wh,C,body,L}=K, o=USRAIL[k], sp=HERO_SPEC[k], DK=C('#202020'), BLK=C('#141414'), WIN=C('#22303c'), ROOF=C(L.roof||L.body), LENS=C('#fff3c4'), xe=o.XE, xb=o.both?-xe:-0.81, YC=o.YC;
+    bx(xb,xe,(0.17+YC)/2,0,YC-0.17,0.41,body); bx(xb+0.01,xe-0.01,YC+0.03,0,0.06,0.37,ROOF); bx(xb+0.04,xe-0.04,YC+0.062,0,0.012,0.22,ROOF);
+    if(k==='rdc'){ bx(-0.6,0.6,0.478,0,0.072,0.416,WIN); for(const m of [1,-1]){ bx(m>0?xe:-xe-0.004,m>0?xe+0.004:-xe,0.475,0,0.08,0.34,WIN); cx(m>0?xe-0.035:-xe-0.005,m>0?xe+0.005:-xe+0.035,YC+0.03,0,0.026,LENS,8); } }
+    if(k==='bilevel'){ bx(-0.71,0.49,0.335,0,0.075,0.416,WIN); bx(-0.71,0.63,0.545,0,0.06,0.416,WIN); bx(xb,xe,0.25,0,0.05,0.414,C(L.stripe||'#2d5aa0')); bx(xe,xe+0.004,0.595,0,0.085,0.32,WIN); bx(-0.55,-0.35,YC+0.1,0,0.012,0.2,DK); bx(xb-0.012,xb,0.4,0,0.4,0.26,BLK); }
+    if(k==='doodle'){ bx(-0.78,0.1,0.475,0,0.078,0.416,WIN); bx(0.71,0.77,0.475,0,0.075,0.416,WIN); bx(xe,xe+0.004,0.475,0,0.085,0.34,WIN); cx(xe-0.04,xe+0.015,YC+0.045,0,0.035,BLK,8); bx(0.45,0.75,YC+0.072,0,0.03,0.28,DK); bx(xb-0.012,xb,0.37,0,0.38,0.25,BLK); }
+    bx(-0.4,0.4,0.12,0,0.08,0.3,BLK); const a=sp.bog, w=sp.wb; wh([a+w,a-w,-a+w,-a-w],sp.rD,DK); }
+  for(const id of Object.keys(USRAIL)) HERO_FAR[id]=K=>heroFarUSRail(K,id);
+  /* the Galloping Goose far away: the box, the cab and its windows, the hood, mudguards, radiator and headlamps, wheels */
+  HERO_FAR.goose=(K)=>{ const {bx,cx,up,wh,C,body,L}=K, sp=HERO_SPEC.goose, DK=C('#202020'), BLK=C('#141414'), WIN=C('#22303c'), ROOF=C(L.roof||'#9a9ea2'), F=C(L.fender||'#1c1c1c'), CHR=C('#dfe2e5'), LENS=C('#fff3c4');
+    bx(-0.81,0.13,0.4,0,0.4,0.41,body); bx(-0.8,0.12,0.625,0,0.05,0.36,ROOF); if(L.stripe) bx(-0.8,0.12,0.25,0,0.03,0.414,C(L.stripe));
+    bx(0.12,0.55,0.37,0,0.34,0.37,body); bx(0.13,0.54,0.56,0,0.04,0.32,ROOF); bx(0.2,0.5,0.455,0,0.09,0.374,WIN); bx(0.55,0.554,0.465,0,0.1,0.3,WIN);
+    bx(0.54,0.79,0.31,0,0.22,0.22,body); bx(0.55,0.79,0.26,0,0.06,0.41,F); bx(0.79,0.81,0.31,0,0.22,0.2,CHR); bx(0.84,0.85,0.22,0,0.025,0.4,CHR);
+    for(const s of [-1,1]) cx(0.73,0.765,0.355,s*0.165,0.028,LENS,8);
+    bx(0.81,0.88,0.12,0,0.08,0.3,DK); bx(-0.05,0.55,0.14,0,0.05,0.2,BLK); const a=sp.bog, w=sp.wb; wh([a+w,a-w,-a+w,-a-w],sp.rD,DK); };
+  /* the GE 44-tonner far away: the deck, the two hoods with their grilles, the cab and roof, handrails, wheels */
+  HERO_FAR.ge44=(K)=>{ const {bx,cx,up,wh,C,body,L}=K, sp=HERO_SPEC.ge44, DK=C('#202020'), BLK=C('#141414'), WIN=C('#2a3a48'), RL=C(L.rail||'#e2b43a'), GRL=C('#26282a'), LENS=C('#fff3c4');
+    bx(-0.39,0.39,0.18,0,0.05,0.42,body); bx(-0.37,0.37,0.32,0,0.24,0.24,body); bx(-0.095,0.095,0.39,0,0.38,0.38,body); bx(-0.11,0.11,0.59,0,0.014,0.4,body);
+    bx(-0.097,0.097,0.52,0,0.08,0.3,WIN); bx(-0.08,0.08,0.5,0,0.08,0.384,WIN); for(const m of [1,-1]){ bx(m>0?0.37:-0.374,m>0?0.374:-0.37,0.3,0,0.16,0.19,GRL); up(m*0.35,0.457,0,0.02,0.025,LENS,6); }
+    bx(-0.38,0.38,0.31,0,0.008,0.4,RL); const a=sp.bog, w=sp.wb; wh([a+w,a-w,-a+w,-a-w],sp.rD,DK); };
+  /* the Climax and Heisler far away: the deck, the boiler, smokebox and stack, the domes, the cylinders, the cab and its
+     roof, the tank with its cordwood or coal, two trucks of wheels */
+  function heroFarGeared(K,k){ const {bx,cx,up,wh,C,body,L}=K, g=GEARED[k], sp=HERO_SPEC[k], he=k==='heisler', DK=C('#222'), RU=C(L.lining||'#2f4a35'), SMK=C(L.smokebox||'#2d2c2b'), WIN=C('#26303a'), WD=C('#6b4a2e'), CO=C('#161616');
+    bx(-0.85,0.85,0.18,0,0.06,0.36,DK); bx(0.815,0.855,0.17,0,0.07,0.4,WD); bx(-0.855,-0.815,0.17,0,0.07,0.4,WD);
+    cx(0,0.62,g.YB,0,g.RB,body,10); cx(0.62,0.74,g.YB,0,g.RB+0.01,SMK,10); bx(-0.07,0.03,(0.21+g.YB)/2,0,g.YB-0.2,0.2,body);
+    if(he){ up(0.69,g.YB+g.RB+0.09,0,0.034,0.18,body,8); for(const s of [-1,1]) bx(0.17,0.27,0.33,s*0.13,0.08,0.06,SMK); }
+    else { up(0.69,g.YB+g.RB+0.07,0,0.04,0.13,body,8); up(0.69,g.YB+g.RB+0.18,0,0.085,0.07,body,8); for(const s of [-1,1]) bx(0.2,0.36,0.28,s*0.2,0.07,0.06,SMK); }
+    up(0.3,g.YB+g.RB+0.03,0,0.045,0.05,body,8); bx(0.74,0.8,g.YB+g.RB+0.06,0,0.07,0.07,RU);
+    bx(-0.33,-0.03,0.41,0,0.4,0.41,RU); bx(-0.25,-0.09,0.47,0,0.18,0.414,WIN); bx(-0.35,0.0,0.61,0,0.025,0.48,DK);
+    bx(-0.82,-0.36,0.3,0,0.18,0.4,RU); if(he) bx(-0.79,-0.48,0.42,0,0.06,0.34,CO); else bx(-0.79,-0.47,0.46,0,0.1,0.32,WD);
+    const xs=[]; for(const t of sp.tr) for(const x of sp.ax) xs.push(t+x); wh(xs,sp.rD,DK); }
+  for(const id of Object.keys(GEARED)) HERO_FAR[id]=K=>heroFarGeared(K,id);
   /* Jinty far away: footplate, side tanks, boiler, smokebox, chimney, dome, cab and roof, bunker, buffer beams, rods and
      six wheels */
   HERO_FAR.jinty=(K)=>{ const {bx,cx,up,wh,C,body,L}=K, DK=C('#202020'), SMK=C(L.smokebox||'#151515'), WIN=C('#26303a'), ROD=C('#9a9a9a'), RED=C('#b3262b'), ROOF=C('#1d1d1d');
@@ -14369,6 +14639,52 @@ void main(){ gl_FragColor=texture2D(map,vUv);
     wh(sp.dx,sp.rD,C(L.wheel||L.body)); const sm=sp.small.filter(w=>w[2]==='e'); for(const [x,r] of sm) wh([x],r,DK); }
   const Rb2=(o,x)=>o.R0+(o.R1-o.R0)*(x-o.X0)/(o.X1-o.X0);
   for(const id of ['mikado','consol','tenwheel','camel','mogul','rdg484','sa15f','yp','sy','jf','sa25','nzja']) HERO_FAR[id]=(K,part)=>heroFarUSS2(K,part,id);   /* (and the seven of Around the world II, 28 Nov 2026) */
+  /* American pioneers far away (30 Nov 2026, pack American pioneers): each one's main shapes from its look in USP: the
+     frames and running board, the pilot or footboards, the boiler, smokebox, stack and domes, the cab and its roof (none on
+     the 1831 pioneer: its open platform), the tank and bunker, cylinders and rods, the wheels; the tenders with their
+     coal, barrels or firewood */
+  function heroFarUSP(K,part,id){ const {bx,cx,up,wh,C,body,L}=K, o=USP[id], sp=HERO_SPEC[id], DK=C('#202020'), BLK=C('#141414'), SMK=C(L.smokebox||'#1d1d1d'), STK=C(L.chimney||'#1a1a1a'), BRASS=C('#cfa53e'),
+      ROD=C('#9a9a9a'), WIN=C('#26313c'), WHL=C(L.wheel||'#1a1a1a'), WOOD=C('#7a5030'), WOOD2=C('#5e3c22'), PIL=C(L.pilot||'#a3262b'), COAL=C('#181818'), DM=C(L.dome||'#cfa53e'), ay=sp.rD+0.01;
+    const tw=sp.small.filter(w=>w[2]==='t'), ew=sp.small.filter(w=>w[2]==='e');
+    if(id==='sw060'){ const t=o.tender;
+      if(part==='tender'){ bx(-0.36,0.36,0.165,0,0.03,0.42,DK); bx(t.xs,0.35,(0.18+t.H)/2,0,t.H-0.18,0.42,body); bx(-0.36,t.xs,(0.18+t.H1)/2,0,t.H1-0.18,0.42,body); bx(-0.36,t.xs,t.H1+(t.H-t.H1)*0.3,0,(t.H-t.H1)*0.5,0.4,body);
+        bx(0.06,0.34,t.H+0.03,0,0.05,0.36,COAL); bx(-0.37,-0.35,0.17,0,0.07,0.42,BLK); for(const x of [0.19,-0.19]) bx(x-0.12,x+0.12,0.09,0,0.04,0.44,DK); wh(tw.map(w=>w[0]),tw[0][1],DK); return; }
+      bx(o.CB,o.XS,o.RBY,0,0.014,0.44,DK); bx(-0.38,o.XP,0.17,0,0.1,0.28,DK); bx(o.XP-0.015,o.XP+0.015,0.2,0,0.09,0.42,BLK); bx(o.XP+0.02,o.XP+0.08,0.12,0,0.012,0.4,DK);
+      cx(o.X0,o.X1,o.YB,0,o.R,body,10); cx(o.X1,o.XS,o.YB,0,o.R+0.01,SMK,10); bx(o.FX0,o.X0,(o.RBY+o.YB)/2+0.02,0,o.YB-o.RBY+0.04,2*o.R,body);
+      up(o.stackX,o.YB+o.R+0.05,0,0.04,0.09,BLK); up(o.domeX,o.YB+o.R+0.02,0,0.045,0.05,body); up(o.sandX,o.YB+o.R+0.015,0,0.04,0.04,body); up(o.bellX,o.YB+o.R+0.03,0,0.026,0.04,BRASS);
+      bx(o.CB,o.CF,(o.RBY+o.EAVE)/2,0,o.EAVE-o.RBY,2*o.CW,body); bx(o.CB-0.02,o.CF+0.02,o.EAVE+0.015,0,0.03,2*o.CW+0.03,BLK);
+      for(const s of [-1,1]){ bx(o.CB+0.02,o.CF-0.02,o.EAVE-0.095,s*(o.CW+0.001),0.13,0.004,WIN); cx(o.cyl[0],o.cyl[1],sp.yc,s*0.245,0.045,body,8); bx(sp.dx[2]-0.03,o.cyl[0],sp.yc,s*0.228,0.016,0.008,ROD); }
+      wh(sp.dx,sp.rD,WHL); return; }
+    if(id==='pioneer'){ const FR=C(L.frame||'#7a2a1e');
+      if(part==='tender'){ bx(-0.36,0.36,0.15,0,0.06,0.42,FR); bx(-0.36,0.36,0.185,0,0.016,0.44,WOOD); for(const s of [-1,1]) bx(-0.35,0.35,0.21,s*0.215,0.06,0.01,WOOD2);
+        for(const z of [-0.1,0.1]) up(-0.2,0.3,z,0.085,0.22,WOOD,8); bx(0.0,0.33,0.235,0,0.08,0.36,WOOD2); wh(tw.map(w=>w[0]),tw[0][1],WHL); return; }
+      bx(o.XR,o.XB,0.15,0,0.05,0.28,FR); bx(o.XB-0.015,o.XB+0.015,0.15,0,0.07,0.42,FR); bx(o.XR,o.FB,o.deck,0,0.014,0.42,WOOD2);
+      cx(o.X0,o.X1,o.YB,0,o.R,body,10); cx(o.FB,o.X0,o.YB,0,o.R+0.01,body,10); cx(o.X1,o.XS,o.YB,0,o.R+0.006,SMK,10);
+      up(o.stackX,o.YB+o.R+o.stackH/2,0,0.03,o.stackH,STK,8); up(o.domeX,o.YB+o.R+0.03,0,0.04,0.06,DM,8);
+      for(const s of [-1,1]){ bx(-0.37,-0.26,0.165,s*0.25,0.06,0.06,body); bx(-0.22,0.12,0.13,s*0.24,0.014,0.008,ROD); }
+      wh(sp.dx,sp.rD,WHL); return; }
+    if(id==='johnbull'){ const CAB=C(L.cab||'#c9973a'), FR=C(L.frame||'#262626');
+      if(part==='tender'){ bx(-0.36,0.36,0.15,0,0.06,0.42,FR); bx(-0.34,0.0,0.29,0,0.2,0.41,CAB); bx(0.0,0.34,0.23,0,0.08,0.38,WOOD2); bx(0.34,0.37,0.15,0,0.06,0.42,PIL); bx(-0.37,-0.34,0.15,0,0.06,0.42,PIL);
+        wh(tw.map(w=>w[0]),tw[0][1],WHL); return; }
+      bx(-0.38,o.XB,0.165,0,0.08,0.27,FR); bx(o.XB-0.015,o.XB+0.015,0.18,0,0.075,0.42,PIL); bx(o.XB+0.015,o.XB+0.1,0.1,0,0.12,0.22,PIL); bx(o.CB,o.CF,o.RBY,0,0.014,0.4,DK);
+      cx(o.X0,o.X1,o.YB,0,o.R,body,10); cx(o.X1,o.XS,o.YB,0,o.R+0.008,SMK,10); bx(o.CF,o.X0,(o.RBY+o.YB)/2+0.03,0,o.YB-o.RBY+0.06,2*o.R+0.02,body);
+      up(o.stackX,o.YB+o.R+o.stackH/2,0,0.032,o.stackH,STK,8); bx(o.lampX-0.035,o.lampX+0.035,o.YB+o.R+0.07,0,0.08,0.07,CAB); up(o.domeX,o.YB+o.R+0.05,0,0.045,0.1,DM,8); up(o.bellX,o.YB+o.R+0.05,0,0.026,0.04,BRASS);
+      bx(o.CB,o.CF,(o.RBY+o.EAVE)/2,0,o.EAVE-o.RBY,2*o.CW,CAB); bx(o.CB-0.02,o.CF+0.02,o.EAVE+0.015,0,0.03,2*o.CW+0.04,WOOD2);
+      for(const s of [-1,1]){ bx(o.CB+0.015,o.CF-0.015,o.EAVE-0.1,s*(o.CW+0.001),0.12,0.004,WIN); bx(sp.dx[1]-0.03,sp.dx[0]+0.03,ay,s*0.226,0.016,0.008,ROD); }
+      wh(sp.dx,sp.rD,WHL); wh(ew.map(w=>w[0]),ew[0][1],WHL); return; }
+    /* the Forney and the Mason Bogie: no tender */
+    const ma=id==='mason', CAB=ma?C(L.cab||'#8a4a24'):body, ROOF=ma?C('#5a3018'):C('#2a2624'), XB=ma?0.37:o.XB;
+    bx(o.TB,o.XS,o.RBY,0,0.014,0.43,DK); bx(o.TB+0.02,XB-0.02,0.17,0,0.08,0.27,DK); bx(XB-0.015,XB+0.015,0.18,0,0.075,0.4,PIL); bx(XB+0.015,XB+(ma?0.09:0.08),0.1,0,0.11,0.2,PIL);
+    cx(o.X0,o.X1,o.YB,0,o.R,body,10); cx(o.X1,o.XS,o.YB,0,o.R+0.008,SMK,10); bx(o.FX0,o.X0,(o.RBY+o.YB)/2+0.02,0,o.YB-o.RBY+0.04,2*o.R,body);
+    if(ma){ up(o.stackX,o.YB+o.R+0.04,0,0.035,0.08,STK,8); up(o.stackX,o.YB+o.R+0.13,0,0.075,0.1,STK,8); } else up(o.stackX,o.YB+o.R+0.06,0,0.032,0.12,STK,8);
+    bx(o.lampX-0.035,o.lampX+0.035,o.YB+o.R+0.06,0,0.075,0.07,BLK); up(o.domeX,o.YB+o.R+0.025,0,0.042,0.06,DM,8); up(o.bellX,o.YB+o.R+0.03,0,0.026,0.04,BRASS);
+    bx(o.CB,o.CF,(o.RBY+o.EAVE)/2,0,o.EAVE-o.RBY,2*o.CW,CAB); bx(o.CB-0.02,o.CF+0.02,o.EAVE+0.015,0,0.03,2*o.CW+0.03,ROOF);
+    bx(o.TB,o.CB,(o.RBY+o.TH)/2,0,o.TH-o.RBY,0.4,body); bx(o.CB-0.09,o.CB-0.01,o.TH+0.02,0,0.04,0.34,COAL); bx(o.TB-0.015,o.TB+0.015,0.19,0,0.07,0.4,BLK);
+    for(const s of [-1,1]){ bx(o.CB+0.015,o.CF-0.015,o.EAVE-0.1,s*(o.CW+0.001),0.12,0.004,WIN);
+      if(ma){ cx(-0.205,-0.125,0.13,s*0.235,0.038,body,8); bx(-0.1,0.24,ay,s*0.226,0.016,0.008,ROD); }
+      else { cx(o.cyl[0],o.cyl[1],sp.yc,s*0.24,0.042,body,8); bx(sp.dx[1]-0.03,o.cyl[0],sp.yc,s*0.228,0.016,0.008,ROD); } }
+    wh(sp.dx,sp.rD,WHL); if(ma) wh(o.trail,0.05,DK); else wh(ew.map(w=>w[0]),ew[0][1],DK); }
+  for(const id of Object.keys(USP)) HERO_FAR[id]=(K,part)=>heroFarUSP(K,part,id);
   /* German railways steam far away (28 Nov 2026, the five of pack German railways, from DRS and their wheels): the running
      board (and its drop), red frames and buffer beams, the boiler, smokebox (pointed on the BR 18), chimney, domes and
      feed-water heater, the firebox, the cab and roof, the deflectors, the side tanks and bunker, cylinders, rods and the red
@@ -15254,6 +15570,29 @@ void main(){ gl_FragColor=texture2D(map,vUv);
         break; }
       case 'coach': case 'emu': {
         const lo=C(L.coachLo||L.body), hi=C(L.coachHi||L.body), roof=C(L.roof2||L.roof||'#666');
+        if(kind==='coach'&&L.stage){   /* pack American pioneers (30 Nov 2026): a coach made from a stagecoach body, as the first American
+            railways ran them (the 1831 engines' trains): a flat underframe on four spoked wheels, the body narrow at its foot and
+            swelling out above (coachLo), its panels and mouldings (coachHi), a door with a window each side and windows at the
+            corners and ends, the roof with its rail and a load of luggage, the driver's bench at the front with its footboard,
+            link couplings */
+          const ls=len*0.62, h=ls/2, PAN=C(L.coachHi||'#3b2a1c'), y0=0.205, ym=0.3, y1=0.47, Wb=W*0.6, Wm=W*0.9, WHL=C(L.wheel||'#3a2a1c');
+          G.box(0,0.165,0,len*0.76,0.03,W*0.7,0,DARK); for(const s of [-1,1]) G.box(0,0.165,s*W*0.4,len*0.76,0.05,0.02,0,DARK);
+          for(const x of [-h*0.55,h*0.55]) G.box(x,0.19,0,0.05,0.02,Wb*0.9,0,DARK);
+          G.hexa([[-h*0.8,y0,-Wb/2],[h*0.8,y0,-Wb/2],[h*0.8,y0,Wb/2],[-h*0.8,y0,Wb/2],[-h,ym,-Wm/2],[h,ym,-Wm/2],[h,ym,Wm/2],[-h,ym,Wm/2]],lo);
+          G.box(0,(ym+y1)/2,0,ls,y1-ym,Wm,0,lo);
+          for(const s of [-1,1]){ const z=s*(Wm/2+0.002);
+            G.box(0,ym+0.004,z,ls,0.012,0.006,0,PAN); G.box(0,y1-0.012,z,ls,0.014,0.006,0,PAN);
+            G.box(0,(ym+y1)/2,z,0.13,y1-ym-0.03,0.005,0,PAN); G.box(0,0.415,s*(Wm/2+0.004),0.09,0.075,0.006,0,WIN);
+            for(const x of [-h+0.05,h-0.05]) G.box(x,0.415,z,0.06,0.07,0.006,0,WIN); }
+          for(const s of [-1,1]) G.box(s*(h+0.002),0.415,0,0.006,0.07,Wm*0.55,0,WIN);
+          G.box(0,y1+0.01,0,ls*1.03,0.02,Wm*1.04,0,roof);
+          for(const s of [-1,1]){ G.box(0,y1+0.055,s*Wm*0.47,ls*0.9,0.01,0.01,0,DARK); G.box(s*ls*0.45,y1+0.055,0,0.01,0.01,Wm*0.94,0,DARK);
+            for(const x of [-ls*0.45,0,ls*0.45]) G.box(x,y1+0.037,s*Wm*0.47,0.01,0.035,0.01,0,DARK); }
+          G.box(-0.03,y1+0.045,0,ls*0.45,0.05,Wm*0.7,0,C('#5a4632')); G.box(0.05,y1+0.07,0.04,0.07,0.04,0.09,0,C('#3a2a1e'));
+          G.box(h-0.03,y1+0.05,0,0.05,0.012,Wm*0.8,0,PAN); G.box(h-0.055,y1+0.075,0,0.01,0.05,Wm*0.8,0,PAN); G.box(h+0.035,y1-0.035,0,0.04,0.01,Wm*0.75,0,PAN);
+          wheels(G,[-len*0.24,len*0.24],0.075,WHL,0.17);
+          for(const s of [-1,1]) G.box(s*(len*0.38+0.02),0.165,0,0.05,0.02,0.02,0,DARK);
+          break; }
         if(kind==='coach'&&L.short4){   /* a short Victorian four-wheeled coach (the Terrier's train): flat sides, three compartments, a low roof */
           const l4=len*0.74, h4=l4/2;
           G.box(0,0.29,0,l4,0.26,W*0.9,0,lo); G.box(0,0.42,0,l4,0.008,W*0.905,0,C(L.lining||'#2a2a2a'));
@@ -15271,6 +15610,20 @@ void main(){ gl_FragColor=texture2D(map,vUv);
           G.box(0,0.515,0,len,0.01,W*0.95,0,roof); G.arc(0,0.52,0,len,W*0.95,0.05,0.02,roof,8);   /* a low rounded roof */
           G.box(hl+gp/2,0.35,0,gp+0.02,0.32,W*0.78,0,BLACK); bogie(G,hl+gp/2);
           if(L.obsEnd&&i===t.cars-1){ G.taper(-hl,-hl-0.13,0.17,W*0.93,0.34,W*0.48,0.26,0.02,lo); G.taper(-hl,-hl-0.1,0.39,W*0.95,0.08,W*0.62,0.06,0.01,WIN); G.taper(-hl,-hl-0.12,0.5,W*0.94,0.03,W*0.5,0.02,-0.01,roof); bogie(G,-hl+0.13); }   /* (the stainless streamliner's last trailer, 28 Nov 2026: the rounded observation end with its windows wrapping round, and its own bogie) */
+          break; }
+        if(kind==='coach'&&L.gallery){   /* pack Railcars & geared engines (30 Nov 2026): the bi-level commuter set's gallery car, as tall as
+            its driving car (heroUSRail's bilevel): fluted stainless (coachLo), the stripe low down (coachLine), the big windows of
+            the lower deck and the gallery's smaller ones above, the wide doors in the middle, a rounded roof, the gangways */
+          const Wc=0.41, yt=0.655, st=C(L.coachLine||'#2d5aa0'), z1=Wc/2+0.002, z2=Wc/2+0.004, FL=lo.clone().multiplyScalar(0.8);
+          G.box(0,(0.17+yt)/2,0,len,yt-0.17,Wc,0,lo); G.arc(0,yt,0,len,Wc,0.07,0.03,roof,8);
+          for(const s of [-1,1]){ G.box(0,0.25,s*z1,len,0.05,0.004,0,st);
+            for(let k=0;k<4;k++) G.box(0,0.405+k*0.03,s*z1,len,0.004,0.004,0,FL);
+            for(const x of [-0.31,-0.19,0.19,0.31]) G.box(x,0.335,s*z2,0.1,0.075,0.004,0,WIN);
+            for(let k=0;k<6;k++){ const x=-0.33+k*0.132; if(Math.abs(x)<0.07) continue; G.box(x,0.545,s*z2,0.09,0.06,0.004,0,WIN); }
+            G.box(0,0.32,s*z1,0.13,0.28,0.004,0,BLACK); G.box(0,0.32,s*z2,0.12,0.27,0.004,0,lo); for(const d of [-0.03,0.03]) G.box(d,0.37,s*(z2+0.0015),0.04,0.09,0.004,0,WIN); }
+          G.box(0,0.13,0,len*0.6,0.07,Wc*0.75,0,DARK);
+          for(const s of [-1,1]) G.box(s*(hl+0.01),0.4,0,0.03,0.4,Wc*0.7,0,BLACK);
+          bogie(G,-hl+0.13); bogie(G,hl-0.13);
           break; }
         if(kind==='coach'&&L.emuCar){   /* pack Electric & tube trains (30 Nov 2026): an electric unit's middle car, as tall as its driving
             cars (heroBranchDMU's): the lower colour (coachLo) and the window band (coachHi) with its windows, the doors (emuCar
@@ -15571,6 +15924,25 @@ void main(){ gl_FragColor=texture2D(map,vUv);
        outside Walschaerts gear (the WD Austerity's layout) */
     sdj7f:{rD:VIC.sdj7f.rD, dx:VIC.sdj7f.dx, main:2, small:[[0.66,0.062,'e'],[0.24,0.08,'t'],[0,0.08,'t'],[-0.24,0.08,'t']],
       wz:0.19, rc:0.04, yc:0.18, lcr:0.46, K:[0.02,0.2], V:[0.41,0.235], Le:0.13, build:(L,sp)=>heroVic(L,sp,VIC.sdj7f)},
+    /* pack Railcars & geared engines (30 Nov 2026, backlog E3 pack P17): the railcars in two carriage places on two
+       four-wheeled bogies (heroUSRail, heroGoose; the bi-level set's far driving car is the same turned round), the
+       44-tonner in one carriage place on two short ones (as the SW1500), the Climax and Heisler on two swivelling
+       four-wheeled trucks (tr: their centres) whose line-shaft turns gr times a wheel turn (the Heisler's side rods on
+       cranks rc from the axle) */
+    rdc:{rD:0.0625, bog:0.55, wb:0.125, ax:[-0.125,0.125], wz:0.19, cars:2, build:(L,sp)=>heroUSRail(L,sp,'rdc'), pose:(t,CP,o)=>heroPoseBogies(t,CP,o),
+      tris:e=>({engine:heroTris(e.eng), bogies:2*heroTris(e.bog), wheels:8*heroTris(e.drvR)})},
+    bilevel:{rD:0.0625, bog:0.55, wb:0.125, ax:[-0.125,0.125], wz:0.19, cars:2, build:(L,sp)=>heroUSRail(L,sp,'bilevel'), pose:(t,CP,o)=>heroPoseBogies(t,CP,o),
+      tris:e=>({engine:heroTris(e.eng), bogies:2*heroTris(e.bog), wheels:8*heroTris(e.drvR)})},
+    doodle:{rD:0.0625, bog:0.53, wb:0.12, ax:[-0.12,0.12], wz:0.19, cars:2, build:(L,sp)=>heroUSRail(L,sp,'doodle'), pose:(t,CP,o)=>heroPoseBogies(t,CP,o),
+      tris:e=>({engine:heroTris(e.eng), bogies:2*heroTris(e.bog), wheels:8*heroTris(e.drvR)})},
+    goose:{rD:0.058, bog:0.5, wb:0.1, ax:[-0.1,0.1], wz:0.19, cars:2, build:(L,sp)=>heroGoose(L,sp), pose:(t,CP,o)=>heroPoseBogies(t,CP,o),
+      tris:e=>({engine:heroTris(e.eng), bogies:2*heroTris(e.bog), wheels:8*heroTris(e.drvR)})},
+    ge44:{rD:0.06, bog:0.195, wb:0.085, ax:[-0.085,0.085], wz:0.19, cars:1, build:(L,sp)=>heroGE44(L,sp), pose:(t,CP,o)=>heroPoseBogies(t,CP,o),
+      tris:e=>({engine:heroTris(e.eng), bogies:2*heroTris(e.bog), wheels:8*heroTris(e.drvR)})},
+    climax:{rD:0.062, tr:[0.5,-0.5], wb:0.075, ax:[-0.075,0.075], wz:0.19, gr:2.2, cars:2, build:(L,sp)=>heroGeared(L,sp,'climax'), pose:(t,CP,o)=>heroPoseGeared(t,CP,o),
+      tris:e=>({engine:heroTris(e.eng), trucks:2*heroTris(e.bog), wheels:8*heroTris(e.drvR), parts:34*heroTris(e.box)})},
+    heisler:{rD:0.062, tr:[0.5,-0.5], wb:0.075, ax:[-0.075,0.075], wz:0.19, gr:2.0, rc:0.028, cars:2, build:(L,sp)=>heroGeared(L,sp,'heisler'), pose:(t,CP,o)=>heroPoseGeared(t,CP,o),
+      tris:e=>({engine:heroTris(e.eng), trucks:2*heroTris(e.bog), wheels:8*heroTris(e.drvR), parts:27*heroTris(e.box)+8*heroTris(e.pin)})},
     /* LNER B1 (24 Nov 2026): the Jubilee's 4-6-0 layout on 6'2" coupled wheels and a 3'2" bogie; two outside cylinders
        behind the bogie centre drive the middle axle with outside Walschaerts gear; a six-wheeled group-standard tender */
     b1:{rD:0.137, dx:[0.2,-0.12,-0.44], main:1, small:[[0.68,0.062,'e'],[0.5,0.062,'e'],[0.26,0.08,'t'],[0,0.08,'t'],[-0.26,0.08,'t']],
@@ -15880,6 +16252,31 @@ void main(){ gl_FragColor=texture2D(map,vUv);
     rdg484:{rD:0.13, dx:[0.33,0.055,-0.22,-0.495], main:1, small:[[0.72,0.058,'e'],[0.56,0.058,'e'],[-0.695,0.06,'e'],[-0.815,0.06,'e'],
       [0.27,0.045,'t'],[0.17,0.045,'t'],[0.07,0.045,'t'],[-0.07,0.045,'t'],[-0.17,0.045,'t'],[-0.27,0.045,'t']],
       wz:0.19, rc:0.05, yc:0.21, lcr:0.36, K:[0.1925,0.215], V:[0.47,0.29], Le:0.14, build:(L,sp)=>heroUSS2(L,sp,USS2.rdg484)},
+    /* pack American pioneers (30 Nov 2026, backlog E3 pack P16), each one's look in USP. 0-6-0 switcher: one carriage
+       place and a slope-backed tender on two four-wheeled trucks; six coupled 51-inch wheels, the outside cylinders drive
+       the middle axle with outside Walschaerts gear (a short piston rod, pr, for its short cylinders) */
+    sw060:{rD:0.085, dx:[0.16,-0.01,-0.18], main:1, small:[[0.25,0.05,'t'],[0.13,0.05,'t'],[-0.13,0.05,'t'],[-0.25,0.05,'t']], places:1,
+      wz:0.19, rc:0.03, yc:0.14, lcr:0.22, pr:0.1, K:[0.065,0.17], V:[0.27,0.205], Le:0.085, build:(L,sp)=>heroSw060(L,sp)},
+    /* 1831 pioneer: two coupled axles on 54-inch wheels; the cylinders at the back slope up at cyl (radians) from the
+       front axle, which they drive (its own pose, heroPionPose); a four-wheeled tender */
+    pioneer:{rD:0.095, dx:[0.11,-0.11], main:0, small:[[0.17,0.055,'t'],[-0.17,0.055,'t']], places:1, wz:0.19, rc:0.03, lcr:0.32, cyl:0.12,
+      build:(L,sp)=>heroPioneer(L,sp), pose:(t,CP,o)=>heroPionPose(t,CP,o),
+      tris:e=>({engine:heroTris(e.eng), tender:heroTris(e.ten), wheels:4*heroTris(e.drvR)+4*heroTris(e.whlR), rods:8*heroTris(e.box)+6*heroTris(e.pin)})},
+    /* John Bull style: a two-wheeled leading truck, two coupled axles on 54-inch wheels, inside cylinders (coupling rods
+       only); a four-wheeled tender */
+    johnbull:{rD:0.1, dx:[0.09,-0.15], main:1, small:[[0.29,0.055,'e'],[0.17,0.055,'t'],[-0.17,0.055,'t']], places:1, gear:'none',
+      wz:0.19, rc:0.03, yc:0.12, lcr:0.3, build:(L,sp)=>heroJohnBull(L,sp)},
+    /* Forney 0-4-4T: two coupled axles on 42-inch wheels, the outside cylinders drive the rear one (valve gear inside: rods
+       only), a four-wheeled truck under the cab and tank; one carriage place, no tender */
+    forney:{rD:0.08, dx:[0.15,-0.03], main:1, small:[[-0.22,0.05,'e'],[-0.34,0.05,'e']], places:1, tender:false, gear:'rods',
+      wz:0.19, rc:0.028, yc:0.14, lcr:0.22, pr:0.08, build:(L,sp)=>heroForney(L,sp)},
+    /* Mason Bogie 0-6-4T: one carriage place on two swivelling units (heroPoseArt): the power truck with three coupled axles
+       on 42-inch wheels, its cylinders behind them driving the middle axle (dir -1), and the four-wheeled trailing truck
+       under the tank (r: its wheels' radius); dx: the driving axles along the engine */
+    mason:{rD:0.075, dx:[0.22,0.12,0.02], small:[], places:1, tender:false, rc:0.026, pr:0.08, wz:0.19,
+      units:[{x:0.12,h:0.1,ax:[0.1,0,-0.1],main:1,dir:-1,lcr:0.2,yc:0.13,rods:true},{x:-0.28,h:0.06,ax:[0.06,-0.06],r:0.05}],
+      build:(L,sp)=>heroMason(L,sp), pose:(t,CP,o)=>heroPoseArt(t,CP,o),
+      tris:e=>({engine:heroTris(e.eng)+heroTris(e.unF)+heroTris(e.unR), wheels:6*heroTris(e.drvR)+4*heroTris(e.whlR), rods:8*heroTris(e.box)+8*heroTris(e.pin)})},
     /* Around the world II (28 Nov 2026, heroUSS2 with each engine's look in USS2). Class 15F 4-8-2: a four-wheeled leading
        truck, four coupled axles on 60-inch wheels driven on the third, a trailing truck under the wide firebox, outside
        Walschaerts gear; a big tender on two six-wheeled bogies */
@@ -17677,6 +18074,423 @@ void main(){ gl_FragColor=texture2D(map,vUv);
       drvR:heroWheel(sp.rD,1,{...wd,th:0.035,seg:o.seg||16,spokes:o.spokes||14,hub:0.23,weight:true,crank:sp.rc}), drvL:heroWheel(sp.rD,-1,{...wd,th:0.035,seg:o.seg||16,spokes:o.spokes||14,hub:0.23,weight:true,crank:sp.rc}),
       whlR:heroWheel(1,1,{...wc,rimIn:null,th:0.03,seg:o.sseg||8,spokes:o.sspokes||6,hub:0.3}), whlL:heroWheel(1,-1,{...wc,rimIn:null,th:0.03,seg:o.sseg||8,spokes:o.sspokes||6,hub:0.3})};
   }
+  /* ---- American pioneers (30 Nov 2026, pack American pioneers, backlog E3 pack P16; each sold on its own as
+     trainmasters.engine.<id>): five North American engines from 1831 to 1918, each in one carriage place, their looks in
+     USP. Shared pieces: a slatted cowcatcher (uspPilot), a square oil headlamp (uspLamp), a bell on its yoke (uspBell), a
+     cone standing upright (uspConeY: flared stacks and balloon stacks) and a round tube between two points (uspTube: the
+     1831 pioneer's sloping cylinders). Generic colours; no railroad name, herald or number. ---- */
+  function uspConeY(G,x,z,y0,y1,r0,r1,col,seg=12,cap){ const Pt=(y,r,a)=>[x+Math.cos(a)*r,y,z+Math.sin(a)*r], sl=(r0-r1)/(y1-y0);
+    for(let i=0;i<seg;i++){ const a0=i/seg*TAU, a1=(i+1)/seg*TAU, am=(a0+a1)/2, N=a=>{ const l=Math.hypot(1,sl); return [Math.cos(a)/l,sl/l,Math.sin(a)/l]; };
+      G.quad(Pt(y0,r0,a0),Pt(y0,r0,a1),Pt(y1,r1,a1),Pt(y1,r1,a0),col,N(am),[N(a0),N(a1),N(a1),N(a0)]);
+      if(cap) G.tri([x,y1,z],Pt(y1,r1,a0),Pt(y1,r1,a1),cap,[0,1,0]); } }
+  function uspTube(G,p,q,r,col,seg=10){ const d=[q[0]-p[0],q[1]-p[1],q[2]-p[2]], l=Math.hypot(d[0],d[1],d[2])||1, a=d.map(v=>v/l);
+    let u=Math.abs(a[1])<0.9?[-a[2],0,a[0]]:[1,0,0]; const ul=Math.hypot(u[0],u[1],u[2]); u=u.map(v=>v/ul);
+    const v=[a[1]*u[2]-a[2]*u[1],a[2]*u[0]-a[0]*u[2],a[0]*u[1]-a[1]*u[0]], N=t=>[Math.cos(t)*u[0]+Math.sin(t)*v[0],Math.cos(t)*u[1]+Math.sin(t)*v[1],Math.cos(t)*u[2]+Math.sin(t)*v[2]], P=(o,t)=>{ const n=N(t); return [o[0]+n[0]*r,o[1]+n[1]*r,o[2]+n[2]*r]; };
+    for(let i=0;i<seg;i++){ const t0=i/seg*TAU, t1=(i+1)/seg*TAU, n0=N(t0), n1=N(t1);
+      G.quad(P(p,t0),P(q,t0),P(q,t1),P(p,t1),col,N((t0+t1)/2),[n0,n0,n1,n1]); G.tri(p,P(p,t0),P(p,t1),col,[-a[0],-a[1],-a[2]]); G.tri(q,P(q,t0),P(q,t1),col,a); } }
+  /* a slatted cowcatcher: its beam at x (height y), slats from the top rail down to the point, l ahead of the beam */
+  function uspPilot(k,x,y,l,col,line){ const {B,rod3}=k, top=(t,s)=>[x+0.015+0.025*t,y-0.03,s*0.2*(1-t)], bot=(t,s)=>[x+0.02+l*t,0.03,s*0.21*(1-t)];
+    B(x,y,0,0.03,0.07,0.42,col); if(line) B(x+0.016,y,0,0.004,0.012,0.42,line);
+    heroBoth(s=>{ for(let i=0;i<6;i++){ const t=i/6; rod3(top(t,s),bot(t,s),0.011,col); } rod3(top(0,s),top(1,s),0.013,col); rod3(bot(0,s),bot(1,s),0.011,col); });
+    rod3(top(1,1),bot(1,1),0.013,col); }
+  /* a square oil headlamp on its bracket at x, its middle at y (sz: its size), facing d (+1 forwards); its sides in col */
+  function uspLamp(k,c,x,y,sz,col,d=1){ const {G,B,coneX,discX}=k, LZ=(x,y,z,sx,sy,s,col)=>B(x,y,z+s*0.001,sx,sy,0.002,col), {BLK,BRASS,LENS}=c, h=sz/2;
+    B(x,y-h-0.016,0,sz*0.7,0.03,sz*0.55,BLK); B(x,y,0,sz,sz*1.05,sz,BLK);
+    heroBoth(s=>LZ(x,y,s*(h+0.0008),sz*0.78,sz*0.82,s,col)); B(x,y+h+0.008,0,sz*1.12,0.01,sz*1.12,BRASS); G.cyl(x-d*0.01,y+h+0.024,0,0.009,0.026,'y',BLK,6); B(x-d*0.01,y+h+0.04,0,0.026,0.005,0.026,BLK);
+    const xf=x+d*h; coneX(...(d>0?[xf-0.002,xf+0.008]:[xf-0.008,xf+0.002]),y,0,sz*0.42,sz*0.42,BRASS,12); discX(xf+d*0.008,y,0,sz*0.39,d,LENS,12); }
+  /* a brass bell hung in its yoke on the boiler top (yt: the boiler's top there) */
+  function uspBell(k,c,x,yt,col){ const {G,rod3}=k; heroBoth(s=>rod3([x,yt,s*0.028],[x,yt+0.07,s*0.028],0.007,col)); rod3([x,yt+0.07,-0.032],[x,yt+0.07,0.032],0.007,col);
+    G.cyl(x,yt+0.0235,0,0.03,0.003,'y',c.BRASS,10); uspConeY(G,x,0,yt+0.022,yt+0.028,0.03,0.028,c.BRASS,10); uspConeY(G,x,0,yt+0.028,yt+0.048,0.028,0.022,c.BRASS,10); uspConeY(G,x,0,yt+0.048,yt+0.06,0.022,0.014,c.BRASS,10); G.dome(x,yt+0.06,0,0.014,c.BRASS,8,2,0.7); }
+  /* a four-wheeled truck under a tender or a tank (wheels at xs): arch-bar side frames, axleboxes, the bolster */
+  function uspTruck(k,c,xs,FR,DK){ const {B,rod3}=k, xc=(xs[0]+xs[1])/2, w=Math.abs(xs[0]-xs[1])/2+0.045;
+    heroBoth(s=>{ const z=s*0.218; rod3([xc-w,0.07,z],[xc+w,0.07,z],0.013,FR); rod3([xc-w,0.07,z],[xc-0.03,0.125,z],0.011,FR); rod3([xc+w,0.07,z],[xc+0.03,0.125,z],0.011,FR); rod3([xc-0.03,0.125,z],[xc+0.03,0.125,z],0.011,FR);
+      for(const x of xs) B(x,0.06,s*0.224,0.03,0.034,0.018,DK); B(xc,0.1,s*0.222,0.04,0.04,0.016,DK); });
+    B(xc,0.125,0,0.05,0.03,0.44,FR); }
+
+  /* ---- 0-6-0 switcher (1918; sold on its own as trainmasters.engine.sw060): the American yard engine in one carriage place
+     with a slope-backed tender. Six coupled wheels and no leading wheels; outside cylinders with piston-valve chests and
+     Walschaerts gear (the expansion link's bracket and the reach rod; the moving parts drawn with the wheels); bar frames,
+     sand pipes; footboards for the yard crew on the pilot beam and the tender's back, a centre coupler, grab rails; the
+     smokebox with its door and a headlight on it; a short stack, sand dome, steam dome with the whistle, a bell on its yoke,
+     the safety valves; the narrow firebox reaching into a steel cab with two windows a side and an arched roof. The tender:
+     the water tank cut down in a long slope at the back so the driver sees behind him, the coal at the front, a back-up
+     headlight and footboards. Plain black, the smokebox graphite. ---- */
+  function heroSw060(L,sp){
+    const o=USP.sw060, c=heroCols(L), {C,body,bodyDk,BLK,DK,FR,STEEL,BRASS,WIN,LENS,COAL,COAL2}=c, SMKF=C(L.smokebox||'#4b5157');
+    const {YB,R,X0,X1,XS,FX0,RBY,CF,CB,EAVE,CW,XP}=o, xm=(CF+CB)/2, yc=sp.yc, CR=0.045, [cx0,cx1]=o.cyl, ay=sp.rD+0.01;
+    const G=new Geo(), k=heroKitSteam(G), {B,coneX,discX,rod3}=k, LZ=(x,y,z,sx,sy,s,col)=>B(x,y,z+s*0.001,sx,sy,0.002,col);   /* (flat panels as thin plates, closed: no single faces seen from behind) */
+    /* ---- bar frames, axleboxes, brake blocks, sand pipes ---- */
+    heroBoth(s=>B(0.0,0.175,s*0.14,0.78,0.1,0.016,FR));
+    for(const x of sp.dx) heroBoth(s=>{ B(x-sp.rD-0.012,0.09,s*0.19,0.016,0.06,0.03,DK); B(x,ay+0.002,s*0.155,0.045,0.045,0.016,DK); });
+    heroBoth(s=>{ rod3([sp.dx[0]+sp.rD+0.014,RBY-0.01,s*0.172],[sp.dx[0]+sp.rD+0.004,0.03,s*0.185],0.007,DK); rod3([sp.dx[2]-sp.rD-0.014,RBY-0.01,s*0.172],[sp.dx[2]-sp.rD-0.004,0.03,s*0.185],0.007,DK); });
+    /* ---- the cylinders with their piston-valve chests, drain cocks, slide bars and guide yoke; the expansion link's
+       bracket and the reach rod back to the cab; the steam pipe; the saddle ---- */
+    heroBoth(s=>{ const z=s*0.245, yv=yc+CR+0.024, y0=sp.dx[sp.main]+sp.lcr-0.065;
+      coneX(cx0,cx1,yc,z,CR,CR,body,12); discX(cx1,yc,z,CR,1,DK,12); discX(cx0,yc,z,CR,-1,body,12);
+      coneX(cx0-0.005,cx1+0.005,yv,z-s*0.006,0.026,0.026,body,10); discX(cx1+0.005,yv,z-s*0.006,0.026,1,DK,10); discX(cx0-0.005,yv,z-s*0.006,0.026,-1,body,10);
+      B((cx0+cx1)/2,yc+CR*0.7,z-s*0.02,cx1-cx0,0.012,0.05,body);
+      B(cx0+0.02,yc-CR-0.006,z,0.008,0.02,0.008,STEEL); B(cx1-0.02,yc-CR-0.006,z,0.008,0.02,0.008,STEEL);
+      B((y0+cx0)/2,yc+0.026,z,cx0-y0,0.008,0.012,STEEL); B((y0+cx0)/2,yc-0.026,z,cx0-y0,0.008,0.012,STEEL);
+      B(y0-0.008,(yc+0.03+RBY)/2,s*0.226,0.018,RBY-yc-0.03,0.04,FR);
+      B(sp.K[0],sp.K[1]+0.03,s*0.25,0.014,0.022,0.018,FR); B(sp.K[0],(sp.K[1]+RBY)/2+0.02,s*0.237,0.018,RBY-sp.K[1]-0.02,0.012,FR);
+      B((sp.K[0]+CF)/2,RBY-0.025,s*0.226,Math.abs(sp.K[0]-CF),0.008,0.008,STEEL);
+      rod3([(cx0+cx1)/2,yv+0.02,s*0.21],[X1+0.04,YB-0.03,s*(R-0.005)],0.022,body); });
+    B((cx0+XS-0.01)/2,(yc+YB-R*0.4)/2,0,XS-0.01-cx0,YB-R*0.4-yc,0.2,BLK);
+    /* ---- the running board, its edge; the pilot beam with footboards on brackets, the coupler, a grab rail ---- */
+    const rb0=CB+0.01, rb1=XS+0.01;
+    B((rb0+rb1)/2,RBY,0,rb1-rb0,0.014,0.44,DK); heroBoth(s=>B((rb0+rb1)/2,RBY-0.012,s*0.219,rb1-rb0,0.024,0.006,body));
+    B(XP,0.2,0,0.03,0.09,0.42,BLK); heroBoth(s=>{ B(XP-0.01,(0.245+RBY)/2,s*0.15,0.02,RBY-0.245,0.04,FR);
+      B(XP+0.045,0.12,s*0.13,0.06,0.01,0.14,DK); rod3([XP+0.012,0.18,s*0.195],[XP+0.07,0.12,s*0.195],0.008,DK); rod3([XP+0.012,0.18,s*0.065],[XP+0.07,0.12,s*0.065],0.008,DK); });
+    B(XP+0.035,0.19,0,0.04,0.04,0.05,DK); B(XP+0.06,0.19,0,0.02,0.05,0.06,DK); rod3([XP+0.02,0.27,-0.15],[XP+0.02,0.27,0.15],0.006,STEEL);
+    /* ---- the smokebox, its door and handrail, the headlight on the door; the stack ---- */
+    coneX(X1-0.01,XS,YB,0,R+0.01,R+0.01,SMKF,18); discX(X1-0.01,YB,0,R+0.01,-1,SMKF,18); coneX(XS,XS+0.008,YB,0,R+0.01,R-0.01,SMKF,18); discX(XS+0.008,YB,0,R-0.01,1,SMKF,18);
+    B(XS+0.01,YB-0.025,0,0.006,0.02,0.012,STEEL); rod3([XS+0.01,YB-0.07,-0.07],[XS+0.01,YB-0.07,0.07],0.006,STEEL);
+    { const y=YB+0.045; coneX(XS+0.008,XS+0.055,y,0,0.042,0.042,BLK,12); discX(XS+0.055,y,0,0.037,1,LENS,12); coneX(XS+0.052,XS+0.058,y,0,0.043,0.043,STEEL,12,-1.2,1.2); B(XS+0.03,y+0.048,0,0.05,0.006,0.08,BLK); }
+    { const x=o.stackX, y0=YB+R+0.004, h=0.07; G.cyl(x,y0+0.008,0,0.052,0.02,'y',SMKF,14); G.cyl(x,y0+0.02+h/2,0,0.036,h,'y',BLK,14); G.cyl(x,y0+0.02+h,0,0.042,0.012,'y',BLK,14); G.cyl(x,y0+0.027+h,0,0.031,0.003,'y',C('#060606'),12); }
+    /* ---- the boiler with its bands and handrails; the sand dome and its pipes, the steam dome and whistle, the bell ---- */
+    coneX(X0,X1,YB,0,R,R,body,18);
+    for(const x of o.bands) coneX(x-0.004,x+0.004,YB,0,R+0.003,R+0.003,BLK,12,-2.0,2.0);
+    heroBoth(s=>{ const zb=Math.sqrt(R*R-0.055*0.055)+0.02; rod3([XS-0.02,YB+0.055,s*(zb-0.004)],[CF+0.01,YB+0.055,s*zb],0.006,STEEL); for(const x of [X1-0.02,(X0+X1)/2]) B(x,YB+0.055,s*(zb-0.01),0.005,0.005,0.02,STEEL); });
+    const dome=(x,r,h)=>{ const yt=YB+R-0.01; G.cyl(x,yt+h/2,0,r,h,'y',body,12); G.dome(x,yt+h,0,r,body,12,2,0.5); return yt+h+r*0.5; };
+    dome(o.sandX,0.038,0.035); heroBoth(s=>rod3([o.sandX,YB+R,s*0.034],[o.sandX+0.03,RBY+0.01,s*(R+0.02)],0.006,DK));
+    { const top=dome(o.domeX,0.045,0.04); G.cyl(o.domeX,top+0.012,0.02,0.006,0.03,'y',BRASS,6); G.cyl(o.domeX,top+0.032,0.02,0.012,0.028,'y',BRASS,8); }
+    uspBell(k,c,o.bellX,YB+R-0.006,DK);
+    /* ---- the firebox reaching into the cab, the safety valves ---- */
+    coneX(FX0,X0+0.005,YB,0,R+0.006,R+0.006,body,16,-Math.PI/2-0.25,Math.PI/2+0.25); B((FX0+X0)/2,(RBY+YB)/2,0,X0-FX0,YB-RBY,2*(R+0.006),body);
+    for(const z of [-0.025,0.025]){ G.cyl(X0-0.03,YB+R+0.016,z,0.011,0.024,'y',BRASS,8); G.cyl(X0-0.03,YB+R+0.031,z,0.015,0.007,'y',BRASS,8); }
+    /* ---- the steel cab: the front plate with its windows, the sides with two windows, steps and grab irons, the arched
+       roof and its vent, the backhead with the fire's glow, the floor ---- */
+    B(CF,(RBY+EAVE)/2,0,0.012,EAVE-RBY,2*CW,body); heroBoth(s=>B(CF+0.007,EAVE-0.085,s*0.15,0.002,0.075,0.07,WIN));
+    heroBoth(s=>{ const z=s*CW, yb=RBY+0.01, w=CF-CB;
+      B(xm,(yb+EAVE-0.17)/2,z,w,EAVE-0.17-yb,0.012,body); B(xm,EAVE-0.01,z,w,0.02,0.012,body);
+      for(const x of [CF-0.012,xm,CB+0.012]) B(x,EAVE-0.095,z,0.024,0.15,0.012,body);
+      for(const x of [(CF+xm)/2,(xm+CB)/2]) B(x,EAVE-0.095,s*(CW-0.0015),w/2-0.024,0.15,0.006,WIN);
+      rod3([CB-0.006,yb+0.02,s*(CW+0.008)],[CB-0.006,EAVE-0.08,s*(CW+0.008)],0.007,STEEL); rod3([CF+0.006,yb+0.04,s*(CW+0.008)],[CF+0.006,EAVE-0.1,s*(CW+0.008)],0.007,STEEL);
+      B(CB+0.03,RBY-0.07,s*0.21,0.06,0.006,0.03,DK); B(CB+0.03,RBY-0.14,s*0.21,0.06,0.006,0.03,DK); B(CB+0.058,RBY-0.105,s*0.218,0.006,0.1,0.006,DK); B(CB+0.002,RBY-0.105,s*0.218,0.006,0.1,0.006,DK); });
+    G.arc(xm,EAVE,0,CF-CB+0.05,2*CW+0.03,0.04,0.014,BLK,8); B(xm,EAVE+0.044,0,0.12,0.012,0.08,BLK);
+    B(CF-0.012,(RBY+YB)/2+0.03,0,0.01,0.2,0.2,BLK); B(CF-0.019,RBY+0.09,0,0.003,0.04,0.06,C('#ff8a2a')); B(xm,RBY+0.009,0,CF-CB-0.02,0.004,2*CW-0.03,DK);
+    B(CB-0.01,0.19,0,0.03,0.03,0.12,DK);   /* the drawbar */
+    /* ---- the slope-backed tender: two trucks, the frame, the tank (full height at the front, sloping down to the back),
+       the coal space with its boards, grab rails, the back-up headlight, the back beam with footboards and coupler ---- */
+    const T=new Geo(), kt=heroKitSteam(T), {B:TB,rod3:trod}=kt, td=o.tender, H=td.H, H1=td.H1, xs=td.xs, yb=0.18;
+    for(const xc of [0.19,-0.19]) uspTruck(kt,c,sp.small.filter(w=>w[2]==='t'&&Math.sign(w[0])===Math.sign(xc)).map(w=>w[0]),FR,DK);
+    TB(0,0.165,0,0.72,0.03,0.42,FR);
+    TB((xs+0.35)/2,(yb+H)/2,0,0.35-xs,H-yb,0.42,body);
+    T.hexa([[-0.36,yb,-0.21],[xs,yb,-0.21],[xs,yb,0.21],[-0.36,yb,0.21],[-0.36,H1,-0.21],[xs,H,-0.21],[xs,H,0.21],[-0.36,H1,0.21]],body);
+    heroBoth(s=>{ TB(0.2,H+0.035,s*0.2,0.3,0.07,0.012,body); trod([0.355,yb+0.03,s*0.2],[0.355,H+0.01,s*0.2],0.007,STEEL); trod([-0.375,yb+0.02,s*0.19],[-0.375,H1+0.01,s*0.19],0.006,STEEL); });
+    TB(0.35,H+0.035,0,0.012,0.07,0.4,body); TB(0.05,H+0.035,0,0.012,0.07,0.4,body);
+    T.arc(0.2,H+0.005,0,0.28,0.37,0.055,0.03,COAL,8); for(let q=0;q<7;q++){ const x=0.09+((q*37)%22)/100, z=((((q*53)%100)/100)-0.5)*0.26; T.pyr(x,H+0.005+0.055*(1-(z/0.18)**2)-0.01,z,0.02,0.018,q%2?COAL2:COAL); }
+    { const x=-0.15, y=H1+(H-H1)*(x+0.36)/(xs+0.36); T.cyl(x,y+0.006,0,0.035,0.02,'y',DK,10); }   /* the water hatch on the slope */
+    TB(0.358,(yb+H)/2,0,0.01,H-yb-0.02,0.38,bodyDk);
+    { const y=H1+0.05; TB(-0.335,H1+0.01,0,0.05,0.02,0.05,DK); kt.coneX(-0.375,-0.31,y,0,0.034,0.034,BLK,10); kt.discX(-0.375,y,0,0.03,-1,LENS,10); kt.discX(-0.31,y,0,0.034,1,BLK,10); }
+    TB(-0.37,0.17,0,0.02,0.07,0.42,BLK); heroBoth(s=>{ TB(-0.41,0.11,s*0.13,0.06,0.01,0.14,DK); trod([-0.38,0.16,s*0.195],[-0.44,0.11,s*0.195],0.008,DK); trod([-0.38,0.16,s*0.065],[-0.44,0.11,s*0.065],0.008,DK); });
+    TB(-0.395,0.17,0,0.04,0.04,0.05,DK);
+    for(let q=0;q<3;q++) TB(-0.371,0.22+q*0.03,0.12,0.004,0.004,0.06,STEEL);
+    const wc=heroWC(c,{rim:body,rimIn:bodyDk});
+    return {eng:G, ten:T,
+      drvR:heroWheel(sp.rD,1,{...wc,th:0.035,seg:16,spokes:12,hub:0.24,weight:true,crank:sp.rc}), drvL:heroWheel(sp.rD,-1,{...wc,th:0.035,seg:16,spokes:12,hub:0.24,weight:true,crank:sp.rc}),
+      whlR:heroWheel(1,1,{...wc,rimIn:null,th:0.03,seg:8,spokes:6,hub:0.3}), whlL:heroWheel(1,-1,{...wc,rimIn:null,th:0.03,seg:8,spokes:6,hub:0.3})};
+  }
+
+  /* ---- 1831 pioneer (DeWitt Clinton style; sold on its own as trainmasters.engine.pioneer): one of the first American
+     engines in one carriage place with its little tender. A red wooden frame inside four yellow spoked wheels, iron straps,
+     the axleboxes with leaf springs on top; a little level boiler lagged in green with brass bands, its front end with the
+     very tall stack and its flared top; the firebox at the back with its door to the open platform, the brass dome over it
+     with the safety valve's lever; the two cylinders beside the platform, sloping down towards the front axle, which
+     their long connecting rods drive (posed in heroPionPose), the wheels coupled; slide bars, steam pipes from the dome; a
+     wooden front beam with stuffed buffer blocks; the platform with a hand rail. The tender: a four-wheeled flat wagon of
+     planks with low sides, two water barrels with iron hoops and a pile of firewood, a hose to the engine. ---- */
+  function heroPioneer(L,sp){
+    const o=USP.pioneer, c=heroCols(L), {C,body,BLK,DK,STEEL,BRASS}=c, FRM=C(L.frame||'#7a2a1e'), CH=C(L.chimney||'#1a1a1a'), DM=C(L.dome||'#cfa53e'), BND=C(L.lining||'#cfa53e'),
+      WOOD=C('#7a5030'), WOOD2=C('#5e3c22'), IRON=C('#262626'), LTH=C('#3b2a1f'), SMK=C(L.smokebox||'#1d1d1d'), HR=C('#8f9498');
+    const {YB,R,X0,X1,XS,FB,deck,XB,XR}=o, ay=sp.rD+0.01, xF=sp.dx[0], ca=Math.cos(sp.cyl), sa=Math.sin(sp.cyl), Lp=u=>[xF-ca*u,ay+sa*u];
+    const G=new Geo(), k=heroKitSteam(G), {B,coneX,discX,rod3}=k;
+    /* ---- the frame, iron straps, axleboxes and springs, cross beams; the front beam with its buffer blocks ---- */
+    heroBoth(s=>{ B((XR+XB)/2,0.15,s*0.135,XB-XR,0.05,0.02,FRM); B((XR+XB)/2,0.127,s*0.146,XB-XR,0.006,0.004,IRON);
+      for(const x of sp.dx){ B(x,ay,s*0.15,0.045,0.045,0.016,IRON); B(x,0.188,s*0.15,0.12,0.009,0.018,STEEL); B(x,0.179,s*0.15,0.08,0.008,0.018,STEEL); } });
+    for(const x of [0.0,-0.2]) B(x,0.15,0,0.03,0.04,0.25,FRM);
+    B(XB,0.15,0,0.03,0.07,0.42,FRM); heroBoth(s=>{ coneX(XB+0.015,XB+0.05,0.15,s*0.13,0.03,0.028,LTH,8); discX(XB+0.05,0.15,s*0.13,0.028,1,LTH,8); }); B(XB+0.03,0.128,0,0.04,0.01,0.012,IRON);
+    /* ---- the boiler on its brackets, lagged with brass bands; the front end and its tall stack ---- */
+    coneX(X0,X1,YB,0,R,R,body,16); for(const x of o.bands) coneX(x-0.005,x+0.005,YB,0,R+0.003,R+0.003,BND,12);
+    for(const x of [0.12,-0.12]) heroBoth(s=>B(x,(0.175+YB-R*0.7)/2,s*0.06,0.03,YB-R*0.7-0.175,0.016,IRON));
+    coneX(X1,XS,YB,0,R+0.006,R+0.006,SMK,16); discX(XS,YB,0,R+0.006,1,SMK,16); discX(X1,YB,0,R+0.006,-1,SMK,16); B(XS+0.003,YB,0,0.006,0.05,0.05,IRON); B(XS+0.007,YB,0,0.004,0.01,0.03,BRASS);
+    { const x=o.stackX, y0=YB+R-0.01, h=o.stackH; G.cyl(x,y0+0.012,0,0.042,0.024,'y',SMK,12); G.cyl(x,y0+0.024+h/2,0,0.028,h,'y',CH,12);
+      uspConeY(G,x,0,y0+0.024+h,y0+0.06+h,0.028,0.045,CH,12); G.cyl(x,y0+0.062+h,0,0.046,0.006,'y',CH,12); G.cyl(x,y0+0.066+h,0,0.036,0.002,'y',C('#060606'),10);
+      G.cyl(x,y0+0.024+h*0.55,0,0.031,0.01,'y',BND,12); }
+    /* ---- the firebox at the back with its door, the dome with the safety valve's lever, steam pipes to the cylinders ---- */
+    coneX(FB,X0,YB,0,R+0.012,R+0.012,body,16); discX(FB,YB,0,R+0.012,-1,body,16); discX(X0,YB,0,R+0.012,1,body,16); for(const x of [FB+0.008,X0-0.006]) coneX(x-0.004,x+0.004,YB,0,R+0.015,R+0.015,BND,12);
+    B(FB-0.004,YB-0.02,0,0.006,0.05,0.06,IRON); B(FB-0.007,YB-0.025,0,0.003,0.03,0.04,C('#ff8a2a'));
+    { const x=o.domeX, yt=YB+R-0.004; G.cyl(x,yt+0.02,0,0.04,0.04,'y',DM,12); G.dome(x,yt+0.04,0,0.04,DM,12,3,1.1); G.cyl(x,yt+0.09,0,0.008,0.016,'y',DM,6);
+      G.cyl(x-0.03,yt+0.06,0,0.004,0.05,'y',BRASS,5); rod3([x-0.03,yt+0.085,0],[x-0.1,yt+0.07,0],0.005,BRASS); G.cyl(x-0.1,yt+0.06,0,0.008,0.02,'y',BRASS,6); }
+    heroBoth(s=>{ const p=Lp(o.cyl[0]+0.04); rod3([o.domeX+0.02,YB+0.02,s*(R*0.8)],[p[0],p[1]+0.05,s*0.235],0.012,IRON); });
+    /* ---- the cylinders beside the platform, on the line sloping down to the front axle: brass-banded, with slide bars and
+       their bracket to the frame ---- */
+    heroBoth(s=>{ const z=s*0.25, [u0,u1]=o.cyl, p0=Lp(u0), p1=Lp(u1), n=[sa,ca];
+      uspTube(G,[p0[0],p0[1],z],[p1[0],p1[1],z],0.034,body,12);
+      for(const u of [u0+0.006,u1-0.006]){ const p=Lp(u); uspTube(G,[p[0]+ca*0.004,p[1]-sa*0.004,z],[p[0]-ca*0.004,p[1]+sa*0.004,z],0.037,BND,12); }
+      for(const d of [1,-1]){ const a=Lp(u0-0.11), b=Lp(u0); rod3([a[0]+n[0]*0.026*d,a[1]+n[1]*0.026*d,z],[b[0]+n[0]*0.026*d,b[1]+n[1]*0.026*d,z],0.008,STEEL); }
+      const m=Lp((u0+u1)/2); B(m[0],(m[1]+0.17)/2,s*0.2,0.04,Math.max(0.02,m[1]-0.17+0.03),0.08,FRM); });
+    /* ---- the open platform at the back: planks, the hand rail on its posts, a step ---- */
+    B((XR+FB)/2,deck,0,FB-XR,0.012,0.42,WOOD2); for(let i=0;i<4;i++) B(XR+0.02+i*0.028,deck+0.0065,0,0.004,0.002,0.4,C('#3e2814'));
+    heroBoth(s=>{ for(const x of [XR+0.008,FB-0.01]) rod3([x,deck,s*0.2],[x,deck+0.15,s*0.2],0.008,HR); rod3([XR+0.008,deck+0.15,s*0.2],[FB-0.01,deck+0.15,s*0.2],0.007,HR); B(XR+0.04,0.12,s*0.2,0.05,0.006,0.03,IRON); rod3([XR+0.04,0.12,s*0.2],[XR+0.04,deck,s*0.2],0.006,IRON); });
+    B(XR,0.15,0,0.02,0.06,0.42,FRM);
+    /* ---- the tender: a flat wagon of planks with low sides on its stakes, axleboxes and springs, two water barrels with
+       iron hoops, firewood, the hose, the brake lever, buffer blocks ---- */
+    const T=new Geo(), kt=heroKitSteam(T), {B:TB,rod3:trod}=kt;
+    heroBoth(s=>{ TB(0,0.14,s*0.17,0.7,0.05,0.02,FRM); for(const [x,r] of sp.small.filter(w=>w[2]==='t')){ TB(x,(r+0.01+0.115)/2,s*0.16,0.04,0.115-r-0.01+0.02,0.014,IRON); TB(x,0.17,s*0.17,0.11,0.009,0.024,STEEL); } });
+    TB(0,0.172,0,0.72,0.016,0.44,WOOD);
+    heroBoth(s=>{ TB(0,0.21,s*0.214,0.7,0.055,0.01,WOOD2); for(const x of [-0.33,-0.11,0.11,0.33]) TB(x,0.21,s*0.218,0.016,0.07,0.012,FRM); });
+    for(const z of [-0.1,0.1]){ T.cyl(-0.2,0.295,z,0.085,0.23,'y',WOOD,12); for(const y of [0.215,0.295,0.375]) T.cyl(-0.2,y,z,0.0875,0.01,'y',IRON,12); T.cyl(-0.2,0.411,z,0.06,0.002,'y',WOOD2,10); }
+    { const logs=[]; for(let i=0;i<8;i++) logs.push([0.03+i*0.04,0.2,i%2]); for(let i=0;i<7;i++) logs.push([0.05+i*0.04,0.235,(i+1)%2]); for(let i=0;i<5;i++) logs.push([0.09+i*0.04,0.27,i%2]);
+      for(const [x,y,q] of logs) T.cyl(x,y,((x*97)%7-3)*0.004,0.019,0.36-((x*53)%5)*0.01,'z',q?WOOD:WOOD2,6); }
+    trod([-0.2,0.19,0.18],[0.36,0.17,0.12],0.018,LTH);
+    trod([-0.33,0.18,-0.17],[-0.38,0.34,-0.17],0.01,IRON); T.cyl(-0.38,0.345,-0.17,0.018,0.008,'y',IRON,8);
+    for(const d of [1,-1]){ TB(d*0.355,0.15,0,0.03,0.06,0.42,FRM); heroBoth(s=>{ kt.coneX(...(d>0?[0.37,0.4]:[-0.4,-0.37]),0.15,s*0.13,0.028,0.026,LTH,8); kt.discX(d*0.4,0.15,s*0.13,0.026,d,LTH,8); }); }
+    const WH=C(L.wheel||'#d2a23a'), wc=heroWC(c,{rim:WH,rimIn:WH.clone().multiplyScalar(0.7)});
+    return {eng:G, ten:T,
+      drvR:heroWheel(sp.rD,1,{...wc,th:0.03,seg:16,spokes:14,hub:0.22,crank:sp.rc}), drvL:heroWheel(sp.rD,-1,{...wc,th:0.03,seg:16,spokes:14,hub:0.22,crank:sp.rc}),
+      whlR:heroWheel(1,1,{...wc,rimIn:null,th:0.03,seg:10,spokes:8,hub:0.26}), whlL:heroWheel(1,-1,{...wc,rimIn:null,th:0.03,seg:10,spokes:8,hub:0.26})};
+  }
+  /* the 1831 pioneer's pose (the Rocket's, with two coupled axles): set on the track like a one-place engine, the tender
+     on its own place; both driving axles stand on the rails; the coupling rods join the cranks, the connecting rods run
+     from the front crank back up the cylinders' sloping line (sp.cyl) to the crossheads, the piston rods into the cylinders */
+  function heroPionPose(t,CP,o){
+    const sp=HERO_SPEC[t.type], E=heroGeo(t), mx=HERO.max; if(!hO){ hO=new THREE.Object3D(); hO.rotation.order='YZX'; }
+    const f=CP[0][1], r=CP[0][2], c=trailPoint(t,sp.mid*TS);
+    const fx=f.x/TS, fz=f.y/TS, rx=r.x/TS, rz=r.y/TS, ns=Math.abs(fz-rz)>Math.abs(fx-rx), yf=railY(fx,fz,null,ns), yr=railY(rx,rz,null,ns);
+    hO.position.set(c.x/TS,(yf+yr)/2+WHEEL_LIFT,c.y/TS); hO.rotation.set(0,-Math.atan2(fz-rz,fx-rx),Math.atan2(yf-yr,Math.hypot(fx-rx,fz-rz)||1)); hO.scale.setScalar(TRAIN_K); hO.updateMatrix(); hE.copy(hO.matrix);
+    const run=HERO.run.get(t), d=run?run.d:0, th=d/(sp.rD*TRAIN_K);
+    const info={id:t.id, type:t.type, d:HERO.on.get(t), x:hO.position.x, y:hO.position.y, z:hO.position.z, yaw:hO.rotation.y, run:d, dist:run?run.dist:0, angle:th, rWheel:sp.rD*TRAIN_K, culled:false};
+    HERO.info.push(info);
+    { const tm=o.cars[1]; hO.position.copy(tm.position); hO.rotation.copy(tm.rotation); hO.updateMatrix(); hTn.copy(hO.matrix); }
+    if(heroCull(info)) return;
+    const nsH=Math.abs(t.heading.y)>Math.abs(t.heading.x), railTop=(x,z)=>railY(x,z,null,nsH)+0.09*TRACK_K;
+    const gap=x=>{ hV.set(x,sp.rD+0.01,0).applyMatrix4(hE); return hV.y-sp.rD*TRAIN_K-railTop(hV.x,hV.z); };
+    const xF=sp.dx[0], xR=sp.dx[sp.dx.length-1];
+    { const tilt=clamp((gap(xR)-gap(xF))/((xF-xR)*TRAIN_K),-0.05,0.05); if(tilt) hE.multiply(hL.makeRotationZ(tilt));
+      const dy=clamp((gap(xF)+gap(xR))/2,-0.03,0.03); hE.elements[13]-=dy; info.y-=dy; }
+    const spring=(b,s,rr)=>{ const e=hW.elements, Bm=b.elements, g=e[13]-rr*TRAIN_K-railTop(e[12]-s*sp.wz*Bm[8],e[14]-s*sp.wz*Bm[10]); e[13]-=clamp(g,-0.03,0.03); return hW; };
+    heroPut('eng|'+E.key,E.eng,mx,hE); heroPut('ten|'+E.key,E.ten,mx,hTn);
+    const nb=mx*HERO_BOXES*2, npn=mx*(sp.dx.length+3)*2, ay=sp.rD+0.01, ca=Math.cos(sp.cyl), sa=Math.sin(sp.cyl);
+    const rod=(x0,y0,x1,y1,z,h,w,col=HERO_STEEL)=>{ const dx=x1-x0, dy=y1-y0; heroPut('box',E.box,nb,hAt(hE,(x0+x1)/2,(y0+y1)/2,z,Math.atan2(dy,dx),Math.hypot(dx,dy)||1e-4,h,w),col); };
+    const pin=(x,y,z,rr,len)=>heroPut('pin',E.pin,npn,hAt(hE,x,y,z,0,rr,rr,len));
+    for(const s of [1,-1]){
+      const side=s>0?'R':'L', z=s*sp.wz, psi=(s>0?0:Math.PI/2)-th;   /* the right-hand crank leads by a quarter turn */
+      sp.dx.forEach((x,k)=>{ const j=heroPut('drv'+side+'|'+E.key,E['drv'+side],mx*sp.dx.length,hAt(hE,x,ay,z,psi)); if(V3.wheelLog) heroWheelLog(t,hW,sp.rD,hE,s*sp.wz);
+        if(s>0&&k===0){ info.wheelIdx=j; info.wheelPool='drvR|'+E.key; HERO.bases[HERO.info.length-1].copy(hE); } });
+      for(const [x,rr,on] of sp.small){ const b=on==='t'?hTn:hE; hAt(b,x,rr+0.01,z,-d/(rr*TRAIN_K),rr,rr,1); heroPut('whl'+side+'|'+E.key,E['whl'+side],mx*sp.small.length,spring(b,s,rr)); if(V3.wheelLog) heroWheelLog(t,hW,rr,b,s*sp.wz); }
+      const cs=Math.cos(psi), sn=Math.sin(psi), pins=sp.dx.map(x=>[x+sp.rc*cs,ay+sp.rc*sn]), p0=pins[0], p1=pins[pins.length-1];
+      rod(p0[0]+0.026,p0[1],p1[0]-0.026,p1[1],s*0.226,0.012,0.007,HERO_POLISH);   /* coupling rod */
+      /* the crosshead on the cylinders' line, back and up from the front axle: u = w.e + sqrt(l^2 - |w x e|^2) */
+      const wx=sp.rc*cs, wy=sp.rc*sn, wu=-wx*ca+wy*sa, wn=wx*sa+wy*ca, sv=wu+Math.sqrt(sp.lcr*sp.lcr-wn*wn), X=xF-ca*sv, Y=ay+sa*sv;
+      rod(p0[0],p0[1],X,Y,s*0.254,0.012,0.007,HERO_POLISH);                                            /* connecting rod */
+      heroPut('box',E.box,nb,hAt(hE,X,Y,s*0.25,Math.atan2(sa,-ca),0.036,0.024,0.016),HERO_STEEL);       /* crosshead */
+      rod(X-ca*0.018,Y+sa*0.018,xF-ca*(sp.lcr+sp.rc+0.06),ay+sa*(sp.lcr+sp.rc+0.06),s*0.25,0.007,0.007); /* piston rod, into the cylinder */
+      for(const q of pins) pin(q[0],q[1],s*0.231,0.009,0.03); pin(X,Y,s*0.258,0.006,0.016);
+      if(s>0){ info.rod=[+((p0[0]+p1[0])/2).toFixed(4),+p0[1].toFixed(4)]; info.xh=[+X.toFixed(5),+Y.toFixed(5)]; }
+    }
+  }
+
+  /* ---- John Bull style (1831, as it ran in America; sold on its own as trainmasters.engine.johnbull): an early engine
+     built in England and fitted out in America, in one carriage place with its tender. Inside frames; two pairs of coupled
+     red wheels, the cylinders inside under the smokebox (their covers showing at the front), so only the coupling rods
+     turn outside; a two-wheeled truck in front carrying the red slatted cowcatcher; a level boiler with brass bands, the
+     smokebox with its door, a tall stack with a flared top, the big square headlamp on a bracket, a bell on its frame;
+     the round-topped firebox with a tall brass dome and the safety valve; a little wooden cab with windows, an arched roof.
+     The tender: four wheels on a dark frame, a wooden water tank at the back, firewood in front, the brake standard. ---- */
+  function heroJohnBull(L,sp){
+    const o=USP.johnbull, c=heroCols(L), {C,body,BLK,DK,STEEL,BRASS,WIN}=c, FRM=C(L.frame||'#262626'), CAB=C(L.cab||'#c9973a'), CABDK=CAB.clone().multiplyScalar(0.55), PIL=C(L.pilot||'#a3262b'),
+      CH=C(L.chimney||'#1a1a1a'), DM=C(L.dome||'#cfa53e'), BND=C(L.lining||'#cfa53e'), SMK=C(L.smokebox||'#1d1d1d'), WOOD=C('#7a5030'), WOOD2=C('#5e3c22'), HR=C('#8f9498');
+    const {YB,R,X0,X1,XS,RBY,CF,CB,EAVE,CW,XB}=o, ay=sp.rD+0.01, lw=sp.small.find(w=>w[2]==='e'), xm=(CF+CB)/2;
+    const G=new Geo(), k=heroKitSteam(G), {B,coneX,discX,rod3}=k, LZ=(x,y,z,sx,sy,s,col)=>B(x,y,z+s*0.001,sx,sy,0.002,col);   /* (flat panels as thin plates, closed: no single faces seen from behind) */
+    /* ---- inside frames, axleboxes and springs, brake blocks; the leading truck's frame forward to the pilot ---- */
+    heroBoth(s=>{ B((CB+0.27)/2,0.165,s*0.13,0.27-CB,0.08,0.018,FRM); for(const x of sp.dx){ B(x,ay,s*0.15,0.045,0.045,0.016,DK); B(x,0.21,s*0.15,0.11,0.009,0.018,STEEL); B(x-sp.rD-0.012,0.09,s*0.18,0.014,0.06,0.026,DK); } });
+    { const x=lw[0]; B(x,0.11,0,0.06,0.03,0.3,FRM); heroBoth(s=>{ B((x+XB)/2+0.01,0.13,s*0.14,XB-x+0.08,0.03,0.014,FRM); B(x,lw[1]+0.01,s*0.15,0.035,0.035,0.014,DK); }); rod3([x,0.12,0],[sp.dx[0]+0.03,0.16,0],0.02,FRM); }
+    /* ---- the cowcatcher on its beam, the coupling link ---- */
+    uspPilot(k,XB,0.18,0.1,PIL,BND); B(XB+0.035,0.2,0,0.04,0.02,0.02,BLK);
+    /* ---- the inside cylinders under the smokebox, their front covers ---- */
+    heroBoth(s=>{ coneX(0.18,XS-0.004,0.165,s*0.07,0.042,0.042,DK,10); discX(XS-0.004,0.165,s*0.07,0.042,1,BRASS,10); discX(0.18,0.165,s*0.07,0.042,-1,DK,10); });
+    B(0.24,0.21,0,0.12,0.06,0.24,BLK);
+    /* ---- the boiler with brass bands and handrails; the smokebox and door; the tall stack with its flared top; the big
+       headlamp on its bracket; the bell on its frame ---- */
+    coneX(X0,X1,YB,0,R,R,body,16); for(const x of o.bands) coneX(x-0.005,x+0.005,YB,0,R+0.003,R+0.003,BND,12);
+    heroBoth(s=>{ const zb=Math.sqrt(R*R-0.05*0.05)+0.018; rod3([XS-0.02,YB+0.05,s*(zb-0.002)],[X0+0.01,YB+0.05,s*zb],0.006,BRASS); });
+    coneX(X1,XS,YB,0,R+0.008,R+0.008,SMK,16); discX(X1,YB,0,R+0.008,-1,SMK,16); coneX(XS,XS+0.008,YB,0,R+0.008,R-0.01,SMK,16); discX(XS+0.008,YB,0,R-0.01,1,SMK,16); B(XS+0.01,YB-0.02,0,0.006,0.016,0.014,BRASS);
+    { const x=o.stackX, y0=YB+R-0.006, h=o.stackH; G.cyl(x,y0+0.012,0,0.045,0.024,'y',SMK,12); G.cyl(x,y0+0.024+h/2,0,0.032,h,'y',CH,12);
+      uspConeY(G,x,0,y0+0.024+h,y0+0.07+h,0.032,0.052,CH,12); G.cyl(x,y0+0.072+h,0,0.053,0.006,'y',CH,12); G.cyl(x,y0+0.076+h,0,0.042,0.002,'y',C('#060606'),10); G.cyl(x,y0+0.03,0,0.036,0.01,'y',BND,12); }
+    { const x=o.lampX, y=YB+R+0.075; B(x-0.005,YB+R+0.012,0,0.03,0.03,0.04,BLK); uspLamp(k,c,x,y,0.07,CAB); }
+    { const x=o.bellX, yt=YB+R-0.004; heroBoth(s=>{ rod3([x-0.03,yt,s*0.03],[x,yt+0.08,s*0.026],0.007,BRASS); rod3([x+0.03,yt,s*0.03],[x,yt+0.08,s*0.026],0.007,BRASS); }); rod3([x,yt+0.08,-0.03],[x,yt+0.08,0.03],0.007,BRASS);
+      G.cyl(x,yt+0.0315,0,0.03,0.003,'y',BRASS,10); uspConeY(G,x,0,yt+0.03,yt+0.036,0.03,0.028,BRASS,10); uspConeY(G,x,0,yt+0.036,yt+0.056,0.028,0.022,BRASS,10); uspConeY(G,x,0,yt+0.056,yt+0.068,0.022,0.014,BRASS,10); G.dome(x,yt+0.068,0,0.014,BRASS,8,2,0.7); }
+    /* ---- the round-topped firebox with flat sides, its tall brass dome, the safety valve and whistle ---- */
+    coneX(CF,X0+0.005,YB,0,R+0.01,R+0.01,body,16,-Math.PI/2-0.25,Math.PI/2+0.25); B((CF+X0)/2,(RBY+YB)/2,0,X0-CF,YB-RBY,2*(R+0.01),body);
+    coneX(X0-0.01,X0,YB,0,R+0.013,R+0.013,BND,12,-Math.PI/2-0.25,Math.PI/2+0.25);
+    { const x=o.domeX, yt=YB+R+0.004; G.cyl(x,yt+0.004,0,0.05,0.012,'y',DM,12); G.cyl(x,yt+0.035,0,0.04,0.05,'y',DM,12); G.dome(x,yt+0.06,0,0.04,DM,12,3,0.9); G.cyl(x,yt+0.1,0,0.01,0.012,'y',DM,6);
+      G.cyl(x+0.035,yt+0.03,0.045,0.005,0.05,'y',BRASS,5); G.cyl(x+0.035,yt+0.06,0.045,0.011,0.02,'y',BRASS,8); }
+    /* ---- the footplate and the wooden cab: the front wall with its windows round the boiler, the sides with a window over
+       a panelled lower half, the arched roof, a grab rail and step; the fire door's glow ---- */
+    B(xm,RBY,0,CF-CB+0.01,0.012,0.4,WOOD2);
+    B(CF,(RBY+EAVE)/2,0,0.012,EAVE-RBY,2*CW,CAB); heroBoth(s=>{ B(CF+0.007,EAVE-0.09,s*0.13,0.002,0.08,0.08,WIN); B(CF+0.008,EAVE-0.09,s*0.13,0.002,0.084,0.004,CABDK); });
+    heroBoth(s=>{ const z=s*CW, w=CF-CB, yw=RBY+0.17;
+      B(xm,(RBY+yw)/2,z,w,yw-RBY,0.012,CAB); B(xm,EAVE-0.012,z,w,0.024,0.012,CAB); for(const x of [CF-0.01,CB+0.01]) B(x,(yw+EAVE)/2,z,0.02,EAVE-yw,0.012,CAB);
+      B(xm,(yw+EAVE-0.024)/2,s*(CW-0.002),w-0.04,EAVE-yw-0.024,0.004,WIN); LZ(xm,(RBY+yw)/2,s*(CW+0.0065),w-0.03,yw-RBY-0.03,s,CABDK);
+      rod3([CB-0.006,RBY,s*(CW+0.008)],[CB-0.006,EAVE-0.06,s*(CW+0.008)],0.007,BRASS); B(CB+0.02,RBY-0.07,s*0.2,0.05,0.006,0.03,DK); rod3([CB+0.02,RBY-0.07,s*0.2],[CB+0.02,RBY,s*0.2],0.006,DK); });
+    G.arc(xm,EAVE,0,CF-CB+0.05,2*CW+0.04,0.035,0.012,CABDK,8); B(xm,EAVE+0.04,0,0.06,0.012,0.06,CABDK);
+    B(CF-0.008,YB-0.04,0,0.004,0.04,0.05,C('#ff8a2a')); B(CB,0.17,0,0.03,0.06,0.3,FRM);
+    /* ---- the tender: the dark frame on four wheels with axleboxes and springs, the wooden water tank with its panels and
+       filler, the firewood in front between low sides, the brake standard, red beams ---- */
+    const T=new Geo(), kt=heroKitSteam(T), {B:TB,rod3:trod}=kt, TLZ=(x,y,z,sx,sy,s,col)=>TB(x,y,z+s*0.001,sx,sy,0.002,col), H=0.4;
+    heroBoth(s=>{ TB(0,0.15,s*0.17,0.7,0.06,0.02,FRM); for(const [x,r] of sp.small.filter(w=>w[2]==='t')){ TB(x,(r+0.01+0.12)/2,s*0.16,0.04,0.12-r-0.01+0.02,0.014,DK); TB(x,0.185,s*0.17,0.11,0.009,0.024,STEEL); } });
+    TB(0,0.19,0,0.72,0.02,0.42,WOOD2);
+    TB(-0.17,(0.2+H)/2,0,0.34,H-0.2,0.41,CAB); TB(-0.17,H+0.006,0,0.344,0.012,0.414,CABDK);
+    heroBoth(s=>{ for(const x of [-0.29,-0.17,-0.05]) TLZ(x,(0.2+H)/2,s*0.2058,0.1,H-0.24,s,CABDK); TB(0.17,0.235,s*0.2,0.34,0.07,0.012,WOOD2); });
+    T.cyl(-0.25,H+0.02,0,0.035,0.02,'y',DK,10);
+    { const logs=[]; for(let i=0;i<8;i++) logs.push([0.03+i*0.04,0.215,i%2]); for(let i=0;i<7;i++) logs.push([0.05+i*0.04,0.25,(i+1)%2]); for(let i=0;i<5;i++) logs.push([0.09+i*0.04,0.285,i%2]);
+      for(const [x,y,q] of logs) T.cyl(x,y,((x*97)%7-3)*0.004,0.019,0.36-((x*53)%5)*0.01,'z',q?WOOD:WOOD2,6); }
+    trod([0.33,0.2,-0.17],[0.33,0.36,-0.17],0.008,DK); T.cyl(0.33,0.365,-0.17,0.022,0.008,'y',DK,8);
+    for(const d of [1,-1]) TB(d*0.355,0.17,0,0.03,0.06,0.42,PIL); TB(0.38,0.2,0,0.04,0.02,0.02,BLK); TB(-0.38,0.2,0,0.04,0.02,0.02,BLK);
+    heroBoth(s=>trod([-0.345,0.21,s*0.2],[-0.345,H,s*0.2],0.006,HR));
+    const WH=C(L.wheel||'#a3262b'), wc=heroWC(c,{rim:WH,rimIn:WH.clone().multiplyScalar(0.7)});
+    return {eng:G, ten:T,
+      drvR:heroWheel(sp.rD,1,{...wc,th:0.032,seg:16,spokes:14,hub:0.22,weight:true,crank:sp.rc}), drvL:heroWheel(sp.rD,-1,{...wc,th:0.032,seg:16,spokes:14,hub:0.22,weight:true,crank:sp.rc}),
+      whlR:heroWheel(1,1,{...wc,rimIn:null,th:0.03,seg:10,spokes:8,hub:0.26}), whlL:heroWheel(1,-1,{...wc,rimIn:null,th:0.03,seg:10,spokes:8,hub:0.26})};
+  }
+
+  /* ---- Forney 0-4-4T (1878; sold on its own as trainmasters.engine.forney): the city tank engine in one carriage place, no
+     tender. Bar frames; two pairs of coupled wheels under the boiler, outside cylinders with box-shaped valve chests and
+     slide bars driving the rear pair (the valve gear inside: rods only); a little slatted pilot; a running board lined in
+     gold; the smokebox with its door, a straight stack with a cap, the box headlamp; a boiler with gold bands, a brass
+     dome with the whistle, the bell on its yoke, the safety valves; the narrow firebox into a closed cab with windows all
+     round and an arched roof; behind it the water tank and coal bunker, lined in gold, with a filler, a back headlamp and a
+     ladder, all on a four-wheeled truck. Maroon, the smokebox black, brass fittings. ---- */
+  function heroForney(L,sp){
+    const o=USP.forney, c=heroCols(L), {C,body,bodyDk,line,BLK,DK,FR,STEEL,BRASS,WIN,COAL,COAL2}=c, SMK=C(L.smokebox||'#1a1a1a'), PIL=C(L.pilot||L.body), DM=C(L.dome||'#cfa53e'), CH=C(L.chimney||'#161616'), HR=C('#8f9498');
+    const {YB,R,X0,X1,XS,FX0,RBY,CF,CB,TB,EAVE,CW,TH,XB}=o, ay=sp.rD+0.01, yc=sp.yc, CR=0.042, [cx0,cx1]=o.cyl, xm=(CF+CB)/2, tw=sp.small.filter(w=>w[2]==='e').map(w=>w[0]);
+    const G=new Geo(), k=heroKitSteam(G), {B,coneX,discX,rod3}=k, LZ=(x,y,z,sx,sy,s,col)=>B(x,y,z+s*0.001,sx,sy,0.002,col);   /* (flat panels as thin plates, closed: no single faces seen from behind) */
+    /* ---- frames, axleboxes, brake blocks; the trailing truck under the cab and tank ---- */
+    heroBoth(s=>B((TB+XB)/2,0.17,s*0.14,XB-TB-0.02,0.08,0.016,FR));
+    for(const x of sp.dx) heroBoth(s=>{ B(x-sp.rD-0.012,0.085,s*0.19,0.016,0.055,0.03,DK); B(x,ay+0.002,s*0.155,0.045,0.045,0.016,DK); });
+    uspTruck(k,c,tw,FR,DK); B((tw[0]+tw[1])/2,0.16,0,0.08,0.04,0.3,FR);
+    /* ---- outside cylinders with box valve chests, slide bars, the guide yoke, the saddle ---- */
+    heroBoth(s=>{ const z=s*0.24, y0=sp.dx[sp.main]+sp.lcr-0.055;
+      coneX(cx0,cx1,yc,z,CR,CR,body,12); discX(cx1,yc,z,CR,1,BRASS,12); discX(cx0,yc,z,CR,-1,body,12);
+      B((cx0+cx1)/2,yc+CR+0.018,z-s*0.01,cx1-cx0-0.01,0.036,0.06,body); B((cx0+cx1)/2,yc+CR+0.038,z-s*0.01,cx1-cx0,0.004,0.066,BRASS);
+      for(const x of [cx0+0.006,cx1-0.006]) coneX(x-0.003,x+0.003,yc,z,CR+0.003,CR+0.003,BRASS,10,-2.6,2.6);
+      B((y0+cx0)/2,yc+0.024,z,cx0-y0,0.008,0.012,STEEL); B((y0+cx0)/2,yc-0.024,z,cx0-y0,0.008,0.012,STEEL); B(y0-0.008,(yc+0.03+RBY)/2,s*0.222,0.018,RBY-yc-0.03,0.036,FR); });
+    B((cx0+cx1)/2,(yc+YB)/2,0,cx1-cx0,YB-yc,0.2,BLK);
+    /* ---- the running board, its gold-lined edge; the pilot and coupler ---- */
+    B((CB+XS)/2,RBY,0,XS-CB+0.01,0.014,0.43,DK); heroBoth(s=>{ B((CB+XS)/2,RBY-0.012,s*0.214,XS-CB,0.024,0.006,body); LZ((CB+XS)/2,RBY-0.012,s*0.2175,XS-CB-0.02,0.005,s,line); });
+    heroBoth(s=>B(XB-0.01,(0.23+RBY)/2,s*0.15,0.02,RBY-0.23,0.04,FR));
+    uspPilot(k,XB,0.18,0.08,PIL,null); B(XB+0.03,0.2,0,0.04,0.03,0.04,DK);
+    /* ---- the smokebox and door, the straight stack with its cap, the box headlamp ---- */
+    coneX(X1-0.01,XS,YB,0,R+0.008,R+0.008,SMK,18); discX(X1-0.01,YB,0,R+0.008,-1,SMK,18); coneX(XS,XS+0.008,YB,0,R+0.008,R-0.01,SMK,18); discX(XS+0.008,YB,0,R-0.01,1,SMK,18); B(XS+0.01,YB-0.02,0,0.006,0.016,0.012,BRASS);
+    { const x=o.stackX, y0=YB+R+0.002, h=0.1; G.cyl(x,y0+0.008,0,0.042,0.018,'y',SMK,12); G.cyl(x,y0+0.017+h/2,0,0.03,h,'y',CH,12); uspConeY(G,x,0,y0+0.017+h,y0+0.04+h,0.03,0.04,CH,12); G.cyl(x,y0+0.041+h,0,0.041,0.004,'y',CH,12); G.cyl(x,y0+0.0435+h,0,0.032,0.002,'y',C('#060606'),10); }
+    { const x=o.lampX, y=YB+R+0.06; B(x,YB+R+0.012,0,0.03,0.02,0.04,BLK); uspLamp(k,c,x,y,0.064,body); }
+    /* ---- the boiler with gold bands and handrails; the dome with the whistle, the bell, the safety valves ---- */
+    coneX(X0,X1,YB,0,R,R,body,18); for(const x of o.bands) coneX(x-0.004,x+0.004,YB,0,R+0.003,R+0.003,line,12,-2.0,2.0);
+    heroBoth(s=>{ const zb=Math.sqrt(R*R-0.05*0.05)+0.018; rod3([XS-0.02,YB+0.05,s*(zb-0.002)],[CF+0.01,YB+0.05,s*zb],0.006,STEEL); });
+    { const x=o.domeX, yt=YB+R-0.008; G.cyl(x,yt+0.02,0,0.04,0.04,'y',DM,12); G.dome(x,yt+0.04,0,0.04,DM,12,3,0.7); G.cyl(x+0.01,yt+0.08,0.015,0.006,0.03,'y',BRASS,6); G.cyl(x+0.01,yt+0.1,0.015,0.012,0.024,'y',BRASS,8); }
+    uspBell(k,c,o.bellX,YB+R-0.006,BRASS);
+    coneX(FX0,X0+0.005,YB,0,R+0.006,R+0.006,body,16,-Math.PI/2-0.25,Math.PI/2+0.25); B((FX0+X0)/2,(RBY+YB)/2,0,X0-FX0,YB-RBY,2*(R+0.006),body);
+    for(const z of [-0.022,0.022]){ G.cyl(X0-0.03,YB+R+0.014,z,0.01,0.024,'y',BRASS,8); G.cyl(X0-0.03,YB+R+0.028,z,0.014,0.006,'y',BRASS,8); }
+    /* ---- the closed cab: the front plate with windows, sides with two windows over lined panels, the arched roof and vent,
+       the backhead's glow, grab rails ---- */
+    B(CF,(RBY+EAVE)/2,0,0.012,EAVE-RBY,2*CW,body); heroBoth(s=>B(CF+0.007,EAVE-0.085,s*0.14,0.002,0.075,0.075,WIN));
+    heroBoth(s=>{ const z=s*CW, w=CF-CB, yw=EAVE-0.17;
+      B(xm,(RBY+yw)/2,z,w,yw-RBY,0.012,body); B(xm,EAVE-0.01,z,w,0.02,0.012,body); for(const x of [CF-0.012,xm,CB+0.012]) B(x,(yw+EAVE)/2,z,0.024,EAVE-yw,0.012,body);
+      for(const x of [(CF+xm)/2,(xm+CB)/2]) B(x,(yw+EAVE-0.02)/2,s*(CW-0.0015),w/2-0.024,EAVE-yw-0.02,0.006,WIN);
+      LZ(xm,(RBY+yw)/2,s*(CW+0.0065),w-0.03,0.005,s,line); LZ(xm,RBY+0.025,s*(CW+0.0065),w-0.03,0.005,s,line);
+      rod3([CF+0.006,RBY+0.03,s*(CW+0.008)],[CF+0.006,yw,s*(CW+0.008)],0.006,BRASS);
+      B(CF+0.03,RBY-0.07,s*0.2,0.05,0.006,0.03,DK); rod3([CF+0.03,RBY-0.07,s*0.2],[CF+0.03,RBY,s*0.2],0.006,DK); });
+    G.arc(xm,EAVE,0,CF-CB+0.05,2*CW+0.03,0.04,0.014,C('#2a2624'),8); B(xm,EAVE+0.044,0,0.1,0.012,0.07,C('#2a2624'));
+    B(CF-0.012,(RBY+YB)/2+0.02,0,0.01,0.18,0.18,BLK); B(CF-0.019,RBY+0.08,0,0.003,0.04,0.06,C('#ff8a2a'));
+    /* ---- the tank and bunker behind the cab: the coal at its front, lined panels, the filler, the back headlamp, ladder,
+       grab rails, the back beam and coupler ---- */
+    B((TB+CB)/2,(RBY+TH)/2,0,CB-TB,TH-RBY,0.4,body); B((TB+CB)/2,TH+0.004,0,CB-TB+0.004,0.008,0.404,bodyDk);
+    heroBoth(s=>{ LZ((TB+CB)/2,(RBY+TH)/2,s*0.2006,CB-TB-0.03,TH-RBY-0.04,s,line); LZ((TB+CB)/2,(RBY+TH)/2,s*0.201,CB-TB-0.04,TH-RBY-0.05,s,body);
+      B(CB-0.05,TH+0.03,s*0.17,0.09,0.06,0.012,body); rod3([TB-0.004,RBY+0.02,s*0.18],[TB-0.004,TH,s*0.18],0.006,HR); });
+    B(CB-0.004,TH+0.03,0,0.008,0.06,0.34,body); B(CB-0.096,TH+0.03,0,0.008,0.06,0.34,body);
+    G.arc(CB-0.05,TH+0.01,0,0.085,0.33,0.045,0.02,COAL,6); for(let q=0;q<4;q++) G.pyr(CB-0.08+((q*37)%7)/100,TH+0.045,(((q*53)%100)/100-0.5)*0.2,0.016,0.014,q%2?COAL2:COAL);
+    G.cyl(TB+0.1,TH+0.012,0,0.03,0.016,'y',DK,10);
+    { const x=TB+0.04, y=TH+0.05; B(x,TH+0.008,0,0.03,0.016,0.04,BLK); uspLamp(k,c,x,y,0.058,body,-1); }
+    B(TB-0.012,0.19,0,0.03,0.08,0.42,BLK); B(TB-0.04,0.2,0,0.04,0.03,0.04,DK); for(let q=0;q<4;q++) B(TB-0.003,RBY+0.03+q*0.045,0.1,0.004,0.004,0.05,STEEL);
+    heroBoth(s=>B(TB+0.03,RBY-0.07,s*0.2,0.05,0.006,0.03,DK));
+    const wc=heroWC(c,{rim:C(L.wheel||L.body),rimIn:C(L.wheel||L.body).multiplyScalar(0.7)});
+    return {eng:G,
+      drvR:heroWheel(sp.rD,1,{...wc,th:0.032,seg:16,spokes:12,hub:0.24,weight:true,crank:sp.rc}), drvL:heroWheel(sp.rD,-1,{...wc,th:0.032,seg:16,spokes:12,hub:0.24,weight:true,crank:sp.rc}),
+      whlR:heroWheel(1,1,{...wc,rimIn:null,th:0.03,seg:8,spokes:6,hub:0.3}), whlL:heroWheel(1,-1,{...wc,rimIn:null,th:0.03,seg:8,spokes:6,hub:0.3})};
+  }
+
+  /* ---- Mason Bogie 0-6-4T (1874; sold on its own as trainmasters.engine.mason): William Mason's bogie engine in one
+     carriage place, no tender, on two swivelling units (heroPoseArt, as the Fairlie): the power truck (unF) with three
+     coupled axles, its frames, the cylinders at its back end driving the middle axle (the crosshead behind it), the
+     Walschaerts gear's link and bracket, and the red cowcatcher on its front; the trailing truck (unR) under the tank.
+     The body: a frame and running board, the Russia iron boiler (blue-grey) with brass bands on its saddle over the power
+     truck's pivot, the smokebox with its door, the balloon stack, the box headlamp, a brass dome with the whistle, the bell
+     on its yoke, the safety valves; a varnished wooden cab with big windows and an arched roof; the water tank and fuel
+     bunker behind it with a back headlamp, the back beam and coupler. ---- */
+  function heroMason(L,sp){
+    const o=USP.mason, c=heroCols(L), {C,body,bodyDk,line,BLK,DK,FR,STEEL,BRASS,WIN,COAL,COAL2}=c, SMK=C(L.smokebox||'#1c1c1c'), PIL=C(L.pilot||'#a3262b'), DM=C(L.dome||'#cfa53e'), CH=C(L.chimney||'#1a1a1a'),
+      CAB=C(L.cab||'#8a4a24'), CABDK=CAB.clone().multiplyScalar(0.6), HR=C('#8f9498');
+    const {YB,R,X0,X1,XS,FX0,RBY,CF,CB,TB,EAVE,CW,TH}=o, xm=(CF+CB)/2, U=sp.units[0];
+    const G=new Geo(), k=heroKitSteam(G), {B,coneX,discX,rod3}=k, LZ=(x,y,z,sx,sy,s,col)=>B(x,y,z+s*0.001,sx,sy,0.002,col);   /* (flat panels as thin plates, closed: no single faces seen from behind) */
+    /* ---- the body's frame and running board (lined), the saddle on the power truck's pivot ---- */
+    heroBoth(s=>B((TB+XS)/2,RBY-0.03,s*0.14,XS-TB,0.05,0.016,FR));
+    B((TB+XS)/2,RBY,0,XS-TB+0.01,0.014,0.43,DK); heroBoth(s=>{ B((TB+XS)/2,RBY-0.012,s*0.214,XS-TB,0.024,0.006,FR); LZ((CB+XS)/2,RBY-0.012,s*0.2175,XS-CB-0.02,0.005,s,line); });
+    B(U.x,(0.195+YB-R*0.6)/2,0,0.12,YB-R*0.6-0.195,0.2,BLK); B(sp.units[1].x,RBY-0.04,0,0.1,0.03,0.24,FR);
+    /* ---- the smokebox, door and handrail; the balloon stack; the box headlamp ---- */
+    coneX(X1-0.01,XS,YB,0,R+0.008,R+0.008,SMK,18); discX(X1-0.01,YB,0,R+0.008,-1,SMK,18); coneX(XS,XS+0.008,YB,0,R+0.008,R-0.01,SMK,18); discX(XS+0.008,YB,0,R-0.01,1,SMK,18); coneX(XS+0.006,XS+0.011,YB,0,R-0.006,R-0.006,BRASS,16);
+    B(XS+0.012,YB-0.02,0,0.006,0.016,0.012,BRASS); rod3([XS+0.006,YB+0.06,-0.05],[XS+0.006,YB+0.06,0.05],0.006,BRASS);
+    { const x=o.stackX, y0=YB+R-0.004; G.cyl(x,y0+0.035,0,0.033,0.07,'y',CH,12); G.cyl(x,y0+0.07,0,0.037,0.012,'y',BRASS,12);
+      uspConeY(G,x,0,y0+0.075,y0+0.155,0.036,0.076,CH,14); uspConeY(G,x,0,y0+0.155,y0+0.185,0.076,0.083,CH,14); uspConeY(G,x,0,y0+0.185,y0+0.21,0.083,0.07,CH,14);
+      uspConeY(G,x,0,y0+0.21,y0+0.222,0.07,0.048,CH,14,C('#0a0a0a')); uspConeY(G,x,0,y0+0.152,y0+0.162,0.078,0.078,BRASS,14); }
+    { const x=o.lampX, y=YB+R+0.065; B(x,YB+R+0.012,0,0.03,0.025,0.04,BLK); uspLamp(k,c,x,y,0.07,CAB); }
+    /* ---- the boiler with brass bands and handrails, the dome and whistle, the bell, the firebox and safety valves ---- */
+    coneX(X0,X1,YB,0,R,R,body,18); for(const x of o.bands) coneX(x-0.005,x+0.005,YB,0,R+0.003,R+0.003,BRASS,12,-2.0,2.0);
+    heroBoth(s=>{ const zb=Math.sqrt(R*R-0.05*0.05)+0.018; rod3([XS-0.02,YB+0.05,s*(zb-0.002)],[CF+0.01,YB+0.05,s*zb],0.006,BRASS); });
+    { const x=o.domeX, yt=YB+R-0.008; G.cyl(x,yt+0.004,0,0.048,0.012,'y',DM,12); G.cyl(x,yt+0.025,0,0.04,0.04,'y',DM,12); G.dome(x,yt+0.045,0,0.04,DM,12,3,0.8);
+      G.cyl(x-0.012,yt+0.088,0.0,0.006,0.026,'y',BRASS,6); G.cyl(x-0.012,yt+0.108,0.0,0.012,0.022,'y',BRASS,8); }
+    uspBell(k,c,o.bellX,YB+R-0.006,BRASS);
+    coneX(FX0,X0+0.005,YB,0,R+0.006,R+0.006,body,16,-Math.PI/2-0.25,Math.PI/2+0.25); B((FX0+X0)/2,(RBY+YB)/2,0,X0-FX0,YB-RBY,2*(R+0.006),body);
+    for(const z of [-0.022,0.022]){ G.cyl(X0-0.03,YB+R+0.014,z,0.01,0.024,'y',BRASS,8); G.cyl(X0-0.03,YB+R+0.028,z,0.014,0.006,'y',BRASS,8); }
+    /* ---- the wooden cab: the front wall with windows, sides with two big windows over panels, the arched roof with its
+       overhang and vent, the backhead's glow, grab rails, steps ---- */
+    B(CF,(RBY+EAVE)/2,0,0.012,EAVE-RBY,2*CW,CAB); heroBoth(s=>B(CF+0.007,EAVE-0.09,s*0.14,0.002,0.08,0.075,WIN));
+    heroBoth(s=>{ const z=s*CW, w=CF-CB, yw=RBY+0.17;
+      B(xm,(RBY+yw)/2,z,w,yw-RBY,0.012,CAB); B(xm,EAVE-0.01,z,w,0.02,0.012,CAB); for(const x of [CF-0.01,xm,CB+0.01]) B(x,(yw+EAVE)/2,z,0.02,EAVE-yw,0.012,CAB);
+      for(const x of [(CF+xm)/2,(xm+CB)/2]) B(x,(yw+EAVE-0.02)/2,s*(CW-0.0015),w/2-0.02,EAVE-yw-0.02,0.006,WIN);
+      for(const x of [(CF+xm)/2,(xm+CB)/2]) LZ(x,(RBY+yw)/2,s*(CW+0.0065),w/2-0.03,yw-RBY-0.04,s,CABDK);
+      rod3([CF+0.006,RBY+0.02,s*(CW+0.008)],[CF+0.006,EAVE-0.08,s*(CW+0.008)],0.006,BRASS);
+      B(CF+0.03,RBY-0.07,s*0.2,0.05,0.006,0.03,DK); rod3([CF+0.03,RBY-0.07,s*0.2],[CF+0.03,RBY,s*0.2],0.006,DK); });
+    G.arc(xm,EAVE,0,CF-CB+0.06,2*CW+0.04,0.04,0.014,CABDK,8); B(xm,EAVE+0.044,0,0.1,0.012,0.07,CABDK);
+    B(CF-0.012,(RBY+YB)/2+0.02,0,0.01,0.18,0.18,BLK); B(CF-0.019,RBY+0.08,0,0.003,0.04,0.06,C('#ff8a2a'));
+    /* ---- the water tank and fuel bunker: lined, the coal at its front, the filler, the back headlamp, the back beam ---- */
+    B((TB+CB)/2,(RBY+TH)/2,0,CB-TB,TH-RBY,0.4,body); B((TB+CB)/2,TH+0.004,0,CB-TB+0.004,0.008,0.404,bodyDk);
+    heroBoth(s=>{ LZ((TB+CB)/2,(RBY+TH)/2,s*0.2006,CB-TB-0.03,TH-RBY-0.04,s,BRASS); LZ((TB+CB)/2,(RBY+TH)/2,s*0.201,CB-TB-0.04,TH-RBY-0.05,s,body);
+      B(CB-0.05,TH+0.03,s*0.17,0.09,0.06,0.012,body); rod3([TB-0.004,RBY+0.02,s*0.18],[TB-0.004,TH,s*0.18],0.006,HR); });
+    B(CB-0.004,TH+0.03,0,0.008,0.06,0.34,body); B(CB-0.096,TH+0.03,0,0.008,0.06,0.34,body);
+    G.arc(CB-0.05,TH+0.01,0,0.085,0.33,0.045,0.02,COAL,6); for(let q=0;q<4;q++) G.pyr(CB-0.08+((q*37)%7)/100,TH+0.045,(((q*53)%100)/100-0.5)*0.2,0.016,0.014,q%2?COAL2:COAL);
+    G.cyl(TB+0.1,TH+0.012,0,0.03,0.016,'y',DK,10);
+    { const x=TB+0.04, y=TH+0.05; B(x,TH+0.008,0,0.03,0.016,0.04,BLK); uspLamp(k,c,x,y,0.058,CAB,-1); }
+    B(TB-0.012,0.19,0,0.03,0.08,0.42,PIL); B(TB-0.04,0.2,0,0.04,0.03,0.04,DK);
+    /* ---- the power truck (its own coordinates, its middle at U.x): frames, axleboxes and springs, brake blocks; the
+       cylinders at its back with valve chests, drain cocks, slide bars and the guide yoke; the expansion link on its
+       bracket; the pivot; the cowcatcher on its front ---- */
+    const unF=(()=>{ const P=new Geo(), kp=heroKitSteam(P), yc=U.yc, ay=sp.rD+0.01, cx0=-0.245, cx1=-0.325, CR=0.038;
+      heroBoth(s=>{ kp.B(-0.06,0.12,s*0.13,0.5,0.07,0.014,FR); for(const x of U.ax){ kp.B(x,ay+0.002,s*0.15,0.04,0.04,0.016,DK); kp.B(x,0.165,s*0.15,0.09,0.008,0.016,STEEL); kp.B(x+sp.rD+0.01,0.08,s*0.19,0.014,0.05,0.026,DK); }
+        const z=s*0.235; kp.coneX(cx1,cx0,yc,z,CR,CR,body,12); kp.discX(cx1,yc,z,CR,-1,BRASS,12); kp.discX(cx0,yc,z,CR,1,body,12);
+        kp.coneX(cx1-0.005,cx0+0.005,yc+CR+0.022,z-s*0.006,0.024,0.024,body,10); kp.discX(cx1-0.005,yc+CR+0.022,z-s*0.006,0.024,-1,BRASS,10); kp.discX(cx0+0.005,yc+CR+0.022,z-s*0.006,0.024,1,body,10);
+        kp.B(cx0-0.02,yc-CR-0.006,z,0.008,0.018,0.008,STEEL); kp.B(cx1+0.02,yc-CR-0.006,z,0.008,0.018,0.008,STEEL);
+        kp.B((cx0-0.14)/2,yc+0.022,z,0.14+cx0,0.007,0.011,STEEL); kp.B((cx0-0.14)/2,yc-0.022,z,0.14+cx0,0.007,0.011,STEEL); kp.B(-0.13,(yc+0.2)/2,s*0.215,0.016,0.2-yc,0.03,FR);
+        kp.B(-0.05,0.19,s*0.245,0.014,0.04,0.014,FR); kp.rod3([-0.05,0.19,s*0.245],[-0.16,0.205,s*0.245],0.007,STEEL);
+        kp.rod3([(cx0+cx1)/2,yc+CR+0.04,s*0.2],[(cx0+cx1)/2+0.04,0.2,s*0.12],0.016,DK); });
+      kp.B((cx0+cx1)/2,(yc+0.17)/2,0,cx0-cx1,0.17-yc,0.22,BLK); kp.B(0,0.175,0,0.12,0.03,0.24,FR); kp.B(0.14,0.15,0,0.03,0.06,0.3,FR);
+      uspPilot(kp,0.24,0.18,0.1,PIL,BRASS); kp.B(0.24+0.035,0.2,0,0.04,0.02,0.02,BLK); return P; })();
+    /* ---- the trailing truck (its own coordinates): arch-bar side frames, axleboxes, the bolster under the tank ---- */
+    const unR=(()=>{ const P=new Geo(), kp=heroKitSteam(P); uspTruck(kp,c,sp.units[1].ax,FR,DK); kp.B(0,0.155,0,0.1,0.03,0.24,FR); return P; })();
+    const wc=heroWC(c,{rim:C(L.wheel||'#a3262b'),rimIn:C(L.wheel||'#a3262b').multiplyScalar(0.7)});
+    return {eng:G, unF, unR,
+      drvR:heroWheel(sp.rD,1,{...wc,th:0.03,seg:14,spokes:12,hub:0.26,weight:true,crank:sp.rc}), whlR:heroWheel(1,1,{...wc,rimIn:null,th:0.03,seg:8,spokes:6,hub:0.3})};
+  }
   /* ---- German railways steam (28 Nov 2026, pack German railways, each sold on its own as trainmasters.engine.<id>):
      five Reichsbahn and Bundesbahn steam engines from one builder, each with its own wheels, boiler, cab and fittings (o:
      the engine's own look, DRS[id]; sp: its wheels and rods). Common to all: red bar frames, open between the axles, and
@@ -19382,6 +20196,386 @@ void main(){ gl_FragColor=texture2D(map,vUv);
     const dw=s=>heroWheel(sp.rD,s,{...wc,th:0.035,seg:o.seg||18,spokes:o.spokes||16,hub:0.2,weight:true,crank});
     return {eng:G, ten:T, drvR:dw(1), drvL:dw(-1),
       whlR:heroWheel(1,1,{...wc,rimIn:null,th:0.03,seg:10,spokes:8,hub:0.28}), whlL:heroWheel(1,-1,{...wc,rimIn:null,th:0.03,seg:10,spokes:8,hub:0.28})};
+  }
+  /* ---- pack Railcars & geared engines (30 Nov 2026, backlog E3 pack P17; each sold on its own as
+     trainmasters.engine.<id>). American railcars on one builder, heroUSRail(L,sp,k), each in two carriage places on two
+     four-wheeled bogies (o = USRAIL[k], its own shape), built round its own centre (x forward):
+       rdc (1949): the stainless self-propelled car: a cab at both ends (o.both), each flat end with two windows either side
+         of a door, the headlight in the roof's curve above, an anticlimber and coupler; fluted sides below and above the
+         row of windows, a door at each end of each side with steps; two engines and their radiators under the floor, the
+         exhaust stacks and horns on the roof;
+       bilevel (1971): the gallery car's driving car, tall for two decks: the flat front with the driver's windows high up,
+         the headlights below, a door in the middle; two rows of windows (big below, the gallery's smaller ones above), the
+         wide doors in the middle of each side, fluted stainless with a coloured stripe (L.stripe); a pantograph on the
+         roof at the back; the gangway at the back;
+       doodle (1928): the gas-electric car: a flat, upright front with three windows, the big headlight on the roof's
+         front edge, a cowcatcher; the engine room behind the cab (its louvres and the cab door), the radiators' tube banks
+         along the roof over it, the exhaust and the bell; the baggage room with its big sliding door; the passengers'
+         windows behind; the gangway door at the back to its trailer. Pullman green, a black roof.
+     No names, no numbers. ---- */
+  function heroUSRail(L,sp,k){
+    const o=USRAIL[k], C=h=>new THREE.Color(h), BODY=C(L.body), ROOF=C(L.roof||L.body), ST=L.stripe?C(L.stripe):null,
+      BLK=C('#141414'), DK=C('#232323'), UF=C('#262728'), STEEL=C('#c9ccd0'), WIN=C('#22303c'), RUB=C('#0c0c0c'), LENS=C('#fff3c4'), RLENS=C('#c0392b'), GRL=C('#2a2c2e'),
+      FLUTE=BODY.clone().multiplyScalar(0.8), SEAM=BODY.clone().multiplyScalar(0.62), ROOFDK=ROOF.clone().multiplyScalar(0.7), HORN=C('#3a3a3a'), BRASS=C('#c9a240');
+    const G=new Geo(), {B,LZ,LX,LY,rod3,coneX,discX,discY}=heroKit(G), both=f=>{ f(1); f(-1); };
+    const XE=o.XE, XB=o.both?-XE:-0.81, W=0.205, Y0=0.17, YC=o.YC, YT=YC+0.07, z1=W+0.0012, z2=W+0.0024, z3=W+0.0036;
+    /* the body: straight sides, the roof curving over (on the RDC its ends rounding down too), flat ends */
+    const rs=o.both?[[YC,0,W],[YC+0.03,0.012,0.19],[YC+0.052,0.03,0.155],[YC+0.066,0.055,0.1]]:[[YC,0,W],[YC+0.03,0.006,0.19],[YC+0.052,0.014,0.155],[YC+0.066,0.026,0.1]];
+    heroShell(G,[{y:Y0,d:0,w:W},{y:0.25,d:0,w:W},...rs.map(([y,d,w])=>({y,d,w}))].map(q=>({y:q.y,f:XE-q.d,b:o.both?XB+q.d:XB,w:q.w,r:0.035})),
+      (x,y,z,p)=>p==='top'||y>YC+0.002?ROOF:BODY,{nS:8,nC:2,zs:[1,0.5,0,-0.5,-1]});
+    const win=(x,y,w,h,s)=>{ LZ(x,y,s*z1,w,h,s,RUB); LZ(x,y+0.001,s*z2,w-0.008,h-0.008,s,WIN); };
+    const ewin=(x,d,y,z,w,h)=>{ LX(x+d*0.0015,y,z,w,h,d,RUB); LX(x+d*0.0025,y+0.001,z,w-0.008,h-0.008,d,WIN); };
+    /* a door's outline on a side (s) or an end (d), its seams standing just proud of the windows and lines (z3) */
+    const door=(x,y0,y1,w,s,mid)=>{ for(const e of mid?[-w/2,0,w/2]:[-w/2,w/2]) LZ(x+e,(y0+y1)/2,s*z3,0.004,y1-y0,s,SEAM); LZ(x,y1,s*z3,w+0.004,0.004,s,SEAM); };
+    const edoor=(x,d,y0,y1,w)=>{ for(const e of [-w/2,w/2]) LX(x+d*0.0035,(y0+y1)/2,e,0.004,y1-y0,d,SEAM); LX(x+d*0.0035,y1,0,w+0.004,0.004,d,SEAM); };
+    /* fluting: fine lines along the sides (o.flutes: [from y, to y, step]) */
+    if(o.flutes) both(s=>{ for(const [a,b,st] of o.flutes) for(let y=a;y<=b+1e-4;y+=st) LZ((XE+XB)/2,y,s*z1,XE-XB-0.03,0.004,s,FLUTE); });
+    if(ST) both(s=>LZ((XE+XB)/2,o.stripeY,s*z2,XE-XB-0.02,o.stripeH,s,ST));
+    if(k==='rdc'){
+      /* the side windows, the doors near each end with their steps */
+      both(s=>{ for(let i=0;i<13;i++) win(-0.555+i*0.0925,0.478,0.072,0.072,s);
+        for(const x of [0.705,-0.705]){ door(x,0.18,0.52,0.07,s); win(x,0.47,0.04,0.07,s);
+          for(let q=0;q<3;q++) B(x,0.16-q*0.035,s*0.19,0.065,0.005,0.03,DK); } });
+      /* each end: two windows either side of the door (with its own window), the headlight in the roof's curve, marker
+         lights, the anticlimber, the coupler, the pilot plate; horns on the roof */
+      both(m=>{ const x=m*XE;
+        for(const z of [-0.125,0.125]) ewin(x,m,0.475,z,0.085,0.08);
+        edoor(x,m,0.18,0.53,0.07); ewin(x,m,0.475,0,0.045,0.08);
+        G.cyl(m*(XE-0.02),YC+0.03,0,0.028,0.03,'x',ROOFDK,12); discX(m*(XE-0.0045),YC+0.03,0,0.026,m,STEEL,12); discX(m*(XE-0.004),YC+0.03,0,0.019,m,LENS,12);
+        both(s=>{ G.cyl(x+m*0.006,0.3,s*0.15,0.011,0.012,'x',DK,8); discX(x+m*0.0125,0.3,s*0.15,0.008,m,RLENS,8); });
+        B(m*(XE+0.008),0.2,0,0.016,0.035,0.38,STEEL); for(let q=0;q<3;q++) B(m*(XE+0.0165),0.19+q*0.01,0,0.002,0.003,0.37,DK);
+        G.hexa([[x,0.17,-0.2],[x+m*0.04,0.06,-0.17],[x+m*0.04,0.06,0.17],[x,0.17,0.2],[x+m*0.006,0.18,-0.2],[x+m*0.046,0.07,-0.17],[x+m*0.046,0.07,0.17],[x+m*0.006,0.18,0.2]],DK);
+        B(m*(XE+0.035),0.13,0,0.05,0.035,0.04,DK); B(m*(XE+0.065),0.13,0,0.024,0.05,0.05,BLK);
+        for(const [dz,l] of [[-0.03,0.05],[0,0.07],[0.03,0.04]]) coneX(m*(XE-0.08)+m*l,m*(XE-0.08),YT-0.004,dz,0.011,0.005,HORN,6); });
+      /* the roof: the exhaust stacks over the two engines, a hatch */
+      for(const x of [0.28,-0.28]){ G.cyl(x,YT+0.006,0.05,0.016,0.03,'y',DK,8); discY(x,YT+0.0215,0.05,0,0.012,BLK,8); }
+      B(0,YT-0.001,0,0.5,0.006,0.12,ROOFDK);
+      /* under the floor: the two engines and their radiators, the fuel tank, battery boxes */
+      for(const x of [0.28,-0.28]){ B(x,0.12,0,0.22,0.08,0.26,BLK); both(s=>{ LZ(x,0.12,s*0.1302,0.2,0.06,s,GRL); }); }
+      B(0,0.13,0,0.16,0.06,0.3,DK); both(s=>{ for(const x of [0.1,-0.1]) B(x,0.135,s*0.16,0.06,0.05,0.06,UF); });
+    }
+    if(k==='bilevel'){
+      /* two rows of windows: the big ones of the lower deck, the gallery's smaller ones above; the doors in the middle */
+      both(s=>{ for(const x of [-0.66,-0.53,-0.4,-0.27,-0.14,0.18,0.31,0.44]) win(x,0.335,0.1,0.075,s);
+        for(let i=0;i<11;i++){ const x=-0.66+i*0.124; if(Math.abs(x-0.02)<0.08) continue; win(x,0.545,0.09,0.06,s); }
+        door(0.02,0.18,0.46,0.13,s,true); for(const d of [-0.031,0.031]) win(0.02+d,0.37,0.04,0.09,s);
+        for(let q=0;q<2;q++) B(0.02,0.15-q*0.035,s*0.19,0.12,0.005,0.03,DK);
+        win(0.66,0.555,0.075,0.065,s); });
+      /* the front: the driver's windows high up, the headlights and the marker lights below, the door, the anticlimber */
+      { const x=XE, m=1;
+        for(const z of [-0.1,0.1]) ewin(x,m,0.595,z,0.12,0.085);
+        edoor(x,m,0.18,0.5,0.075); ewin(x,m,0.43,0,0.045,0.09);
+        both(s=>{ G.cyl(x-0.004,0.42,s*0.135,0.024,0.016,'x',DK,10); discX(x+0.005,0.42,s*0.135,0.02,m,LENS,10);
+          G.cyl(x-0.002,0.3,s*0.15,0.011,0.012,'x',DK,8); discX(x+0.0045,0.3,s*0.15,0.008,m,RLENS,8); });
+        B(x-0.004,0.655,0,0.012,0.03,0.12,DK); LX(x+0.0025,0.655,0,0.1,0.02,m,C('#e9e6dc'));
+        B(XE+0.008,0.2,0,0.016,0.035,0.38,STEEL);
+        G.hexa([[x,0.17,-0.2],[x+0.04,0.06,-0.17],[x+0.04,0.06,0.17],[x,0.17,0.2],[x+0.006,0.18,-0.2],[x+0.046,0.07,-0.17],[x+0.046,0.07,0.17],[x+0.006,0.18,0.2]],DK);
+        B(XE+0.035,0.13,0,0.05,0.035,0.04,DK); B(XE+0.065,0.13,0,0.024,0.05,0.05,BLK);
+        for(const [dz,l] of [[-0.03,0.05],[0.03,0.04]]) coneX(XE-0.06+l,XE-0.06,YT-0.003,dz,0.011,0.005,HORN,6); }
+      /* the back: the gangway's bellows */
+      LX(XB-0.0015,0.4,0,0.26,0.42,-1,RUB); for(let i=0;i<6;i++) LX(XB-0.003,0.22+i*0.075,0,0.27,0.008,-1,DK);
+      /* the pantograph on the roof at the back: its base on insulators, the two arms folded up, the pan on top */
+      { const xp=-0.45, y0=YT+0.004; for(const x of [xp-0.08,xp+0.08]) both(s=>G.cyl(x,y0+0.008,s*0.07,0.012,0.016,'y',C('#b8693a'),6));
+        B(xp,y0+0.02,0,0.2,0.008,0.16,DK); rod3([xp-0.07,y0+0.024,0],[xp+0.04,y0+0.09,0],0.012,DK); rod3([xp+0.04,y0+0.09,0],[xp-0.02,y0+0.13,0],0.009,DK);
+        B(xp-0.02,y0+0.135,0,0.025,0.008,0.24,C('#9a9ea2')); both(s=>B(xp-0.02,y0+0.13,s*0.12,0.03,0.012,0.01,C('#9a9ea2'))); }
+      /* under the floor: the motors' switchgear and resistors, air tanks */
+      B(0.25,0.125,0,0.3,0.08,0.28,BLK); B(-0.3,0.125,0,0.24,0.08,0.28,DK); both(s=>{ LZ(0.25,0.125,s*0.1402,0.28,0.06,s,GRL); G.cyl(-0.05,0.14,s*0.13,0.016,0.2,'x',UF,8); });
+    }
+    if(k==='doodle'){
+      /* the side: the cab's window and door, the engine room's louvres, the baggage room's big sliding door and a small
+         window, the passengers' windows, the back door; rivet lines along the sides */
+      both(s=>{ win(0.74,0.475,0.06,0.075,s); door(0.63,0.18,0.53,0.062,s); win(0.63,0.475,0.036,0.07,s);
+        for(let q=0;q<2;q++) B(0.63,0.15-q*0.035,s*0.19,0.055,0.005,0.03,DK);
+        for(const x of [0.5,0.555]){ LZ(x,0.33,s*z1,0.045,0.13,s,GRL); for(let q=0;q<7;q++) LZ(x,0.278+q*0.017,s*z2,0.041,0.005,s,FLUTE); }
+        door(0.24,0.18,0.48,0.17,s); B(0.24,0.494,s*(W+0.006),0.2,0.008,0.008,DK); win(0.24,0.44,0.05,0.05,s);
+        win(0.07,0.475,0.05,0.07,s);
+        for(let i=0;i<8;i++) win(-0.075-i*0.085,0.475,0.066,0.078,s);
+        for(const y of [0.205,0.4,0.522]) LZ((XE+XB)/2,y,s*z1,XE-XB-0.02,0.003,s,SEAM); });
+      /* the front: three windows, the big headlight on the roof's edge, number boards, marker lights, the cowcatcher */
+      { const x=XE, m=1;
+        for(const z of [-0.125,0,0.125]) ewin(x,m,0.475,z,0.088,0.085);
+        G.cyl(x-0.01,YC+0.045,0,0.036,0.05,'x',BLK,12); discX(x+0.0155,YC+0.045,0,0.034,m,STEEL,12); discX(x+0.016,YC+0.045,0,0.026,m,LENS,12); B(x-0.02,YC+0.012,0,0.04,0.02,0.04,DK);
+        both(s=>{ B(x+0.004,0.39,s*0.15,0.008,0.03,0.05,DK); LX(x+0.0085,0.39,s*0.15,0.04,0.02,m,C('#e9e6dc')); G.cyl(x+0.004,0.3,s*0.16,0.011,0.012,'x',DK,8); discX(x+0.0105,0.3,s*0.16,0.008,m,RLENS,8); });
+        B(XE+0.006,0.185,0,0.012,0.04,0.4,DK);
+        G.hexa([[x+0.01,0.05,-0.03],[x+0.07,0.05,-0.01],[x+0.07,0.05,0.01],[x+0.01,0.05,0.03],[x+0.004,0.17,-0.19],[x+0.012,0.17,-0.05],[x+0.012,0.17,0.05],[x+0.004,0.17,0.19]],DK);
+        for(let q=0;q<5;q++){ const z=-0.15+q*0.075; rod3([x+0.008,0.168,z],[x+0.066,0.058,z*0.2],0.008,BLK); }
+        B(XE+0.07,0.13,0,0.024,0.04,0.05,BLK); }
+      /* the roof: the radiators' tube banks over the engine room, the exhaust stack, the bell and the horn; vents along it */
+      both(s=>{ const z=s*0.115; B(0.6,YT-0.008,z,0.3,0.03,0.05,DK); for(let q=0;q<9;q++) G.cyl(0.6,YT+0.012,z+(q-4)*0.0055,0.0028,0.3,'x',C('#5a5d60'),4); });
+      G.cyl(0.42,YT+0.02,0,0.02,0.06,'y',BLK,8); G.cyl(0.42,YT+0.052,0,0.024,0.006,'y',DK,8);
+      G.cyl(0.76,YT-0.006,0,0.005,0.03,'y',DK,6); G.cyl(0.76,YT+0.018,0,0.02,0.026,'y',BRASS,10);
+      for(const [dz,l] of [[-0.02,0.05],[0.02,0.04]]) coneX(0.5+l,0.5,YT+0.006,dz,0.011,0.005,HORN,6);
+      for(let i=0;i<5;i++) B(-0.1-i*0.14,YT+0.003,0,0.04,0.012,0.05,ROOFDK);
+      /* the back: the door with its window, the gangway's bellows to the trailer */
+      LX(XB-0.0015,0.37,0,0.25,0.38,-1,RUB); for(let i=0;i<5;i++) LX(XB-0.003,0.22+i*0.075,0,0.26,0.008,-1,DK);
+      /* under the floor: the generator and control boxes, air tanks, the truss rods */
+      B(0.5,0.12,0,0.22,0.08,0.28,BLK); B(-0.15,0.125,0,0.3,0.07,0.26,DK); both(s=>{ G.cyl(-0.05,0.145,s*0.13,0.016,0.24,'x',UF,8); rod3([-0.55,0.165,s*0.15],[-0.35,0.1,s*0.15],0.006,BLK); rod3([-0.35,0.1,s*0.15],[0.25,0.1,s*0.15],0.006,BLK); rod3([0.25,0.1,s*0.15],[0.4,0.165,s*0.15],0.006,BLK); });
+    }
+    /* the sole bar along the bottom */
+    both(s=>LZ((XE+XB)/2,0.18,s*z1,XE-XB-0.02,0.02,s,DK)); B((XE+XB)/2,0.166,0,XE-XB-0.004,0.012,2*W-0.002,UF);   /* (the floor closes the body's open bottom: nothing to see into from a low view) */
+    return {eng:G, ...heroBoBo(sp)};
+  }
+  /* ---- Galloping Goose style railbus (1931; sold on its own as trainmasters.engine.goose): a motor car's front end and
+     cab on a railway truck, a boxcar body behind it on another, in two carriage places. The front: the upright radiator
+     grille with its cap, the long hood with louvres and the black mudguards curving over the front truck, the two big
+     headlamps on them, a bumper and a cowcatcher; the cab with its windscreen, side windows and doors, a horn on the
+     roof; the tall freight and mail box with its sliding doors and a ladder at the back; the driveshaft under the floor to
+     the rear truck, the fuel tank. Silver, the mudguards black, a red stripe along the box (L.stripe). ---- */
+  function heroGoose(L,sp){
+    const C=h=>new THREE.Color(h), SIL=C(L.body), FEN=C(L.fender||'#1c1c1c'), ROOF=C(L.roof||'#8d9296'), RED=L.stripe?C(L.stripe):null,
+      BLK=C('#141414'), DK=C('#232323'), UF=C('#262728'), CHR=C('#dfe2e5'), WIN=C('#22303c'), RUB=C('#0c0c0c'), LENS=C('#fff3c4'), RLENS=C('#c0392b'), GRL=C('#2a2c2e'),
+      SEAM=SIL.clone().multiplyScalar(0.62), LOUV=SIL.clone().multiplyScalar(0.55), HORN=C('#3a3a3a');
+    const G=new Geo(), {B,LZ,LX,LY,rod3,coneX,discX,discY}=heroKit(G), both=f=>{ f(1); f(-1); };
+    const XB=-0.81, XF=0.13, W=0.205, YC=0.6;
+    /* the frame along the whole length */
+    B(0.02,0.185,0,1.64,0.026,0.36,UF); both(s=>B(0.02,0.18,s*0.185,1.64,0.03,0.012,DK));
+    /* the freight box: straight sides, a curved roof */
+    heroShell(G,[[0.2,W],[YC,W],[YC+0.025,0.19],[YC+0.045,0.15],[YC+0.057,0.1]].map(([y,w])=>({y,f:XF,b:XB,w,r:0.02})),(x,y,z,p)=>p==='top'||y>YC+0.002?ROOF:SIL,{nS:6,nC:2,zs:[1,0.5,0,-0.5,-1]});
+    both(s=>{ const z1=s*(W+0.0012), z2=s*(W+0.0024);
+      for(const x0 of [-0.42,-0.18]){ LZ(x0,0.385,z1,0.2,0.34,s,SEAM); LZ(x0,0.385,s*(W+0.0018),0.19,0.33,s,SIL); }   /* the sliding doors */
+      B(-0.3,0.565,s*(W+0.008),0.5,0.01,0.01,DK);
+      for(const x of [-0.7,0.02]){ LZ(x,0.48,z1,0.07,0.06,s,RUB); LZ(x,0.481,z2,0.062,0.052,s,WIN); }
+      if(RED) LZ((XF+XB)/2,0.25,z2,XF-XB-0.02,0.03,s,RED);
+      for(const x of [-0.79,-0.6,-0.06,0.11]) LZ(x,0.4,z1,0.004,0.38,s,SEAM); });
+    /* the back: the door, the ladder, tail lamps, the coupler */
+    LX(XB-0.0015,0.38,0.05,0.12,0.34,-1,SEAM); for(let i=0;i<7;i++) B(XB-0.012,0.22+i*0.055,-0.13,0.004,0.006,0.06,DK); both(s=>rod3([XB-0.012,0.2,-0.13+s*0.03],[XB-0.012,0.6,-0.13+s*0.03],0.006,DK));
+    both(s=>{ G.cyl(XB-0.006,0.25,s*0.17,0.012,0.012,'x',DK,8); discX(XB-0.013,0.25,s*0.17,0.009,-1,RLENS,8); });
+    B(XB-0.02,0.16,0,0.04,0.035,0.04,DK); B(XB-0.045,0.16,0,0.024,0.05,0.05,BLK);
+    /* the cab: a little lower and narrower than the box, the windscreen at the front, side windows and doors */
+    const CF=0.55, CW=0.185, CT=0.535;
+    B((XF+XB)/2,0.201,0,XF-XB-0.004,0.006,2*W-0.002,UF); B((CF+XF-0.01)/2,0.201,0,CF-XF+0.006,0.006,2*CW-0.002,UF);   /* floors under the box and the cab (closing their open bottoms) */
+    heroShell(G,[[0.2,CW,0.03],[CT,CW,0.03],[CT+0.02,0.17,0.03],[CT+0.035,0.13,0.03],[CT+0.042,0.08,0.02]].map(([y,w,r])=>({y,f:CF,b:XF-0.01,w,r})),(x,y,z,p)=>p==='top'||y>CT+0.002?ROOF:SIL,{nS:4,nC:2,zs:[1,0.5,0,-0.5,-1]});
+    for(const z of [-0.085,0.085]){ LX(CF+0.0015,0.465,z,0.15,0.1,1,RUB); LX(CF+0.0025,0.466,z,0.14,0.09,1,WIN); }
+    LX(CF+0.0025,0.465,0,0.012,0.1,1,SIL);
+    both(s=>{ const z1=s*(CW+0.0012), z2=s*(CW+0.0024);
+      for(const x of [0.26,0.45]){ LZ(x,0.455,z1,0.1,0.09,s,RUB); LZ(x,0.456,z2,0.092,0.082,s,WIN); LZ(x,0.33,z1,0.004,0.26,s,SEAM); }
+      for(const x of [0.355,0.535]) LZ(x,0.37,z1,0.004,0.34,s,SEAM); B(0.4,0.42,s*(CW+0.008),0.03,0.006,0.008,CHR);
+      for(let q=0;q<2;q++) B(0.36,0.17-q*0.04,s*(CW+0.01),0.08,0.005,0.03,DK); });
+    for(const [dz,l] of [[-0.02,0.05],[0.02,0.04]]) coneX(0.45+l,0.45,CT+0.05,dz,0.011,0.005,HORN,6);
+    /* the hood with louvres along its sides, the radiator with its cap, the bumper */
+    const HF=0.79, HW=0.11, HT=0.42; B((HF+CF-0.01)/2,0.201,0,HF-CF+0.006,0.006,2*HW-0.002,UF);
+    heroShell(G,[[0.2,HW,0.02],[HT-0.025,HW,0.02],[HT-0.008,HW-0.012,0.03],[HT,HW-0.035,0.03]].map(([y,w,r])=>({y,f:HF,b:CF-0.01,w,r})),()=>SIL,{nS:4,nC:2,zs:[1,0.5,0,-0.5,-1]});
+    both(s=>{ for(let q=0;q<8;q++) LZ(0.62+q*0.018,0.35,s*(HW+0.0012),0.006,0.06,s,LOUV); LZ(0.67,0.405,s*(HW+0.0012),0.24,0.003,s,SEAM); });
+    LY(0.67,HT+0.001,0,0.24,0.004,SEAM);
+    B(HF+0.01,0.31,0,0.02,0.22,0.2,CHR); LX(HF+0.0205,0.31,0,0.17,0.19,1,GRL); for(let q=0;q<9;q++) LX(HF+0.021,0.31,-0.08+q*0.02,0.005,0.18,1,CHR);
+    G.cyl(HF+0.005,HT+0.012,0,0.01,0.02,'y',CHR,8);
+    B(HF+0.05,0.22,0,0.012,0.025,0.4,CHR); both(s=>B(HF+0.035,0.22,s*0.15,0.03,0.012,0.012,DK));
+    /* the mudguards curving over the front truck's wheels, the running boards, the headlamps on them */
+    both(s=>{ const xc=0.675, z0=s*0.112, z1=s*0.205, n=9; let pa=null;   /* (a full mudguard: a thick arch over the wheel from the hood out to the edge, its outer skirt down a little) */
+      for(let i=0;i<=n;i++){ const a=Math.PI*0.02+Math.PI*0.96*i/n, x=xc+Math.cos(a)*0.145, y=0.2+Math.sin(a)*0.12, pt=[x,y];
+        if(pa){ const P=(q,zz,dy)=>[q[0],q[1]+dy,zz]; G.hexa([P(pa,z0,0),P(pt,z0,0),P(pt,z1,0),P(pa,z1,0),P(pa,z0,0.018),P(pt,z0,0.018),P(pt,z1,0.018),P(pa,z1,0.018)],FEN);
+          G.hexa([P(pa,z1-s*0.012,-0.03),P(pt,z1-s*0.012,-0.03),P(pt,z1,-0.03),P(pa,z1,-0.03),P(pa,z1-s*0.012,0),P(pt,z1-s*0.012,0),P(pt,z1,0),P(pa,z1,0)],FEN); } pa=pt; }
+      B(0.44,0.207,s*0.17,0.24,0.014,0.07,FEN);   /* the running board back to the cab */
+      G.cyl(0.745,0.375,s*0.165,0.028,0.035,'x',CHR,12); discX(0.7635,0.375,s*0.165,0.024,1,LENS,12); rod3([0.73,0.31,s*0.165],[0.74,0.35,s*0.165],0.01,DK); });
+    /* the cowcatcher under the front */
+    G.hexa([[0.83,0.05,-0.03],[0.89,0.05,-0.01],[0.89,0.05,0.01],[0.83,0.05,0.03],[0.81,0.17,-0.19],[0.82,0.17,-0.05],[0.82,0.17,0.05],[0.81,0.17,0.19]],DK);
+    for(let q=0;q<5;q++){ const z=-0.15+q*0.075; rod3([0.815,0.168,z],[0.885,0.058,z*0.2],0.008,BLK); }
+    /* under the floor: the gearbox, the driveshaft to the rear truck, the fuel tank */
+    B(0.6,0.15,0,0.12,0.05,0.1,BLK); rod3([0.55,0.14,0],[-0.45,0.11,0],0.016,DK); B(-0.45,0.11,0,0.06,0.05,0.08,BLK);
+    B(-0.05,0.14,0,0.3,0.06,0.2,DK); G.cyl(-0.05,0.14,0.13,0.03,0.24,'x',UF,10);
+    return {eng:G, ...heroBoBo(sp)};
+  }
+  /* ---- GE 44-tonner (1940; sold on its own as trainmasters.engine.ge44): the little centre-cab switcher in one carriage
+     place on two four-wheeled bogies. A tall cab in the middle with windows all round and an overhanging roof; a low hood
+     either side for its two engines, each sloping down at the outer end to its radiator grille, a headlight on top and an
+     exhaust stack; walkways round the hoods with handrails, end railings, steps and a pilot at each corner, the bell and
+     the horn. Green, yellow handrails and frame line (L.rail, L.lining). ---- */
+  function heroGE44(L,sp){
+    const C=h=>new THREE.Color(h), BODY=C(L.body), LN=C(L.lining||'#e2b43a'), RAIL=C(L.rail||'#e2b43a'), ROOF=C(L.roof||L.body),
+      BLK=C('#141414'), DK=C('#232323'), UF=C('#1e1f1f'), STEEL=C('#b9bdc1'), WIN=C('#2a3a48'), RUB=C('#0c0c0c'), LENS=C('#fff3c4'), GRL=C('#26282a'), GREY=C('#8a9096'), HORN=C('#3a3a3a'),
+      SLAT=BODY.clone().lerp(GREY,0.3), SEAM=BODY.clone().multiplyScalar(0.62), DECK=C('#2b2b2b');
+    const G=new Geo(), {B,LZ,LX,LY,rod3,coneX,discX,discY}=heroKit(G), both=f=>{ f(1); f(-1); };
+    const D=0.2, XE=0.39, CX=0.095, CW=0.19, CT=0.585, WH=0.12, HT=0.445, HE=0.37;
+    B(0,D-0.006,0,2*XE,0.012,0.42,DECK); both(s=>{ B(0,0.172,s*0.207,2*XE,0.044,0.008,BODY); LZ(0,0.172,s*0.2115,2*XE-0.02,0.012,s,LN); });
+    B(0,0.155,0,2*XE-0.04,0.03,0.36,UF);
+    /* the two hoods, each sloping down to its outer end */
+    both(m=>{ const S=[[D,0,WH],[HT-0.06,0,WH],[HT-0.02,0.022,WH-0.01],[HT,0.05,WH-0.03]].map(([y,d,w])=>m>0?{y,f:HE-d,b:CX-0.008,w,r:0.014}:{y,f:-CX+0.008,b:-HE+d,w,r:0.014});
+      heroShell(G,S,()=>BODY,{nS:4,nC:2,zs:[1,0.5,0,-0.5,-1]});
+      const xe=m*HE;
+      /* the radiator grille on the end, the headlight above it, the exhaust stack and a filler on the hood top */
+      LX(xe+m*0.0015,0.3,0,2*WH-0.05,0.16,m,GRL); for(let q=0;q<10;q++) LX(xe+m*0.0025,0.235+q*0.0145,0,2*WH-0.06,0.005,m,SLAT);
+      G.cyl(m*(HE-0.03),HT+0.012,0,0.022,0.035,'x',DK,10); discX(m*(HE-0.012),HT+0.012,0,0.018,m,LENS,10);
+      G.cyl(m*0.2,HT+0.01,0.03,0.014,0.03,'y',DK,8); discY(m*0.2,HT+0.0255,0.03,0,0.011,BLK,8); G.cyl(m*0.25,HT+0.004,-0.04,0.012,0.012,'y',STEEL,8);
+      both(s=>{ for(const x of [0.15,0.24]) LZ(m*x,0.33,s*(WH+0.0012),0.0025,0.22,s,SEAM); LZ(m*0.29,0.4,s*(WH+0.0012),0.06,0.03,s,GRL); }); });
+    /* the cab: windows front and back over the hoods, two on each side, the overhanging roof */
+    heroShell(G,[[D,CW,0.01],[CT-0.01,CW,0.01],[CT,CW,0.01]].map(([y,w,r])=>({y,f:CX,b:-CX,w,r})),()=>BODY,{nS:3,nC:2,zs:[1,0.5,0,-0.5,-1]});
+    B(0,CT+0.006,0,2*CX+0.03,0.012,2*CW+0.02,ROOF); B(0,CT+0.016,0,2*CX-0.02,0.008,2*CW-0.06,ROOF);
+    both(m=>both(s=>{ LX(m*(CX+0.0015),0.52,s*0.1,0.1,0.08,m,RUB); LX(m*(CX+0.0025),0.522,s*0.1,0.088,0.068,m,WIN); }));
+    both(s=>{ const z=s*(CW+0.0012), z2=s*(CW+0.0024); for(const x of [-0.045,0.045]){ LZ(x,0.5,z,0.075,0.08,s,RUB); LZ(x,0.502,z2,0.066,0.07,s,WIN); } LZ(0,0.5,z2,0.004,0.08,s,RUB); LZ(0,0.43,z,2*CX-0.02,0.003,s,SEAM); });
+    G.cyl(0,CT+0.022,0,0.01,0.014,'y',DK,6); for(const [dz,l] of [[-0.03,0.05],[0.03,0.04]]) coneX(l,0,CT+0.034,dz,0.011,0.005,HORN,6);
+    G.cyl(-0.05,CT+0.028,0.12,0.004,0.02,'y',DK,6); G.cyl(-0.05,CT+0.045,0.12,0.016,0.02,'y',C('#b89a3a'),8);   /* the bell */
+    /* handrails along the walkways, end railings, steps, the end sills and pilots, couplers */
+    both(s=>{ const z=s*0.198; for(const [x0,x1] of [[-XE+0.01,-CX],[CX,XE-0.01]]){ rod3([x0,0.31,z],[x1,0.31,z],0.006,RAIL); for(let x=x0;x<=x1+1e-4;x+=(x1-x0)/2) B(x,0.255,z,0.006,0.11,0.006,RAIL); } });
+    both(m=>{ const X=x=>m*x;
+      rod3([X(XE-0.01),0.31,-0.198],[X(XE-0.01),0.31,0.198],0.006,RAIL); for(const z of [-0.198,-0.07,0.07,0.198]) B(X(XE-0.01),0.255,z,0.006,0.11,0.006,RAIL);
+      both(s=>{ for(let q=0;q<3;q++) B(X(XE-0.025),0.155-q*0.04,s*0.17,0.04,0.006,0.06,DK); B(X(XE-0.025),0.11,s*0.2,0.04,0.1,0.004,DK); });
+      B(X(XE+0.004),0.16,0,0.012,0.05,0.42,BODY); LX(X(XE+0.0105),0.16,0,0.4,0.012,m,LN);
+      G.hexa([[X(XE+0.005),0.135,-0.11],[X(XE+0.04),0.05,-0.1],[X(XE+0.04),0.05,0.1],[X(XE+0.005),0.135,0.11],[X(XE+0.011),0.135,-0.11],[X(XE+0.046),0.05,-0.1],[X(XE+0.046),0.05,0.1],[X(XE+0.011),0.135,0.11]],DK);
+      B(X(XE+0.03),0.13,0,0.05,0.035,0.04,DK); B(X(XE+0.06),0.13,0,0.024,0.05,0.05,BLK); both(s=>rod3([X(XE+0.02),0.1,s*0.07],[X(XE+0.04),0.06,s*0.08],0.01,BLK)); });
+    return {eng:G, ...heroBoBo(sp)};
+  }
+  /* ---- Climax and Heisler geared logging engines (1893, 1894; sold on their own as trainmasters.engine.climax and
+     trainmasters.engine.heisler): two carriage places on two swivelling four-wheeled trucks, no rods to the wheels (the
+     Heisler's trucks have their own side rods). The Shay's family (heroShay), but the boiler in the middle: the frame on
+     its sills, wooden pilot beams with link-and-pin couplers, the boiler with its dome, sand dome, bell, whistle and
+     safety valve, the smokebox and an oil headlamp, the wooden cab, the water tank over the rear truck (the Climax with
+     its cordwood, the Heisler with coal). k chooses (o = GEARED[k]):
+       climax: two cylinders, one each side, steeply inclined beside the boiler, drive a crankshaft across the frame whose
+         bevel gears turn the line-shaft down the middle to a gearbox on every axle; a diamond spark-arresting stack;
+       heisler: two cylinders in a V under the boiler, one each side at 45 degrees, drive a crankshaft along the middle of
+         the frame; the line-shaft turns the inner axle of each truck through its gearbox and side rods outside the
+         wheels couple the outer one; a straight stack with a capped top.
+     eng: the body; bog: one truck (the rear one turned round); drvR: a wheel. The crank, connecting and piston rods, the
+     line-shaft and (Heisler) the side rods are posed every frame by heroPoseGeared. ---- */
+  function heroGeared(L,sp,k){
+    const o=GEARED[k], C=h=>new THREE.Color(h), BLKB=C(L.body), CAB=C(L.lining||'#2f4a35'), CABD=CAB.clone().multiplyScalar(0.7), SMK=C(L.smokebox||'#2d2c2b'),
+      BLK=C('#141414'), DK=C('#232323'), STEEL=C('#8d9196'), WOOD=C('#6b4a2e'), WOODD=C('#4f3620'), WIN=C('#1f2a35'), LENS=C('#fff3c4'), BRASS=C('#c9a240'), LOGE=C('#c49a62'), COAL=C('#161616'), COAL2=C('#262626');
+    const G=new Geo(), {B,LZ,LX,LY,rod3,coneX,discX,discY}=heroKit(G), both=f=>{ f(1); f(-1); };
+    const YB=o.YB, RB=o.RB, X0=0.0, X1=0.62, XS=0.74, he=k==='heisler';
+    /* a cylinder from p to q, radius r (any slope) */
+    const cylP=(p,q,r,col,seg=10)=>{ const d=[q[0]-p[0],q[1]-p[1],q[2]-p[2]], l=Math.hypot(...d); d[0]/=l; d[1]/=l; d[2]/=l;
+      let u=Math.abs(d[1])<0.9?[-d[2],0,d[0]]:[1,0,0]; const ul=Math.hypot(...u); u=u.map(v=>v/ul); const v=[d[1]*u[2]-d[2]*u[1],d[2]*u[0]-d[0]*u[2],d[0]*u[1]-d[1]*u[0]];
+      const R=(c,a)=>[c[0]+(Math.cos(a)*u[0]+Math.sin(a)*v[0])*r,c[1]+(Math.cos(a)*u[1]+Math.sin(a)*v[1])*r,c[2]+(Math.cos(a)*u[2]+Math.sin(a)*v[2])*r], N=a=>[Math.cos(a)*u[0]+Math.sin(a)*v[0],Math.cos(a)*u[1]+Math.sin(a)*v[1],Math.cos(a)*u[2]+Math.sin(a)*v[2]];
+      for(let i=0;i<seg;i++){ const a0=i/seg*TAU, a1=(i+1)/seg*TAU; G.quad(R(p,a0),R(p,a1),R(q,a1),R(q,a0),col,N((a0+a1)/2),[N(a0),N(a1),N(a1),N(a0)]); G.tri(p,R(p,a1),R(p,a0),col,[-d[0],-d[1],-d[2]]); G.tri(q,R(q,a0),R(q,a1),col,d); } };
+    /* ---- the frame: two heavy sills (the Heisler's open over its crankshaft), the deck, wooden pilot beams with
+       link-and-pin couplers and small pilots ---- */
+    both(s=>B(0,0.175,s*0.15,1.66,0.05,0.04,BLKB));
+    if(he){ B(-0.37,0.205,0,0.94,0.012,0.36,DK); B(0.6,0.205,0,0.48,0.012,0.36,DK); }
+    else B(0,0.205,0,1.66,0.012,0.36,DK);
+    for(const m of [-1,1]){ const x=m*0.835; B(x,0.17,0,0.04,0.07,0.4,WOOD); B(x+m*0.03,0.16,0,0.03,0.035,0.06,BLK); B(x+m*0.05,0.16,0,0.02,0.012,0.03,STEEL);
+      both(s=>{ B(x-m*0.01,0.12,s*0.17,0.04,0.006,0.04,DK); B(x-m*0.01,0.15,s*0.185,0.004,0.06,0.004,DK); }); }
+    G.hexa([[0.86,0.05,-0.03],[0.9,0.05,-0.01],[0.9,0.05,0.01],[0.86,0.05,0.03],[0.85,0.14,-0.17],[0.86,0.14,-0.05],[0.86,0.14,0.05],[0.85,0.14,0.17]],DK);
+    for(let q=0;q<5;q++){ const z=-0.14+q*0.07; rod3([0.85,0.14,z],[0.895,0.055,z*0.25],0.008,DK); }
+    /* ---- the boiler in the middle on its saddle: barrel and bands, the firebox, smokebox and door, dome, sand dome, bell,
+       whistle, safety valve ---- */
+    coneX(X0,X1,YB,0,RB,RB,BLKB,16); for(const x of [0.16,0.32,0.48]) coneX(x-0.004,x+0.004,YB,0,RB+0.003,RB+0.003,DK,16);
+    B(-0.02,(0.21+YB)/2,0,0.1,YB-0.2,0.2,BLKB); B(0.58,(0.21+YB-RB)/2,0,0.08,YB-RB-0.2,0.14,BLKB);
+    coneX(X1,XS,YB,0,RB+0.01,RB+0.01,SMK,16); discX(XS,YB,0,RB+0.005,1,SMK,16); discX(XS+0.002,YB,0,RB-0.03,1,DK,12);
+    B(XS+0.004,YB,0.05,0.008,0.014,0.03,STEEL); B(XS+0.006,YB,0,0.006,0.006,0.05,STEEL);
+    G.cyl(0.3,YB+RB+0.02,0,0.045,0.04,'y',BLKB,12); G.dome(0.3,YB+RB+0.04,0,0.045,BLKB,12,3,0.6);
+    G.cyl(0.48,YB+RB+0.015,0,0.035,0.03,'y',BLKB,10); G.dome(0.48,YB+RB+0.03,0,0.035,BLKB,10,2,0.6);
+    G.cyl(0.4,YB+RB+0.01,0,0.008,0.03,'y',DK,6); G.cyl(0.4,YB+RB+0.04,0,0.028,0.035,'y',BRASS,10); G.cyl(0.4,YB+RB+0.06,0,0.012,0.012,'y',BRASS,8);
+    G.cyl(0.08,YB+RB+0.04,0.03,0.008,0.05,'y',BRASS,6); G.cyl(0.08,YB+RB+0.075,0.03,0.014,0.04,'y',BRASS,8); G.cyl(0.1,YB+RB+0.01,-0.03,0.016,0.03,'y',BRASS,8);
+    both(s=>rod3([XS-0.03,YB+0.06,s*(RB*0.8+0.012)],[X0+0.02,YB+0.06,s*(RB*0.8+0.012)],0.006,C('#c9ccc8')));
+    /* ---- the stack: the Climax's diamond spark arrester, the Heisler's straight stack with its capped top; the oil
+       headlamp on its bracket ahead of it ---- */
+    { const x=0.69, y0=YB+RB+0.005, prof=he?[[0.032,y0],[0.032,y0+0.15],[0.05,y0+0.17],[0.05,y0+0.185],[0.036,y0+0.19]]:[[0.03,y0],[0.03,y0+0.07],[0.088,y0+0.16],[0.088,y0+0.175],[0.04,y0+0.25],[0.036,y0+0.255]];
+      for(let i=0;i<prof.length-1;i++){ const [r0,ya]=prof[i], [r1,yb]=prof[i+1]; for(let q=0;q<14;q++){ const a0=q/14*TAU, a1=(q+1)/14*TAU, Q=(r,y,a)=>[x+Math.cos(a)*r,y,Math.sin(a)*r], nr=a=>[Math.cos(a)*(yb-ya),(r0-r1),Math.sin(a)*(yb-ya)];
+        G.quad(Q(r0,ya,a0),Q(r1,yb,a0),Q(r1,yb,a1),Q(r0,ya,a1),BLKB,nr((a0+a1)/2),[nr(a0),nr(a0),nr(a1),nr(a1)]); } }
+      const [rt,yt]=prof[prof.length-1]; discY(x,yt,0,0,rt,C('#2a2826'),14); }
+    { const x=0.77, y=YB+RB+0.06; B(x,y-0.04,0,0.02,0.03,0.02,DK); B(x,y,0,0.07,0.07,0.07,CAB); B(x-0.004,y+0.04,0,0.08,0.01,0.08,DK); G.cyl(x-0.02,y+0.06,0,0.01,0.03,'y',DK,6);
+      discX(x+0.036,y,0,0.026,1,LENS,12); discX(x+0.0365,y,0,0.012,1,C('#ffffff'),8); }
+    G.cyl(0.55,0.29,0.13,0.03,0.15,'y',SMK,10); G.cyl(0.55,0.37,0.13,0.034,0.014,'y',DK,10); rod3([0.55,0.37,0.11],[0.45,YB+0.05,0.07],0.01,DK);   /* air pump */
+    /* ---- the cylinders: the Climax's two inclined beside the boiler with their guides, the crankshaft across the frame
+       (its ends turn in the posed parts) and the bevel gearbox in the middle; the Heisler's two in a V under the boiler
+       with the crank case and the crankshaft's bearings ---- */
+    if(!he){ const [xo,yo]=o.O, a=o.a, d=[Math.cos(a),Math.sin(a)], P=(s,z)=>[xo+d[0]*s,yo+d[1]*s,z];
+      both(s=>{ const z=s*o.zc;
+        cylP(P(o.c0,z),P(o.c1,z),o.cr,SMK,12); cylP(P(o.c0-0.006,z),P(o.c0+0.006,z),o.cr+0.005,DK,12); cylP(P(o.c1-0.006,z),P(o.c1+0.006,z),o.cr+0.005,DK,12);
+        cylP(P(o.c0+0.01,z-s*o.cr*0.7),P(o.c1-0.01,z-s*o.cr*0.7),0.014,DK,6);   /* valve chest */
+        for(const dy of [-0.02,0.02]){ const q0=P(o.g0,z), q1=P(o.c0,z), n=[-d[1]*dy,d[0]*dy]; rod3([q0[0]+n[0],q0[1]+n[1],z],[q1[0]+n[0],q1[1]+n[1],z],0.006,STEEL); }
+        rod3(P(o.c1-0.01,z-s*0.02),[o.c1*d[0]+xo-0.02,YB-0.02,s*(RB*0.6)],0.02,BLKB);   /* bracket to the boiler */
+        B(xo,yo+0.03,s*(o.zc-0.02),0.05,0.06,0.025,BLKB); });   /* the crankshaft's bearings */
+      G.cyl(xo,yo,0,0.016,2*o.zc+0.06,'z',DK,8); B(xo,yo,0,0.06,0.06,0.07,BLK); }
+    else { const xk=o.XK, yk=o.YK;
+      both(s=>{ const xc=xk+s*o.dx, D=[0,Math.SQRT1_2,s*Math.SQRT1_2], P=t=>[xc,yk+D[1]*t,D[2]*t];
+        cylP(P(o.c0),P(o.c1),o.cr,SMK,12); cylP(P(o.c0-0.006),P(o.c0+0.006),o.cr+0.005,DK,12); cylP(P(o.c1-0.006),P(o.c1+0.006),o.cr+0.005,DK,12);
+        for(const dx of [-0.02,0.02]){ const q0=P(o.g0), q1=P(o.c0); rod3([q0[0]+dx,q0[1],q0[2]],[q1[0]+dx,q1[1],q1[2]],0.006,STEEL); }
+        rod3(P(o.c1),[xc,YB-RB*0.6,s*RB*0.6],0.02,BLKB); });
+      both(s=>B(xk,yk-0.012,s*0.06,0.26,0.04,0.012,BLKB)); for(const x of [xk-0.11,xk+0.11]) B(x,yk,0,0.03,0.05,0.06,BLKB); B(xk,yk-0.04,0,0.24,0.02,0.1,BLK); }
+    /* ---- the cab: wooden sides with two windows, the front wall round the boiler, a curved roof with overhangs ---- */
+    const CF=-0.03, CB=-0.33, CW=0.205, EAVE=0.6;
+    both(s=>{ const z=s*CW;
+      B((CF+CB)/2,0.3,z,CF-CB,0.2,0.012,CAB); B((CF+CB)/2,EAVE-0.01,z,CF-CB,0.03,0.012,CAB);
+      B(CF-0.015,0.47,z,0.03,0.22,0.012,CAB); B(-0.165,0.47,z,0.03,0.22,0.012,CAB); B(CB+0.015,0.47,z,0.03,0.22,0.012,CAB);
+      LZ(-0.09,0.47,s*(CW-0.002),0.09,0.2,s,WIN); LZ(-0.25,0.47,s*(CW-0.002),0.1,0.2,s,WIN);
+      for(const x of [CF-0.03,-0.145,CB+0.03]) LZ(x,0.3,s*(CW+0.0065),0.003,0.18,s,CABD);
+      rod3([CB-0.004,0.24,s*(CW+0.006)],[CB-0.004,0.52,s*(CW+0.006)],0.006,STEEL); B(CB+0.03,0.15,s*0.2,0.05,0.006,0.03,DK); });
+    B(CF,0.5,0.15,0.012,0.18,0.11,CAB); B(CF,0.5,-0.15,0.012,0.18,0.11,CAB); B(CF,EAVE-0.02,0,0.012,0.05,0.2,CAB);
+    for(const z of [0.15,-0.15]) LX(CF+0.007,0.53,z,0.07,0.07,1,WIN);
+    B(CB,0.46,0,0.012,0.26,0.36,CABD);
+    G.arc((CF+CB)/2,EAVE,0,0.4,0.5,0.04,0.012,DK,8); B((CF+CB)/2,EAVE+0.048,0,0.08,0.014,0.08,DK);
+    /* ---- the water tank over the rear truck (with the Climax's cordwood or the Heisler's coal), the filler, a ladder and
+       the back-up lamp ---- */
+    const TF=-0.36, TB=-0.82;
+    B((TF+TB)/2,0.3,0,TF-TB,0.18,0.4,CAB); B((TF+TB)/2,0.395,0,TF-TB+0.01,0.012,0.42,CABD);
+    both(s=>{ for(const x of [-0.47,-0.6,-0.73]) LZ(x,0.3,s*0.2006,0.003,0.17,s,CABD); LZ((TF+TB)/2,0.215,s*0.2006,TF-TB,0.004,s,CABD); });
+    G.cyl(-0.42,0.41,0,0.03,0.02,'y',DK,10);
+    if(!he){ for(let r=0;r<3;r++) for(let q=0;q<5-r;q++){ const z=-0.14+(q+r*0.5)*0.07, y=0.43+r*0.055; G.cyl(-0.63,y,z,0.028,0.32,'x',q%2?WOODD:WOOD,7); discX(-0.47,y,z,0.024,1,LOGE,7); }
+      for(const s of [-1,1]) for(let q=0;q<3;q++) B(-0.63+(q-1)*0.12,0.47,s*0.185,0.01,0.12,0.01,WOODD); }
+    else { both(s=>B(-0.63,0.44,s*0.195,0.34,0.08,0.012,CAB)); B(-0.47,0.44,0,0.012,0.08,0.38,CAB); G.arc(-0.635,0.4,0,0.32,0.36,0.07,0.03,COAL,8);
+      for(let n=0;n<8;n++){ const x=-0.76+((n*37)%27)/100, z=((((n*53)%100)/100)-0.5)*0.26; G.pyr(x,0.4+0.07*(1-(z/0.18)**2)-0.01,z,0.02,0.018,n%2?COAL2:COAL); } }
+    B(TB-0.002,0.33,0.12,0.004,0.2,0.04,DK); B(TB-0.02,0.42,-0.1,0.04,0.04,0.04,BLKB); discX(TB-0.041,0.42,-0.1,0.014,-1,LENS,8);
+    /* ---- one truck: the side frames (arch bars outside the Climax's wheels; on the Heisler a high bar on hangers, its
+       side rods running below it), journal boxes, the bolster; the gearbox on each Climax axle, on the Heisler's inner
+       axle (local -x, the rear truck is turned round) ---- */
+    const T=new Geo(), kt=heroKit(T), ay=sp.rD+0.01, xe=sp.wb+sp.rD+0.02;
+    both(s=>{ const z=s*0.222;
+      if(!he){ kt.rod3([-xe,ay+0.035,z],[xe,ay+0.035,z],0.016,BLK); kt.rod3([-xe+0.02,ay-0.02,z],[-0.03,0.03,z],0.012,BLK); kt.rod3([-0.03,0.03,z],[0.03,0.03,z],0.012,BLK); kt.rod3([0.03,0.03,z],[xe-0.02,ay-0.02,z],0.012,BLK);
+        for(const x of [-0.035,0.035]) kt.B(x,0.07,z,0.012,0.08,0.014,BLK); }
+      else { const yt=ay+sp.rD*0.9+0.012; kt.rod3([-xe,yt,z],[xe,yt,z],0.018,BLK); for(const x of [-xe+0.01,xe-0.01,0]) kt.rod3([x,yt,z],[x*0.8,ay+0.02,s*0.21],0.012,BLK); }
+      for(const x of sp.ax){ kt.B(x,ay,s*0.207,0.04,0.045,0.03,DK); kt.B(x,ay+0.026,s*0.207,0.044,0.008,0.034,BLK); } });
+    kt.B(0,0.13,0,0.06,0.04,0.44,BLK); kt.B(0,0.155,0,0.1,0.012,0.12,DK);
+    for(const x of he?[sp.ax[0]]:sp.ax){ kt.B(x,ay,0,0.07,0.07,0.08,DK); T.cyl(x,ay,0,0.012,0.36,'z',BLK,6); }   /* axle gearboxes, the axles through them */
+    if(he) T.cyl(sp.ax[1],ay,0,0.012,0.36,'z',BLK,6);
+    const wc={tread:C('#7d8185'), tyre:C('#2e3032'), disc:C(L.wheel||'#1c1c1c'), cap:C('#555'), hole:C('#050505'), th:0.028, seg:14};
+    const W=heroDiscWheel(sp.rD,wc);
+    if(he){ const kw=heroKit(W); kw.B(sp.rc,0,wc.th/2+0.004,0.03,0.024,0.008,C('#3a3b3c')); }   /* the Heisler's crank boss for its side rod */
+    return {eng:G, bog:T, drvR:W};
+  }
+  /* Climax and Heisler: two trucks, each set on the track under its own axles, the body resting on both; the line-shaft
+     turns sp.gr times for each turn of the wheels. Posed: the crank throws, connecting rods, crossheads and piston rods,
+     the line-shaft from the crankshaft to each truck's gearbox with universal joints at its ends (the Climax's on through
+     the truck from axle to axle), and the Heisler's side rods coupling each truck's two axles */
+  function heroPoseGeared(t,CP,o){
+    const sp=HERO_SPEC[t.type], g=GEARED[t.type], E=heroGeo(t), mx=HERO.max, F=hBg[0], R=hBg[1], info=heroInfo(t,sp,E), th=info.angle, key=E.key, he=t.type==='heisler';
+    heroFrame(t,sp.tr[0],sp.wb,F); heroFrame(t,sp.tr[1],sp.wb,R);
+    hP.setFromMatrixPosition(F); hQ.setFromMatrixPosition(R); heroBodyOn(hP,hQ,info);
+    info.swivel=[F,R].map(m=>+heroAng(heroYaw(m)-info.yaw).toFixed(4));
+    if(heroCull(info)) return;
+    heroPut('eng|'+key,E.eng,mx,hE);
+    const ay=sp.rD+0.01, nW=mx*2*sp.ax.length*2, nB=mx*40, phi=-th*sp.gr, ST=HERO_STEEL, DKc=HERO_DARK;
+    const box=(base,p,q,spin,a,b,col)=>heroPut('box|'+key,E.box,nB,heroSpin(base,p,q,spin,a,b),col);
+    const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+    hSI.copy(hE).invert();
+    const ends=[];
+    [F,R].forEach((Bt,k)=>{ heroPut('bog|'+key,E.bog,mx*2,k?hM.multiplyMatrices(Bt,hFlip):Bt);
+      sp.ax.forEach((x,i)=>{ if(V3.wheelLog) heroAxleLog(t,Bt,x,ay);
+        for(const s of [1,-1]){ const j=heroPut('drvR|'+key,E.drvR,nW,heroWheelAt(Bt,x,ay,s*sp.wz,s,-th)); if(V3.wheelLog) heroWheelLog(t,hW,sp.rD,Bt,s*sp.wz);
+          if(k===0&&i===0&&s>0){ info.wheelIdx=j; HERO.bases[HERO.info.length-1].copy(Bt); } } });
+      const xi=k?sp.ax[1]:sp.ax[0], yS=he?ay:ay;   /* the inner axle (towards the middle of the engine) */
+      if(!he){ const a=V(sp.ax[0],ay,0), b=V(sp.ax[1],ay,0); box(Bt,a,b,phi,0.014,0.014,ST); }
+      if(he) for(const s of [1,-1]){ const psi=-th, cs=Math.cos(psi)*sp.rc, sn=Math.sin(psi)*sp.rc, z=s*0.234, p0=[sp.ax[0]+cs,ay+sn], p1=[sp.ax[1]+cs,ay+sn];
+        heroPut('box|'+key,E.box,nB,hAt(Bt,(p0[0]+p1[0])/2,p0[1],z,0,p1[0]-p0[0]+0.04,0.016,0.008),HERO_POLISH);
+        for(const q of [p0,p1]) heroPut('pin|'+key,E.pin,mx*16,hAt(Bt,q[0],q[1],z+s*0.004,0,0.009,0.009,0.02),ST);
+        if(k===0&&s>0) info.rod=[+((p0[0]+p1[0])/2).toFixed(4),+p0[1].toFixed(4)]; }
+      ends.push(V(xi+(k?0.03:-0.03),yS,0).applyMatrix4(Bt).applyMatrix4(hSI)); });
+    /* the line-shaft: from the crankshaft's gearbox (Climax: under the middle; Heisler: the crankshaft's ends) to each
+       truck's inner gearbox, a universal joint at each end */
+    const c0=he?[V(g.XK+0.13,g.YK,0),V(g.XK-0.13,g.YK,0)]:[V(g.O[0]+0.03,g.O[1]-0.02,0),V(g.O[0]-0.03,g.O[1]-0.02,0)];
+    for(let k=0;k<2;k++){ const p=c0[k], q=ends[k]; box(hE,p,q,phi,0.014,0.014,ST);
+      for(const e of [p,q]){ box(hE,V(e.x-0.012,e.y,e.z),V(e.x+0.012,e.y,e.z),phi,0.03,0.008,DKc); box(hE,V(e.x-0.012,e.y,e.z),V(e.x+0.012,e.y,e.z),phi+Math.PI/2,0.03,0.008,DKc); } }
+    if(!he){   /* Climax: a crank at each end of the crankshaft (90 degrees apart), the connecting rod up to the crosshead on the
+       inclined cylinder's line, the piston rod into the cylinder */
+      const [xo,yo]=g.O, d=[Math.cos(g.a),Math.sin(g.a)], n=[-d[1],d[0]];
+      for(const s of [1,-1]){ const z=s*(g.zc+0.03), ps=phi+(s>0?0:Math.PI/2), cx=Math.cos(ps)*g.rc, cy=Math.sin(ps)*g.rc, pd=cx*d[0]+cy*d[1], pn=cx*n[0]+cy*n[1], sx=pd+Math.sqrt(g.lr*g.lr-pn*pn), X=[xo+d[0]*sx,yo+d[1]*sx];
+        box(hE,V(xo,yo,z),V(xo+cx,yo+cy,z),0,0.03,0.012,DKc); box(hE,V(xo-cx*0.5,yo-cy*0.5,z),V(xo,yo,z),0,0.045,0.012,DKc);   /* crank and its weight */
+        box(hE,V(xo+cx,yo+cy,z-0.012),V(xo+cx,yo+cy,z+0.012),0,0.012,0.012,ST);
+        box(hE,V(xo+cx,yo+cy,z+s*0.008),V(X[0],X[1],z+s*0.008),0,0.014,0.01,HERO_POLISH);
+        box(hE,V(X[0]-d[0]*0.02,X[1]-d[1]*0.02,z-s*0.03),V(X[0]+d[0]*0.02,X[1]+d[1]*0.02,z-s*0.03),0,0.026,0.024,DKc);   /* crosshead */
+        box(hE,V(X[0],X[1],z-s*0.03),V(xo+d[0]*g.c0,yo+d[1]*g.c0,z-s*0.03),0,0.008,0.008,HERO_POLISH);
+        if(s>0) info.crank=[+(xo+cx).toFixed(4),+(yo+cy).toFixed(4)]; } }
+    else {   /* Heisler: two cranks on the crankshaft (90 degrees apart), each connecting rod up to its crosshead on its cylinder's
+       45-degree line, the piston rods; the shaft's webs turn with it */
+      for(const s of [1,-1]){ const xc=g.XK+s*g.dx, ps=phi+(s>0?0:Math.PI/2), cy=Math.cos(ps)*g.rc, cz=Math.sin(ps)*g.rc, D=[Math.SQRT1_2,s*Math.SQRT1_2], N=[-D[1],D[0]],
+          pd=cy*D[0]+cz*D[1], pn=cy*N[0]+cz*N[1], sx=pd+Math.sqrt(g.lr*g.lr-pn*pn), X=[g.YK+D[0]*sx,D[1]*sx];
+        box(hE,V(xc-0.018,g.YK,0),V(xc-0.018,g.YK+cy,cz),0,0.026,0.012,DKc); box(hE,V(xc+0.018,g.YK,0),V(xc+0.018,g.YK+cy,cz),0,0.026,0.012,DKc);
+        box(hE,V(xc-0.022,g.YK+cy,cz),V(xc+0.022,g.YK+cy,cz),0,0.012,0.012,ST);
+        box(hE,V(xc,g.YK+cy,cz),V(xc,X[0],X[1]),0,0.014,0.012,HERO_POLISH);
+        box(hE,V(xc,X[0]-D[0]*0.02,X[1]-D[1]*0.02),V(xc,X[0]+D[0]*0.02,X[1]+D[1]*0.02),0,0.03,0.026,DKc);
+        box(hE,V(xc,X[0],X[1]),V(xc,g.YK+D[0]*g.c0,D[1]*g.c0),0,0.008,0.008,HERO_POLISH);
+        if(s>0) info.crank=[+(g.YK+cy).toFixed(4),+cz.toFixed(4)]; }
+      box(hE,V(g.XK-0.13,g.YK,0),V(g.XK+0.13,g.YK,0),phi,0.016,0.016,ST); }
   }
   /* ---- LNER B1 4-6-0 (1942; sold on its own as trainmasters.engine.b1): Thompson's mixed-traffic engine in two carriage
      places with a group-standard tender. A leading bogie and three coupled axles on 6'2" spoked wheels, no trailing
@@ -28924,6 +30118,13 @@ const SHED_HISTORY={
   precedent:'From 1874 the London and North Western built these small but very fast engines at Crewe, and the crews nicknamed them Jumbos. In the races to Scotland in 1895, Hardwicke ran the 141 miles from Crewe to Carlisle, over Shap summit, at an average of 67 mph, a famous run for such a little engine. Hardwicke is kept at the National Railway Museum and has steamed again.',
   jonesgoods:'In 1894 the Highland Railway bought fifteen engines for heavy trains on its steep line from Perth over the Grampian mountains to Inverness, and they were the first engines in Britain with the 4-6-0 wheel arrangement, later used by thousands more. Designed by David Jones, they were strong and reliable for forty years. The first of them, No. 103, is kept in Glasgow\'s Riverside Museum.',
   sdj7f:'The Somerset and Dorset line climbed steeply over the Mendip Hills, and in 1914 the Midland Railway\'s works at Derby built six powerful 2-8-0s to haul its coal trains; five more came in 1925. They worked the line for fifty years, and on summer Saturdays they even took holiday trains full of families over the hills to the seaside at Bournemouth. Two have been saved and restored.',
+  rdc:'In 1949 a Philadelphia works famous for its stainless steel streamliners built a railcar that could run on its own: two bus-type diesel engines under the floor, a cab at each end and room for ninety passengers. Railroads all over North America bought nearly four hundred of them for quiet branch lines and busy suburban runs, coupling several together at rush hour, and some ran for fifty years; many have been saved.',
+  ge44:'American railroads paid their engine crews by the size of the engine, and an engine under 45 tons needed only a driver and no fireman. So in 1940 General Electric built a little switcher weighing just 44 tons, with two small engines under its hoods and the cab in the middle so the driver could see both ways. Over three hundred and fifty were built for railroads, factories, docks and army bases, and dozens survive.',
+  goose:'In the 1930s a little railway in the Colorado mountains was too poor to keep running its steam trains, so its workers built railbuses from old motor cars and lorries: a big car front with its cab for a few passengers, and a box behind for the mail. They swayed and waddled along the rough track, so people called them Galloping Geese. They kept the line alive for twenty years, and all seven survive.',
+  climax:'The Climax was the second of the three famous geared engines of the North American logging woods. From the late 1880s a works in Pennsylvania built them, and its Class B, with two steeply sloping cylinders turning a shaft that ran down the middle to every axle, became a favourite on small lumber and mining lines from the forests of the west to New Zealand. About a thousand were built, and a few still steam.',
+  heisler:'Charles Heisler patented his geared engine in 1892, and from 1894 it was built in Pennsylvania. Its two cylinders were set in a V under the boiler, like a car engine, driving a shaft along the middle to the trucks, where side rods coupled the wheels. It was the fastest of the geared engines and ran smoothly, though fewer were built than Shays or Climaxes; a few still steam on heritage lines.',
+  doodle:'In the 1920s many American branch lines carried too few passengers to pay for a steam train, so railroads bought railcars with a petrol engine turning a generator, the electricity driving motors on the front truck. With a baggage room and seats for passengers, often pulling a trailer, they buzzed along the quiet lines, and people called them Doodlebugs. Hundreds were built, and a few survive in museums.',
+  bilevel:'Chicago\'s commuters made the bi-level gallery car famous: a tall car with seats on the lower floor and a narrow gallery of seats on each side above, so the conductor could check every ticket from the middle. In 1971 a fleet of electric gallery cars, each with its own motors and a pantograph, began carrying crowds in and out of the city, and gallery cars still run there today.',
   c35:'Built from 1961 to 1964 at Manchester, these 101 diesel-hydraulics were the Western Region’s mixed-traffic engines, at home on stopping trains, expresses and goods alike. Their smart looks came from industrial designers, and their name from the Hydraulic Mekydro gearbox behind their single fast-running engine. Four are kept in working order on heritage railways today.',
   c42:'In the late 1950s the Western Region chose to copy the German way of building diesels: light, fast-running engines driving the wheels through hydraulic gearboxes. Swindon works built a slimmer version of the German V200 to fit British bridges and tunnels, and from 1958 these engines, each named after a Royal Navy warship, took over the expresses to Devon and Cornwall. The last ran in 1972, and two have been saved.',
   c25:'Over three hundred of these Sulzer-engined diesels were built from 1961 to 1967, making them one of the biggest families of British diesels. They worked all over the Midlands, Wales and the North, on stopping trains, parcels and goods alike, and in summer often hauled holiday trains to the coast. The last ones ran in 1987, and nearly twenty have been saved.',
@@ -28962,6 +30163,11 @@ const SHED_HISTORY={
   camel:'Engines that burned hard anthracite coal needed a very wide, shallow firebox, so wide that there was no room for the driver beside it. So the cab was moved forward to sit astride the boiler, and the fireman worked alone on a little deck at the back. On the flat line to the seaside resorts of New Jersey these Atlantics ran at ninety miles an hour and more. Camelbacks were later banned as too dangerous for the crew, and only a handful survive.',
   mogul:'Moguls were built in their thousands from the 1860s for American freight trains: the pony truck in front steered them round sharp curves on rough new track, and their six coupled wheels gave a good grip. Early ones burned wood and had big spark-arresting stacks, brass fittings and wooden cabs. Many ended their days on logging lines and short lines, and a good number survive in museums and parks.',
   rdg484:'At the end of the Second World War a railroad in Pennsylvania built thirty of these big 4-8-4s in its own shops, reusing parts of worn-out old freight engines, to haul heavy coal and freight trains through the hills. They had a huge firebox for burning anthracite. In the 1960s some came back for special excursion trains that drew big crowds, and four survive, one restored to steam in recent years.',
+  sw060:'Every American railroad had yards where trains were sorted and made up, and small six-wheeled engines did the work, pushing and pulling wagons all day long. In 1918, when the government ran the railroads during the First World War, a standard 0-6-0 switcher was drawn up and hundreds were built, with many more like it after. Switchers often had tenders sloping down at the back so the crew could see the wagons behind them, and the yard men rode on the footboards at each end.',
+  pioneer:'In 1831 one of the first American railroads, from Albany to Schenectady in New York, opened with a little engine built in New York City. It pulled coaches that were really stagecoach bodies set on railway wheels, and the passengers on the open seats were showered with sparks from its tall stack. Engines like it showed that steam could carry people across America, and a working copy of that first engine was built in the 1890s.',
+  johnbull:'In 1831 a railroad in New Jersey bought an engine from Robert Stephenson in England. It crossed the Atlantic in pieces, was put together by a young mechanic, and was soon changed for rough American track: a two-wheeled truck with a cowcatcher was added in front, and later a headlamp, a bell and a wooden cab. The original is kept by the Smithsonian in Washington, and in 1981, at 150 years old, it ran again under its own steam.',
+  forney:'Matthias Forney patented his tank engine in 1866: the boiler sat over the driving wheels, and the cab, water and coal rode on a truck behind, so the engine ran equally well in either direction and never needed turning. From 1878 hundreds were built for the elevated railways above the streets of New York, and later little Forneys worked the two-foot gauge lines of Maine, where some still steam today.',
+  mason:'William Mason of Taunton, Massachusetts, built his bogie engines from 1871 into the 1880s. As on the double Fairlie, the boiler rested on a swivelling power truck, so they took the sharpest curves of narrow-gauge lines from the Boston suburbs to the Rocky Mountains, and they were among the first engines in America with Walschaerts valve gear. Mason was known for making engines handsome as well as useful, and one survives at a museum in Michigan.',
   br18:'In 1908 a Munich works built a fast express engine for the Bavarian state railway: a Pacific with four cylinders that used the steam twice, first in two small cylinders and then in two big ones. With its pointed smokebox door and wedge-shaped cab front it looked built for speed, and it was so good that more were built for twenty-three years, long after Bavaria’s railway had become part of the German one. Several survive, and some have steamed again on special trains.',
   br44:'Designed in 1926 as one of the first standard engines of the new German state railway, the BR 44 was the giant of the goods fleet: three cylinders and ten coupled wheels to haul heavy coal and iron-ore trains. Nearly two thousand were built, and in West Germany the last of them worked ore trains until 1977, among the very last steam engines in regular service there. Many are kept in museums.',
   br23:'The new West German railway’s first new steam engine, built from 1950 to take over fast trains on country main lines from worn-out old engines. Welded instead of riveted, with a roomy cab and modern fittings, 105 were built, the very last of them in 1959: the last new steam engine the West German railway ever had. A similar class was built in East Germany, and a few of each survive.',
