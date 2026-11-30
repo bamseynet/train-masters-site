@@ -1793,6 +1793,14 @@ const WHISTLES={
   gp7:{horn:true,notes:[51,55,58],step:0,len:1.1,lp:1350,vol:0.16},   /* GP7 (28 Nov 2026): a plain three-chime road-switcher horn */
   sharknose:{horn:true,notes:[48,52,55,59],step:0,len:1.35,lp:1100,vol:0.17},   /* Sharknose (28 Nov 2026): a low, mournful four-chime chord */
   rs3:{horn:true,notes:[55,60,64],step:0,len:0.95,lp:1500,vol:0.16},   /* RS-3 (28 Nov 2026): Alco's short, brassy three-chime blast */
+  fmtm:{horn:true,notes:[51,55,58],step:0,len:1.25,lp:1200,vol:0.17},   /* Train Master (28 Nov 2026, pack American freight today): a deep, rough three-chime chord of the 1950s */
+  sd402:{horn:true,notes:[52,56,59,61,64],step:0,len:1.3,lp:1450,vol:0.16},   /* SD40-2 (28 Nov 2026): the classic five-chime freight horn, full and ringing */
+  gp382:{horn:true,notes:[53,57,60],step:0,len:1.0,lp:1500,vol:0.16},   /* GP38-2 (28 Nov 2026): a plain, bright three-chime horn for the local goods */
+  sd70:{horn:true,notes:[50,55,58,62,66],step:0,len:1.4,lp:1400,vol:0.17},   /* SD70 (28 Nov 2026): a big modern five-chime chord, a shade lower than the SD40-2's */
+  dash9:{horn:true,notes:[51,56,59,63,66],step:0,len:1.45,lp:1350,vol:0.17},   /* Dash 9 (28 Nov 2026): a long, loud five-chime chord across the plains */
+  es44:{horn:true,notes:[53,56,60,63,65],step:0,len:1.5,lp:1500,vol:0.17},   /* ES44 (28 Nov 2026): today's five-chime horn, bright and clear */
+  u25b:{horn:true,notes:[50,54,57],step:0,len:1.1,lp:1250,vol:0.16},   /* U25B (28 Nov 2026): an early three-chime horn, low and mellow */
+  sw1500:{horn:true,notes:[56,60,63],step:0,len:0.75,lp:1600,vol:0.15},   /* SW1500 (28 Nov 2026): a short, bright three-chime toot for the yard */
   ge66:{horn:true,wave:'square',notes:[65,60],step:0.42,len:0.48},   /* Ge 6/6 I little crocodile (28 Nov 2026, pack France & the Alps): a Swiss two-tone like the big Crocodile's, a shade higher and quicker */
   r141:{notes:[63,67,70],mix:[1,0.78,0.55],len:1.25,att:0.12},   /* 141R (28 Nov 2026): a soft, mellow French chime, rounder and lower than the 241P's */
   p241:{notes:[68,72,75],mix:[1,0.7,0.5],len:1.0,att:0.08},   /* 241P (28 Nov 2026): a soft French chime, lighter and higher, for an express */
@@ -1969,6 +1977,14 @@ const HERITAGE_SOUNDS={
   gp7:{kind:'diesel',pulse:[4.2,7.2],fire:[1,0.82,0.93,0.79],thump:46,dec:0.058,tw:0.6,body:1.6,rasp:0.74,rc:860,rdec:0.066,clat:0.11,jit:0.06,lump:0.1,lp:[1200,2950],whine:[600,1020],wv:0.025,vol:0.07},   /* GP7 (28 Nov 2026): the smooth EMD drone, a touch rougher than the GP9's */
   sharknose:{kind:'diesel',pulse:[4,6.6],fire:[1,0.72,0.9,0.66],thump:40,dec:0.07,tw:0.6,body:1.7,rasp:0.8,rc:800,rdec:0.075,clat:0.11,jit:0.08,lump:0.17,lp:[1100,2800],whine:[480,860],wv:0.03,vol:0.074},   /* Sharknose (28 Nov 2026): Baldwin's slow, heavy four-stroke, deep and a little lumpy */
   rs3:{kind:'diesel',pulse:[4.4,7.2],fire:[1,0.6,0.88,0.54],thump:53,dec:0.066,tw:0.6,body:1.7,rasp:0.76,rc:940,rdec:0.07,clat:0.13,jit:0.1,lump:0.23,lp:[1300,3200],whine:[1300,2400],wv:0.055,vol:0.072},   /* RS-3 (28 Nov 2026): the Alco chant, lumpy and uneven, with its turbo's whine */
+  fmtm:{kind:'diesel',pulse:[4.6,7.8],fire:[1,0.62,0.96,0.58,1,0.64],thump:44,dec:0.042,tw:0.6,body:1.8,rasp:0.84,rc:820,rdec:0.05,clat:0.22,jit:0.07,lump:0.17,lp:[1150,2900],whine:[700,1250],wv:0.03,vol:0.074},   /* Train Master (28 Nov 2026, pack American freight today): the opposed-piston engine's hard, hammering knock, two pistons meeting in every cylinder */
+  sd402:{kind:'diesel',pulse:[4.2,7.4],fire:[1,0.85,0.95,0.82,0.97,0.84],thump:44,dec:0.058,tw:0.6,body:1.65,rasp:0.74,rc:850,rdec:0.066,clat:0.09,jit:0.05,lump:0.08,lp:[1200,2950],whine:[620,1080],wv:0.025,vol:0.07},   /* SD40-2 (28 Nov 2026): the EMD 645's deep, smooth, steady drone */
+  gp382:{kind:'diesel',pulse:[4.4,7.6],fire:[1,0.84,0.94,0.8],thump:47,dec:0.055,tw:0.6,body:1.6,rasp:0.73,rc:880,rdec:0.064,clat:0.1,jit:0.055,lump:0.09,lp:[1230,3000],whine:[560,940],wv:0.015,vol:0.07},   /* GP38-2 (28 Nov 2026): the EMD drone with no turbocharger: smooth, a little lighter */
+  sd70:{kind:'diesel',pulse:[4.1,7.2],fire:[1,0.87,0.96,0.84,0.98,0.86],thump:43,dec:0.06,tw:0.6,body:1.65,rasp:0.72,rc:840,rdec:0.066,clat:0.08,jit:0.045,lump:0.07,lp:[1200,3000],whine:[900,1700],wv:0.04,vol:0.07},   /* SD70 (28 Nov 2026): the EMD 710's smooth drone under its turbocharger's whistle */
+  dash9:{kind:'diesel',pulse:[3.8,6.6],fire:[1,0.6,0.88,0.55,0.92,0.62],thump:41,dec:0.072,tw:0.6,body:1.8,rasp:0.82,rc:780,rdec:0.078,clat:0.11,jit:0.09,lump:0.21,lp:[1100,2800],whine:[1100,2100],wv:0.05,vol:0.074},   /* Dash 9 (28 Nov 2026): GE's four-stroke, lumpy and throaty, its turbo whistling over it */
+  es44:{kind:'diesel',pulse:[3.6,6.4],fire:[1,0.64,0.9,0.58],thump:40,dec:0.074,tw:0.6,body:1.85,rasp:0.8,rc:760,rdec:0.08,clat:0.1,jit:0.08,lump:0.19,lp:[1080,2750],whine:[1200,2300],wv:0.05,vol:0.074},   /* ES44 (28 Nov 2026): GE's twelve-cylinder Evolution engine, a deep, throaty, uneven beat */
+  u25b:{kind:'diesel',pulse:[4,6.8],fire:[1,0.58,0.86,0.54],thump:45,dec:0.07,tw:0.6,body:1.75,rasp:0.8,rc:820,rdec:0.075,clat:0.12,jit:0.1,lump:0.22,lp:[1150,2900],whine:[1000,1900],wv:0.05,vol:0.073},   /* U25B (28 Nov 2026): GE's first big four-stroke, a lumpy, rumbling chant */
+  sw1500:{kind:'diesel',pulse:[4.8,8],fire:[1,0.82,0.92,0.79,0.96,0.8],thump:52,dec:0.05,tw:0.6,body:1.55,rasp:0.7,rc:950,rdec:0.06,clat:0.12,jit:0.06,lump:0.1,lp:[1350,3200],whine:[520,900],wv:0.015,vol:0.068},   /* SW1500 (28 Nov 2026): a busy little EMD drone, revving up and down in the yard */
   ge66:{kind:'electric',hum:92,whine:[170,1020],lp:1450,vol:0.058},   /* Ge 6/6 I (28 Nov 2026, pack France & the Alps): an old Swiss transformer's hum, the whirr of its gears and jackshafts */
   r141:{kind:'steam',accent:[1,0.84,0.95,0.82],lilt:[1,1.03,0.98,1.01],rate:1.05,pitch:0.84,len:1.12,thump:1.2,crisp:0.36,lp:4000},   /* 141R (28 Nov 2026): two big cylinders: a strong, deep, plain beat */
   p241:{kind:'steam',accent:[1,0.93,0.97,0.92],lilt:[1,1.01,1,0.99],rate:1.0,pitch:0.9,len:1.08,thump:1.05,crisp:0.3,lp:4300},   /* 241P (28 Nov 2026): four cylinders using the steam twice (a compound): an even, soft beat */
@@ -3779,6 +3795,28 @@ const TRAIN_TYPES={
     consist:['engF','engR','open','van','open','tankw','flat','open','van','open','tankw','van'],liv:{body:'#1b1b1b',stripe:'#e8742a',stripe2:'#efc23a',roof:'#2a2a2a',wheel:'#1e1e1e'}},
   rs3:{name:'Alco RS-3',short:'Alco RS-3',group:'Diesel',era:'1950',desc:'Alco’s road switcher of 1950: hoods with well-rounded tops, tall radiator shutters at the far end, the cab set near one end, one big exhaust stack, walkways and handrails all round and four-wheeled bogies, in deep red with a cream line. A tough all-rounder on branch lines and in yards, 60 mph with a goods train, its engine thudding with Alco’s lumpy beat',cost:60000,speed:3.0,steam:false,run:760,fare:5.6,goods:true,hero:true,
     consist:['engF','engR','open','van','open','tankw','van','open','van'],liv:{body:'#7a2a22',lining:'#e6d7a8',rail:'#e8e4dc',roof:'#7a2a22',wheel:'#1e1e1e'}},
+  /* pack American freight today (28 Nov 2026, backlog E3 pack P12): eight more North American diesels on heroUSHood,
+     ENGINE_SKUS.fmtm / sd402 / gp382 / sd70 / dash9 / es44 / u25b / sw1500, not Pro and not Heritage, soon until their
+     store items exist; hero models near the camera, in two carriage places (the SW1500 in one). Generic colours of their
+     era: no herald, railroad name or number. body, the frame line (lining), the handrails (rail), the cab roof (roof), a
+     band along the hoods and cab (stripe), the wide noses' fronts (ends), safety chevrons on the ends (chev); each one's
+     shape in US_FREIGHT. Each with a long goods train */
+  fmtm:{name:'Train Master H-24-66',short:'Train Master',group:'Diesel',era:'1953',desc:'Fairbanks-Morse’s mighty road switcher of 1953, the strongest diesel of its day: a long, tall hood over an opposed-piston engine whose pistons hammer towards each other in pairs, tall radiator shutters at the far end, louvres all along the top, the cab near the front and two six-wheeled bogies, in maroon with a grey band. 65 mph with a long goods train, its engine beating with a hard, hammering knock',cost:76000,speed:3.25,steam:false,run:950,fare:6.0,goods:true,hero:true,
+    consist:['engF','engR','open','van','tankw','open','flat','van','open','tankw','van','open'],liv:{body:'#5a1f24',stripe:'#a7abae',lining:'#a7abae',rail:'#c9ccd0',roof:'#5a1f24',wheel:'#1e1e1e'}},
+  sd402:{name:'EMD SD40-2',short:'SD40-2',group:'Diesel',era:'1972',desc:'The great American freight diesel of 1972: a long hood with three radiator fans and the radiator grilles high at the far end, a dynamic brake blister behind the cab, a low short hood in front, walkways and handrails all round and two six-wheeled bogies, in dark blue with yellow stripes. Nearly four thousand were built and hundreds still work; 70 mph with a long goods train, its engine droning with EMD’s smooth beat',cost:84000,speed:3.5,steam:false,run:1100,fare:6.2,goods:true,hero:true,
+    consist:['engF','engR','open','van','tankw','open','flat','van','open','tankw','van','open','flat'],liv:{body:'#1f3566',stripe:'#e9b92e',lining:'#e9b92e',rail:'#e9b92e',roof:'#1f3566',wheel:'#1e1e1e'}},
+  gp382:{name:'EMD GP38-2',short:'GP38-2',group:'Diesel',era:'1972',desc:'The four-axle road switcher of 1972, the Geep grown up: a long hood with two big radiator fans and the radiator grilles high at the far end, a low short hood, walkways and handrails all round and four-wheeled bogies, in orange with a black cab roof and frame line. No turbocharger, so it is simple and dependable; 65 mph with a goods train',cost:70000,speed:3.25,steam:false,run:880,fare:5.9,goods:true,hero:true,
+    consist:['engF','engR','open','van','tankw','open','flat','van','open','tankw'],liv:{body:'#e2641c',lining:'#1b1b1b',rail:'#e8e4dc',roof:'#1b1b1b',wheel:'#1e1e1e'}},
+  sd70:{name:'EMD SD70',short:'SD70',group:'Diesel',era:'1993',desc:'The modern American freight diesel of 1993: a roomy wide “safety cab” with a full-width nose and big windscreens, a long hood with three radiator fans at the far end, a dynamic brake blister, ditch lights low on the front and two six-wheeled bogies, in light grey with a red nose and band. Its big turbocharged engine drones smoothly; 70 mph with a long goods train',cost:96000,speed:3.5,steam:false,run:1250,fare:6.4,goods:true,hero:true,
+    consist:['engF','engR','open','van','tankw','open','flat','van','open','tankw','van','open','flat','van'],liv:{body:'#b9bdc1',ends:'#b4232a',stripe:'#b4232a',lining:'#b4232a',rail:'#e8e4dc',roof:'#7d8286',wheel:'#1e1e1e'}},
+  dash9:{name:'GE Dash 9',short:'Dash 9',group:'Diesel',era:'1993',desc:'General Electric’s big freight diesel of 1993: a wide safety cab and nose, a long hood ending in radiators with “wings” that flare out wider than the hood, a box of dynamic brake grids behind the cab, ditch lights and two six-wheeled bogies, in dark green with yellow stripes and chevrons on the ends. Its four-stroke engine thuds with GE’s throaty beat; 70 mph with a long goods train',cost:98000,speed:3.5,steam:false,run:1250,fare:6.4,goods:true,hero:true,
+    consist:['engF','engR','open','van','tankw','open','flat','van','open','tankw','van','open','flat','van'],liv:{body:'#1f4a33',stripe:'#e9b92e',lining:'#e9b92e',rail:'#e9b92e',chev:'#e9b92e',roof:'#1f4a33',wheel:'#1e1e1e'}},
+  es44:{name:'GE ES44 Evolution',short:'ES44',group:'Diesel',era:'2003',desc:'General Electric’s Evolution diesel of 2003, built to burn less fuel and make less smoke: a wide safety cab and nose, an even bigger radiator section at the far end with its wings flaring out over the walkways, a dynamic brake box behind the cab, ditch lights and two six-wheeled bogies, in black with an orange band and yellow chevrons on the ends. 75 mph with a long goods train, its twelve-cylinder engine thudding deep and throaty',cost:104000,speed:3.75,steam:false,run:1350,fare:6.5,goods:true,hero:true,
+    consist:['engF','engR','open','van','tankw','open','flat','van','open','tankw','van','open','flat','van'],liv:{body:'#2a2a2b',stripe:'#e8742a',lining:'#efc23a',rail:'#efc23a',chev:'#efc23a',roof:'#2a2a2a',wheel:'#1e1e1e'}},
+  u25b:{name:'GE U25B',short:'U25B',group:'Diesel',era:'1959',desc:'General Electric’s first big road diesel, 1959, the first “U-boat”: a long hood with its radiator intakes high along the far end and one big fan on top, square-cornered hoods, a low short hood, walkways and handrails all round and four-wheeled bogies, in cream with a red band and red handrails. Its 2,500 horsepower made it the strongest four-axle diesel of its day; 65 mph with a goods train',cost:72000,speed:3.25,steam:false,run:900,fare:6.0,goods:true,hero:true,
+    consist:['engF','engR','open','van','tankw','open','flat','van','open','tankw','van'],liv:{body:'#e4d9bd',stripe:'#b3262a',lining:'#b3262a',rail:'#b3262a',roof:'#b3262a',wheel:'#1e1e1e'}},
+  sw1500:{name:'EMD SW1500',short:'SW1500',group:'Diesel',era:'1966',desc:'The yard switcher of 1966: a long hood with its radiator grille on the front, the cab at the back end with windows all round, walkways and handrails and two four-wheeled bogies, in yellow with black safety stripes on the ends. Small and strong, it shunts wagons round the yard all day; 35 mph with a short goods train',cost:38000,speed:1.75,steam:false,run:450,fare:5.2,goods:true,hero:true,
+    consist:['engT','open','van','tankw','open','flat'],liv:{body:'#e5b52a',lining:'#1b1b1b',rail:'#1b1b1b',roof:'#1b1b1b',chev:'#1b1b1b',wheel:'#1e1e1e'}},
   /* pack France & the Alps (28 Nov 2026, backlog E3 pack P9): seven engines, ENGINE_SKUS.ge66 / r141 / p241 / cc6500 /
      re44 / ob1020 / bb9200, not Pro and not Heritage, soon until their store items exist; hero models near the camera.
      The little crocodile (heroCroc, no pony axles): body brown, lining its frames. The 141R and 241P (heroDRS, their look
@@ -4759,7 +4797,7 @@ const AutoNet={
   END_DRY:4,     /* a new station keeps river and lake crossings on its line at least this many tiles away (see plan: wetEnd) */
   FAR_END:9,     // ...and more than this many tiles (a long train and a bit) from the shared line's other end
   noDiag:true,   /* RP1e (30 Nov 2026): diagonal networks measured worse (fewer passing loops and second platforms, ~6% fewer trips an hour on the study maps: autonet_reach, autonet_build), so off until AutoNet keeps room for them; tests/diag_autonet.py turns it on */
-  POST:true,   /* RP1e-1: diagonals by the post-pass (straighten) rather than in the search */
+  POST:false,   /* RP1e-1: diagonals by the post-pass (straighten) rather than in the search; safe but lays few (0-5 chord tiles on the study maps), so off: see BACKLOG RP1e-1 */
   LOOP_ROOM_MIN:28,   // RP1e: a diagonal route this long (tiles) must keep a straight stretch with room for a passing loop (loopRoom)
   loopRoom(p){ const need=loopLenFor(5)+2; let run=1; for(let i=5;i<p.length-5;i++){ run=dirBit(p[i-1],p[i])===dirBit(p[i],p[i+1])?run+1:1; if(run>=need) return true; } return false; },
   /* RP1e-1 (30 Nov 2026): diagonals as a post-pass. A route planned the square way keeps all AutoNet's tuned choices
@@ -4770,28 +4808,35 @@ const AutoNet={
     const need=loopLenFor(5)+2, W=world.W, A=p[0], Z=p[p.length-1], far=(c,e)=>Math.max(Math.abs(cX(c)-cX(e)),Math.abs(cY(c)-cY(e)));
     const wet=c=>{ for(const d of [1,2,4,8]){ const n=nb(c,d); if(n>=0&&n<world.N&&(world.river[n]||world.lake[n]||world.sea[n])) return true; } return false; };
     const cost=(a,b)=>{ const dh=Math.abs(world.hl[a]-world.hl[b]); return 1+dh*55+(dh>0.03?(dh-0.03)*700:0)+(world.type[b]===HILLS?0.5:0)+(world.forest[b]?0.25:0)+(catOf(b)==='road'?0.6:0); };
-    const free=c=>c>=0&&c<world.N&&!world.sea[c]&&!rail.bits[c]&&!(planned&&planned[c])&&!(forbid&&forbid[c])&&!catOf(c)&&world.indAt[c]<0&&!decorAt(c)&&!(rail.depots.length&&depotAt(c))&&!wet(c);
-    for(let pass=0;pass<40;pass++){
+    const free=c=>c>=0&&c<world.N&&!world.sea[c]&&!rail.bits[c]&&!(planned&&planned[c])&&!(forbid&&forbid[c])&&(!catOf(c)||catOf(c)==='road')&&world.indAt[c]<0&&!decorAt(c)&&!(rail.depots.length&&depotAt(c))&&!wet(c);
+    const ST=this._st, tick=x=>{ if(ST) ST[x]=(ST[x]||0)+1; };   /* (tests: why stretches were left square) */
+    const lay=(i,j)=>{   /* p[i]..p[j] relaid: half the straight part, the 45° part, the rest of the straight part */
+      const dx=cX(p[j])-cX(p[i]), dy=cY(p[j])-cY(p[i]), sx=Math.sign(dx), sy=Math.sign(dy), nd=Math.min(Math.abs(dx),Math.abs(dy)), na=Math.abs(Math.abs(dx)-Math.abs(dy));
+      const ax=Math.abs(dx)>=Math.abs(dy)?sx:sy*W, mn=Math.abs(dx)>=Math.abs(dy)?sy*W:sx, din=i>0?p[i]-p[i-1]:ax;
+      const h=na>>1, pr=din===mn?[mn,ax]:[ax,mn], q=[]; let c=p[i];
+      for(let m=0;m<h;m++) q.push(c+=ax); for(let m=0;m<nd;m++) for(const st of pr) q.push(c+=st); for(let m=h;m<na;m++) q.push(c+=ax);
+      return q[q.length-1]===p[j]?q.slice(0,-1):null; };
+    const fixed=new Set();   /* tiles of a stretch already relaid (relaying part of it again would only shuffle it) */
+    for(let pass=0;pass<200;pass++){
       const dir=[]; for(let i=0;i+1<p.length;i++) dir.push(p[i+1]-p[i]);
       let best=0, bs=-1, be=-1; for(let i=0;i<dir.length;){ let j=i; while(j+1<dir.length&&dir[j+1]===dir[i]) j++; if(j-i+1>best){ best=j-i+1; bs=i; be=j; } i=j+1; }
-      const keep=best>=need?[bs,be]:null;   /* the loop site: the longest straight, steps bs..be */
+      const mid=p.length/2, lo=best<need?-1:Math.abs(bs+need/2-mid)<=Math.abs(be+1-need/2-mid)?bs:be+1-need, hi=lo<0?-1:lo+need;   /* the loop site: need tiles of the longest straight, the end of it nearer the line's middle */
+      const ok=i=>far(p[i],A)>this.ZIG_END&&far(p[i],Z)>this.ZIG_END&&!(i>lo&&i<hi)&&!fixed.has(p[i]);   /* not by a station, not inside the loop site */
       let done=false;
-      for(let k=1;k<dir.length&&!done;k++){ if(dir[k]===dir[k-1]) continue;
-        let a=k-1; while(a>0&&dir[a-1]===dir[k-1]) a--; let b=k; while(b+1<dir.length&&dir[b+1]===dir[k]) b++;
-        if(a>0&&dir[a-1]===dir[k]) continue; if(b+1<dir.length&&dir[b+1]===dir[k-1]) continue;   /* (already part of a staircase) */
-        let La=k-a, Lb=b-k+1;   /* the straight arms before and after corner tile p[k] */
-        if(keep&&keep[0]===a) La-=need; if(keep&&keep[1]===b) Lb-=need;
-        for(let d=Math.min(La,Lb)-1;d>=3;d--){
-          const i=k-d, j=k+d; if(far(p[i],A)<=this.ZIG_END||far(p[i],Z)<=this.ZIG_END||far(p[j],A)<=this.ZIG_END||far(p[j],Z)<=this.ZIG_END) continue;
-          const u=dir[k-1], v=dir[k], q=[]; let c=p[i], ok=true;
-          for(let m=0;m<d&&ok;m++){ for(const st of [u,v]){ c+=st; q.push(c); } }
-          q.pop();   /* (the last tile is p[j]) */
-          const old=new Set(p.slice(i+1,j)); for(const x of q) if(!old.has(x)&&!free(x)){ ok=false; break; }
-          if(!ok) continue;
-          if(q.some(x=>p.indexOf(x)>=0&&!old.has(x))) continue;
-          let cOld=0, cNew=0; for(let m=i;m<j;m++) cOld+=cost(p[m],p[m+1]); const qq=[p[i],...q,p[j]]; for(let m=0;m+1<qq.length;m++) cNew+=cost(qq[m],qq[m+1]);
-          if(cNew>cOld*1.08+0.5) continue;
-          p=[...p.slice(0,i+1),...q,...p.slice(j)]; done=true; break; }
+      for(let i=1;i<p.length-1&&!done;i++){ if(!ok(i)||dir[i]===dir[i-1]) continue;   /* a stretch starts at a turn... */
+        let j=i+1, sx=0, sy=0, turns=0;
+        for(;j<p.length-1&&ok(j);j++){ const d=dir[j-1], ex=d===1?1:d===-1?-1:0, ey=d===W?1:d===-W?-1:0;
+          if((ex&&sx&&ex!==sx)||(ey&&sy&&ey!==sy)) break; sx=sx||ex; sy=sy||ey; if(j>i+1&&dir[j-1]!==dir[j-2]) turns++; }
+        j--;   /* ...and runs on while it keeps heading the same two ways (a monotone stretch, any step sizes) */
+        for(let a=i,b=j,tries=0;tries<8&&b-a>=6;tries++,(tries&1?b--:a++)){
+          const dx=Math.abs(cX(p[b])-cX(p[a])), dy=Math.abs(cY(p[b])-cY(p[a])); if(Math.min(dx,dy)<3){ tick('not diagonal'); break; }
+          const q=lay(a,b); if(!q){ tick('no lay'); break; }
+          const old=new Set(p.slice(a+1,b)); if(q.every((x,m)=>x===p[a+1+m])){ break; }
+          if(q.some(x=>!old.has(x)&&!free(x))){ tick('tile not free'); continue; }
+          if(q.some(x=>!old.has(x)&&p.indexOf(x)>=0)) continue;
+          let cOld=0, cNew=0; for(let m=a;m<b;m++) cOld+=cost(p[m],p[m+1]); const qq=[p[a],...q,p[b]]; for(let m=0;m+1<qq.length;m++) cNew+=cost(qq[m],qq[m+1]);
+          if(cNew>cOld*1.08+0.5){ tick('harder ground'); continue; }
+          p=[...p.slice(0,a+1),...q,...p.slice(b)]; for(const x of q) fixed.add(x); done=true; tick('cut'); break; }
       }
       if(!done) break;
     }
@@ -7586,6 +7631,50 @@ function usHood2D(k,part,box,dt,poly,L){ if(part==='tender') return; const b=L.b
   for(const [x,d] of [[SH[1],1],[LH[0],-1]]) dt('#fff3c4',x-d*0.012,0,0.022);
 }
 for(const id of ['gp7','gp9','rs3','wdm2']) HERIT_2D[id]=(part,box,dt,poly,L)=>usHood2D(id,part,box,dt,poly,L);
+/* American freight today (28 Nov 2026, backlog E3 pack P12): eight more North American diesels on heroUSHood, each one's
+   shape here (shared by the hero model, its far model heroFarUSFreight and usFreight2D from above). XE the deck's ends
+   (0.775 if not given); LH, CB, SH the long hood, the cab and the short hood (x from, to; SH null: the end-cab switcher);
+   WL the long hood's half width; HT, HS, CT the tops of the long hood, the short hood and the cab; R the hoods' rounded top
+   edges; six: six-wheeled bogies (their HERO_SPEC); wide: the wide "safety cab" with a full-width nose (noseH its
+   height; head 'nose' or 'cab': where the headlights are); flare: a radiator section at the far end wider than the hood
+   (len, y0-y1 where its sides flare out, w its half width there, top); rad: the radiator grilles' kind ('fm' tall
+   shutters, 'emd2' high along the far end, 'ge' a long intake high along the far end, 'flare' on the flared wings, 'sw'
+   on the hood's end); doors: how many doors along the long hood, louv: which have louvres; fans, stacks: [x, radius];
+   blister: the middle of the dynamic brake blister; dbx: GE's dynamic brake box behind the cab (x from, to); ft: the
+   fuel tank's length (0: none); bwy: the cab's back windows' height; bandX: where the band (L.stripe) starts; stepX:
+   where the steps are (XE-0.045 if not given) */
+const US_FREIGHT={
+  fmtm:{LH:[-0.745,0.27],CB:[0.27,0.49],SH:[0.49,0.735],WL:0.148,HT:0.535,HS:0.48,CT:0.605,R:0.036,six:true,doors:9,louv:[2,3,4,5,6,7,8],rad:'fm',fans:[[-0.66,0.05],[-0.54,0.05]],stacks:[[-0.36,0.02],[-0.28,0.02]],ft:0.24,bwy:0.566,bandX:-0.49},
+  sd402:{LH:[-0.74,0.28],CB:[0.28,0.495],SH:[0.495,0.738],six:true,doors:8,louv:[3,6],rad:'emd2',fans:[[-0.685,0.046],[-0.585,0.046],[-0.485,0.046]],stacks:[[-0.22,0.018],[-0.14,0.018]],blister:0.15,ft:0.24},
+  gp382:{LH:[-0.735,0.24],CB:[0.24,0.455],SH:[0.455,0.735],doors:8,louv:[3,5],rad:'emd2',fans:[[-0.665,0.05],[-0.545,0.05]],stacks:[[-0.2,0.018],[-0.12,0.018]],ft:0.42},
+  sd70:{LH:[-0.745,0.27],CB:[0.27,0.5],SH:[0.5,0.745],HT:0.52,CT:0.612,six:true,wide:true,noseH:0.405,head:'cab',doors:8,louv:[],rad:'emd2',fans:[[-0.69,0.047],[-0.59,0.047],[-0.49,0.047]],stacks:[[-0.22,0.02]],blister:0.14,ft:0.24,bwy:0.56},
+  dash9:{LH:[-0.75,0.27],CB:[0.27,0.5],SH:[0.5,0.745],HT:0.52,CT:0.612,six:true,wide:true,noseH:0.4,head:'nose',doors:7,louv:[],flare:{len:0.25,y0:0.36,y1:0.42,w:0.19,top:0.535},rad:'flare',fans:[[-0.69,0.045],[-0.58,0.045]],stacks:[[-0.36,0.024]],dbx:[0.06,0.25],ft:0.24,bwy:0.56},
+  es44:{LH:[-0.75,0.27],CB:[0.27,0.5],SH:[0.5,0.745],HT:0.525,CT:0.615,six:true,wide:true,noseH:0.415,head:'nose',doors:6,louv:[],flare:{len:0.32,y0:0.33,y1:0.4,w:0.198,top:0.565},rad:'flare',fans:[[-0.68,0.05],[-0.56,0.05]],stacks:[[-0.33,0.026]],dbx:[0.06,0.25],ft:0.24,bwy:0.565},
+  u25b:{LH:[-0.735,0.265],CB:[0.265,0.475],SH:[0.475,0.735],HS:0.468,R:0.012,doors:8,louv:[],rad:'ge',fans:[[-0.62,0.066]],stacks:[[-0.26,0.024]],ft:0.42},
+  sw1500:{XE:0.39,LH:[-0.35,0.13],CB:[0.13,0.35],SH:null,WL:0.136,HT:0.5,CT:0.606,doors:4,louv:[1,2],rad:'sw',fans:[[-0.27,0.05]],stacks:[[-0.06,0.018],[0,0.018]],ft:0,stepX:0.365,bwy:0.55},
+};
+/* American freight today from above: the deck with its frame line and handrails, the long hood (and its flared radiator
+   section) with its fans, stacks and blister or brake box, the cab and its roof, the short hood or the full-width nose,
+   headlights, steps and couplers at both ends */
+function usFreight2D(k,part,box,dt,poly,L){ if(part==='tender') return; const Q=US_FREIGHT[k], XE=Q.XE||0.775, LH=Q.LH, CB=Q.CB, SH=Q.SH, WL=Q.WL||0.142, F=Q.flare, b=L.body, LN=L.lining||'#e8e4d6', RL=L.rail||'#d9b23a', R=L.roof||L.body, EN=L.ends||b, hi='rgba(255,255,255,0.16)', lo='rgba(0,0,0,0.26)';
+  const x0=F?LH[0]+F.len:LH[0];
+  box('#2b2b2b',-XE,XE,-0.21,0.21,0.01); for(const s of [-1,1]){ box(LN,-XE,XE,s>0?0.203:-0.21,s>0?0.21:-0.203); box(RL,Math.max(LH[0],-XE+0.012),SH&&!Q.wide?SH[1]:CB[0],s>0?0.194:-0.2,s>0?0.2:-0.194); }
+  for(const m of [-1,1]){ box(RL,m*(XE-0.01)-0.003,m*(XE-0.01)+0.003,-0.2,0.2); for(const s of [-1,1]) box('#3a3a3a',m>0?XE-0.05:-XE,m>0?XE:-XE+0.05,s>0?0.13:-0.2,s>0?0.2:-0.13); box('#2a2a2a',m>0?XE:-XE-0.065,m>0?XE+0.065:-XE,-0.04,0.04); }
+  if(F){ box(b,LH[0],x0,-F.w,F.w,0.012); box(hi,LH[0]+0.01,x0-0.01,-F.w*0.7,-F.w*0.3); box(lo,LH[0]+0.01,x0-0.01,F.w*0.6,F.w); for(const s of [-1,1]) box('rgba(0,0,0,0.3)',LH[0]+0.015,x0-0.015,s>0?F.w-0.02:-F.w,s>0?F.w:-F.w+0.02); }
+  box(b,x0,LH[1],-WL,WL,0.02); box(hi,x0+0.01,LH[1]-0.01,-WL*0.6,-WL*0.2); box(lo,x0+0.01,LH[1]-0.01,WL*0.55,WL);
+  if(Q.wide){ box(EN,SH[0],SH[1],-0.196,0.196,0.03); box(b,SH[0],SH[1]-0.09,-0.184,0.184,0.02); box(hi,SH[0]+0.01,SH[1]-0.1,-0.12,-0.04); }
+  else if(SH){ box(b,SH[0],SH[1],-0.128,0.128,0.02); box(hi,SH[0]+0.01,SH[1]-0.01,-0.077,-0.026); box(lo,SH[0]+0.01,SH[1]-0.01,0.07,0.128); }
+  const fan=(x,r)=>{ dt('#141414',x,0,r+0.007); dt('#26282a',x,0,r); box('#b9bdc1',x-r*0.9,x+r*0.9,-0.003,0.003); box('#b9bdc1',x-0.003,x+0.003,-r*0.9,r*0.9); };
+  for(const [x,r] of Q.fans) fan(x,r);
+  if(Q.blister!=null){ box(b,Q.blister-0.1,Q.blister+0.1,-0.11,0.11,0.01); fan(Q.blister,0.045); }
+  if(Q.dbx){ const [a,e]=Q.dbx; box(b,a,e,-WL+0.02,WL-0.02,0.01); for(let i=0;i<4;i++) box('rgba(0,0,0,0.3)',a+0.02+i*0.045,a+0.045+i*0.045,-0.09,0.09); }
+  for(const [x,r] of Q.stacks) dt('#101010',x,0,r);
+  for(let i=0;i<4;i++) box('rgba(0,0,0,0.18)',x0+0.12+i*0.1,x0+0.16+i*0.1,-0.09,0.09);
+  box(b,CB[0],CB[1],-0.2,0.2,0.01); box(R,CB[0]-0.015,CB[1]+0.015,-0.21,0.21,0.02); box('rgba(255,255,255,0.16)',CB[0],CB[1],-0.12,-0.04);
+  dt('#3a3a3a',(CB[0]+CB[1])/2+0.05,0,0.016);
+  dt('#fff3c4',LH[0]+0.012,0,0.022); dt('#fff3c4',(SH?SH[1]:CB[1])-0.012,0,0.022);
+}
+for(const id of Object.keys(US_FREIGHT)) HERIT_2D[id]=(part,box,dt,poly,L)=>usFreight2D(id,part,box,dt,poly,L);
 /* pack Branch-line units from above (28 Nov 2026): the roof with its ventilators (or air-conditioning pods) and the
    exhaust, the line along the sides, the front: the windscreen showing over the yellow (the gangway door of the Classes
    150 and 156, the Class 170's curved nose), the coupler; the Class 121 with a cab at both ends (the roof dome, the small
@@ -10214,6 +10303,14 @@ ENGINE_SKUS.jf={sku:'trainmasters.engine.jf',added:'2026-11-28'};   /* on sale 2
 ENGINE_SKUS.sa25={sku:'trainmasters.engine.sa25',added:'2026-11-28'};   /* on sale 2026-11-28 (Amazon item Approved, Play product active; New for 14 days) */   /* Class 25 Condenser 4-8-4 (28 Nov 2026, pack Around the world II): soon until its store items exist */
 ENGINE_SKUS.vics={sku:'trainmasters.engine.vics',added:'2026-11-28'};   /* on sale 2026-11-28 (Amazon item Approved, Play product active; New for 14 days) */   /* Victorian S Class 4-6-2 (28 Nov 2026, pack Around the world II): soon until its store items exist */
 ENGINE_SKUS.nzja={sku:'trainmasters.engine.nzja',added:'2026-11-28'};   /* on sale 2026-11-28 (Amazon item Approved, Play product active; New for 14 days) */   /* Ja 4-8-2 (28 Nov 2026, pack Around the world II): soon until its store items exist */
+ENGINE_SKUS.fmtm={sku:'trainmasters.engine.fmtm',added:'2026-11-30'};   /* on sale 2026-11-30 (Amazon item Approved, Play product active; New for 14 days) */   /* Train Master H-24-66 (28 Nov 2026, pack American freight today): soon until its store items exist */
+ENGINE_SKUS.sd402={sku:'trainmasters.engine.sd402',added:'2026-11-30'};   /* on sale 2026-11-30 (Amazon item Approved, Play product active; New for 14 days) */   /* EMD SD40-2 (28 Nov 2026, pack American freight today): soon until its store items exist */
+ENGINE_SKUS.gp382={sku:'trainmasters.engine.gp382',added:'2026-11-30'};   /* on sale 2026-11-30 (Amazon item Approved, Play product active; New for 14 days) */   /* EMD GP38-2 (28 Nov 2026, pack American freight today): soon until its store items exist */
+ENGINE_SKUS.sd70={sku:'trainmasters.engine.sd70',added:'2026-11-30'};   /* on sale 2026-11-30 (Amazon item Approved, Play product active; New for 14 days) */   /* EMD SD70 (28 Nov 2026, pack American freight today): soon until its store items exist */
+ENGINE_SKUS.dash9={sku:'trainmasters.engine.dash9',added:'2026-11-30'};   /* on sale 2026-11-30 (Amazon item Approved, Play product active; New for 14 days) */   /* GE Dash 9 (28 Nov 2026, pack American freight today): soon until its store items exist */
+ENGINE_SKUS.es44={sku:'trainmasters.engine.es44',added:'2026-11-30'};   /* on sale 2026-11-30 (Amazon item Approved, Play product active; New for 14 days) */   /* GE ES44 Evolution (28 Nov 2026, pack American freight today): soon until its store items exist */
+ENGINE_SKUS.u25b={sku:'trainmasters.engine.u25b',added:'2026-11-30'};   /* on sale 2026-11-30 (Amazon item Approved, Play product active; New for 14 days) */   /* GE U25B (28 Nov 2026, pack American freight today): soon until its store items exist */
+ENGINE_SKUS.sw1500={sku:'trainmasters.engine.sw1500',added:'2026-11-30'};   /* on sale 2026-11-30 (Amazon item Approved, Play product active; New for 14 days) */   /* EMD SW1500 (28 Nov 2026, pack American freight today): soon until its store items exist */
 ENGINE_SKUS.c800={sku:'trainmasters.engine.c800'};   /* Class 800 (24 Nov 2026): soon until its store item exists */
 ENGINE_SKUS.saint={sku:'trainmasters.engine.saint'};   /* GWR Saint (24 Nov 2026): soon until its store item exists */
 ENGINE_SKUS.k4={sku:'trainmasters.engine.k4'};   /* American K4 Pacific (24 Nov 2026): soon until its store item exists */
@@ -10310,6 +10407,10 @@ const ENGINE_PACKS=[
      New Zealand, built whole and released together; soon (hidden everywhere) until its store items and its engines' exist */
   {id:'world2',    name:'Around the world II',             blurb:'Nine engines from South Africa, Australia, India, China and New Zealand, from the streamlined Pacifics of Sydney and Melbourne to the Karoo’s great condenser',
     types:['sa15f','nsw38','wdm2','yp','sy','jf','sa25','vics','nzja'], added:'2026-11-28'},
+  /* American freight today (backlog E3 pack P12, 28 Nov 2026): eight North American freight diesels, built whole and
+     released together; soon (hidden everywhere) until its store items and its engines' exist */
+  {id:'usfreight', name:'American freight today',          blurb:'Eight American freight diesels, from the hammering Train Master of 1953 and the first U-boat to the wide-cab giants that haul today’s mile-long trains',
+    types:['fmtm','sd402','gp382','sd70','dash9','es44','u25b','sw1500'], added:'2026-11-30'},
 ];
 function packSku(p){ return 'trainmasters.pack.'+p.id; }
 function packById(id){ return ENGINE_PACKS.find(p=>p.id===id)||null; }
@@ -14120,6 +14221,35 @@ void main(){ gl_FragColor=texture2D(map,vUv);
     bx(wd?-0.17:-0.22,wd?0.17:0.22,0.115,0,0.075,0.32,BLK);
     if(wd){ const xs=[]; for(const c of [sp.bog,-sp.bog]) for(const a of sp.ax) xs.push(c+a); wh(xs,sp.rD,DK); } else wh([0.575,0.365,-0.365,-0.575],0.068,DK); }
   for(const id of ['gp7','gp9','rs3','wdm2']) HERO_FAR[id]=K=>heroFarUSHood(K,id);
+  /* American freight today far away (28 Nov 2026): the deck and its frame line, the long hood (with its flared radiator
+     section and grilles), the cab and its windows, the short hood or the full-width nose, the band, blister or brake box,
+     stacks, handrails, headlights, pilots, the fuel tank and the bogies' wheels; the shapes in US_FREIGHT */
+  function heroFarUSFreight(K,k){ const {bx,cx,up,wh,C,body,L}=K, Q=US_FREIGHT[k], sp=HERO_SPEC[k], DK=C('#2b2b2b'), BLK=C('#141414'), WIN=C('#2a3a48'), LN=C(L.lining||'#e8e4d6'), RAIL=C(L.rail||'#d9b23a'), ROOF=C(L.roof||L.body), EN=C(L.ends||L.body), LENS=C('#fff3c4'), GRL=C('#26282a');
+    const XE=Q.XE||0.775, LH=Q.LH, CB=Q.CB, SH=Q.SH, WL=Q.WL||0.142, HT=Q.HT||0.505, HS=Q.HS||0.475, CT=Q.CT||0.578, F=Q.flare, x0=F?LH[0]+F.len:LH[0], n1=Q.noseH||0.405, wd=!!Q.wide;
+    bx(-XE,XE,0.194,0,0.012,0.42,DK); bx(-XE,XE,0.172,0,0.044,0.414,body); bx(-XE,XE,0.172,0,0.012,0.42,LN);
+    bx(x0,LH[1],(0.2+HT)/2,0,HT-0.2,2*WL,body);
+    if(F){ bx(LH[0],x0,(0.2+F.y0)/2,0,F.y0-0.2,2*WL+0.008,body); bx(LH[0],x0,(F.y0+F.top)/2,0,F.top-F.y0,2*F.w,body); }
+    if(wd){ bx(SH[0],SH[1],(0.2+n1)/2,0,n1-0.2,0.392,EN); bx(SH[0],SH[1]-0.06,n1+0.025,0,0.05,0.37,body); }
+    else if(SH) bx(SH[0],SH[1],(0.2+HS)/2,0,HS-0.2,0.256,body);
+    bx(CB[0],CB[1],(0.2+CT)/2,0,CT-0.2,0.4,body); bx(CB[0]-0.015,CB[1]+0.015,CT+0.006,0,0.012,0.42,ROOF);
+    bx(CB[1],CB[1]+0.004,wd?0.525:0.522,0,0.085,wd?0.33:0.34,WIN); bx(CB[0]-0.004,CB[0],Q.bwy||0.54,0,0.058,0.34,WIN);
+    const ST=L.stripe?C(L.stripe):null;
+    for(const s of [-1,1]){ bx(CB[0]+0.02,CB[1]-0.02,0.5,s*0.201,0.08,0.004,WIN);
+      if(F) bx(LH[0]+0.015,x0-0.015,(F.y1+F.top)/2,s*(F.w+0.001),F.top-F.y1-0.02,0.004,GRL);
+      else if(Q.rad!=='sw') bx(LH[0]+0.02,LH[0]+(Q.rad==='ge'?0.36:Q.rad==='fm'?0.24:0.3),Q.rad==='fm'?0.37:HT-0.045,s*(WL+0.001),Q.rad==='fm'?0.24:0.055,0.004,GRL);
+      if(ST){ bx(Math.max(x0,Q.bandX||-9),LH[1],0.355,s*(WL+0.001),0.045,0.004,ST); bx(CB[0],CB[1],0.355,s*0.201,0.045,0.004,ST); if(wd) bx(SH[0],SH[1]-0.02,0.355,s*0.197,0.045,0.004,ST); else if(SH) bx(SH[0],SH[1],0.355,s*0.129,0.045,0.004,ST); }
+      bx(Math.max(LH[0]-0.01,-XE+0.012),CB[0],0.31,s*0.198,0.008,0.008,RAIL); if(SH&&!wd) bx(CB[1],SH[1],0.31,s*0.198,0.008,0.008,RAIL); }
+    for(const [x,r] of Q.stacks) up(x,HT,0,r,0.025,BLK);
+    if(Q.blister!=null) bx(Q.blister-0.1,Q.blister+0.1,HT+0.014,0,0.028,0.22,body);
+    if(Q.dbx) bx(Q.dbx[0],Q.dbx[1],HT+0.02,0,0.04,2*WL-0.04,body);
+    if(Q.rad==='sw') bx(LH[0]-0.004,LH[0],0.33,0,0.19,2*WL-0.05,GRL);
+    if(L.chev){ const CH=C(L.chev); bx(LH[0]-0.004,LH[0],0.3,0,0.06,2*WL-0.04,CH); if(wd) bx(SH[1],SH[1]+0.004,0.29,0,0.06,0.33,CH); else if(!SH) bx(CB[1],CB[1]+0.004,0.3,0,0.06,0.34,CH); }
+    cx(LH[0]-0.012,LH[0],(F?F.top:HT)-0.035,0,0.022,LENS,6);
+    { const xf=wd&&Q.head==='cab'?CB[1]:SH?SH[1]:CB[1], hf=wd?(Q.head==='cab'?CT-0.03:n1-0.03):SH?HS-0.035:CT-0.045; cx(xf,xf+0.012,hf,0,0.022,LENS,6); }
+    for(const m of [-1,1]) bx(m>0?XE:-XE-0.045,m>0?XE+0.045:-XE,0.13,0,0.06,0.2,DK);
+    if(Q.ft) bx(-Q.ft/2,Q.ft/2,0.115,0,0.075,0.32,BLK);
+    const ws=[]; for(const c of [sp.bog,-sp.bog]) for(const a of sp.ax) ws.push(c+a); wh(ws,sp.rD,DK); }
+  for(const id of Object.keys(US_FREIGHT)) HERO_FAR[id]=K=>heroFarUSFreight(K,id);
   /* pack Branch-line units far away (28 Nov 2026): the body with its lines and window band, the row of windows, the
      doors, the yellow front with its windscreen (and gangway door), the roof, the bogies; the Class 121 with a cab at
      both ends (small yellow panels, buffers), the others the gangway at the back. The Class 175 is heroFarDEMU's */
@@ -15497,6 +15627,25 @@ void main(){ gl_FragColor=texture2D(map,vUv);
     gp9:{rD:0.068, bog:0.47, wb:0.105, ax:[-0.105,0.105], wz:0.19, cars:2, build:(L,sp)=>heroUSHood(L,sp,'gp9'), pose:(t,CP,o)=>heroPoseBogies(t,CP,o),
       tris:e=>({engine:heroTris(e.eng), bogies:2*heroTris(e.bog), wheels:8*heroTris(e.drvR)})},
     rs3:{rD:0.068, bog:0.46, wb:0.11, ax:[-0.11,0.11], wz:0.19, cars:2, build:(L,sp)=>heroUSHood(L,sp,'rs3'), pose:(t,CP,o)=>heroPoseBogies(t,CP,o),
+      tris:e=>({engine:heroTris(e.eng), bogies:2*heroTris(e.bog), wheels:8*heroTris(e.drvR)})},
+    /* American freight today (28 Nov 2026): the road switchers on heroUSHood, in two carriage places on two six-wheeled
+       bogies (heroCoCo, 40" wheels, 13 ft wheelbases) or two four-wheeled ones; the SW1500 in one carriage place (cars 1,
+       as the Class 20) on two short four-wheeled bogies */
+    fmtm:{rD:0.068, bog:0.45, wb:0.18, ax:[-0.18,0,0.18], wz:0.19, cars:2, build:(L,sp)=>heroUSHood(L,sp,'fmtm'), pose:(t,CP,o)=>heroPoseBogies(t,CP,o),
+      tris:e=>({engine:heroTris(e.eng), bogies:2*heroTris(e.bog), wheels:12*heroTris(e.drvR)})},
+    sd402:{rD:0.068, bog:0.45, wb:0.18, ax:[-0.18,0,0.18], wz:0.19, cars:2, build:(L,sp)=>heroUSHood(L,sp,'sd402'), pose:(t,CP,o)=>heroPoseBogies(t,CP,o),
+      tris:e=>({engine:heroTris(e.eng), bogies:2*heroTris(e.bog), wheels:12*heroTris(e.drvR)})},
+    gp382:{rD:0.068, bog:0.47, wb:0.105, ax:[-0.105,0.105], wz:0.19, cars:2, build:(L,sp)=>heroUSHood(L,sp,'gp382'), pose:(t,CP,o)=>heroPoseBogies(t,CP,o),
+      tris:e=>({engine:heroTris(e.eng), bogies:2*heroTris(e.bog), wheels:8*heroTris(e.drvR)})},
+    sd70:{rD:0.068, bog:0.45, wb:0.18, ax:[-0.18,0,0.18], wz:0.19, cars:2, build:(L,sp)=>heroUSHood(L,sp,'sd70'), pose:(t,CP,o)=>heroPoseBogies(t,CP,o),
+      tris:e=>({engine:heroTris(e.eng), bogies:2*heroTris(e.bog), wheels:12*heroTris(e.drvR)})},
+    dash9:{rD:0.068, bog:0.45, wb:0.18, ax:[-0.18,0,0.18], wz:0.19, cars:2, build:(L,sp)=>heroUSHood(L,sp,'dash9'), pose:(t,CP,o)=>heroPoseBogies(t,CP,o),
+      tris:e=>({engine:heroTris(e.eng), bogies:2*heroTris(e.bog), wheels:12*heroTris(e.drvR)})},
+    es44:{rD:0.068, bog:0.45, wb:0.18, ax:[-0.18,0,0.18], wz:0.19, cars:2, build:(L,sp)=>heroUSHood(L,sp,'es44'), pose:(t,CP,o)=>heroPoseBogies(t,CP,o),
+      tris:e=>({engine:heroTris(e.eng), bogies:2*heroTris(e.bog), wheels:12*heroTris(e.drvR)})},
+    u25b:{rD:0.068, bog:0.47, wb:0.11, ax:[-0.11,0.11], wz:0.19, cars:2, build:(L,sp)=>heroUSHood(L,sp,'u25b'), pose:(t,CP,o)=>heroPoseBogies(t,CP,o),
+      tris:e=>({engine:heroTris(e.eng), bogies:2*heroTris(e.bog), wheels:8*heroTris(e.drvR)})},
+    sw1500:{rD:0.064, bog:0.195, wb:0.085, ax:[-0.085,0.085], wz:0.19, cars:1, build:(L,sp)=>heroUSHood(L,sp,'sw1500'), pose:(t,CP,o)=>heroPoseBogies(t,CP,o),
       tris:e=>({engine:heroTris(e.eng), bogies:2*heroTris(e.bog), wheels:8*heroTris(e.drvR)})},
     /* pack Branch-line units (28 Nov 2026): each driving car in two carriage places on two four-wheeled bogies, 0.84 m
        wheels; the Class 121 with a cab at both ends; the Class 175 heroDEMU's, set as the Class 180 */
@@ -26224,36 +26373,55 @@ void main(){ gl_FragColor=texture2D(map,vUv);
        gp9 (1954): fewer louvres, a dynamic brake blister with its fan on the middle of the long hood; black with yellow;
        rs3 (1950): the Alco: hoods with well rounded tops, the cab set a little further forward, tall radiator shutters
          down the sides at the far end, one fan, a single big exhaust stack, one headlight on each hood end; deep red with
-         a cream line. ---- */
+         a cream line;
+       and (28 Nov 2026, pack American freight today) the eight in US_FREIGHT (Q), each one's shape there: fmtm, sd402,
+       gp382, sd70, dash9, es44, u25b, sw1500: six-wheeled bogies (heroCoCo, from the spec's three axles), the wide safety
+       cab with its full-width nose, GE's flared radiator wings, the end-cab switcher in one carriage place, louvres, fans,
+       stacks, blisters and brake boxes where each one has them, a band along the sides (L.stripe), the noses' fronts
+       (L.ends), safety chevrons on the ends (L.chev), ditch lights. Without Q (gp7, gp9, rs3) it builds just as before. ---- */
   function heroUSHood(L,sp,k){
     const C=h=>new THREE.Color(h), BODY=C(L.body), LN=C(L.lining||'#e8e4d6'), RAIL=C(L.rail||'#d9b23a'), ROOF=C(L.roof||L.body),
       BLK=C('#141414'), DK=C('#232323'), UF=C('#1e1f1f'), STEEL=C('#b9bdc1'), WIN=C('#2a3a48'), RUB=C('#0c0c0c'), LENS=C('#fff3c4'), GRL=C('#26282a'), GREY=C('#8a9096'), HORN=C('#3a3a3a'),
       mix=(c,d,f)=>c.clone().lerp(d,f), SLAT=mix(BODY,GREY,0.3), SEAM=mix(mix(BODY,BLK,0.4),GREY,0.12), DECK=C('#2b2b2b'), NB=C('#e9e6dc');
     const G=new Geo(), {B,LZ,LX,LY,rod3,coneX,discX,discY}=heroKit(G), both=f=>{ f(1); f(-1); };
-    const wd=k==='wdm2', alco=k==='rs3'||wd, D=0.2, XE=0.775;   /* deck top, deck ends (wd: the WDM-2, an Alco design built in India, 28 Nov 2026) */
+    const Q=US_FREIGHT[k]||null, wd=k==='wdm2', alco=k==='rs3'||wd, D=0.2, XE=Q&&Q.XE||0.775;   /* deck top, deck ends (wd: the WDM-2, an Alco design built in India, 28 Nov 2026; Q: pack American freight today) */
     const slab=(a,b,c,d,t,col)=>{ const u=[b[0]-a[0],b[1]-a[1],b[2]-a[2]], v=[d[0]-a[0],d[1]-a[1],d[2]-a[2]], n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]], l=Math.hypot(n[0],n[1],n[2])||1, o=n.map(q=>q/l*t); G.hexa([a,b,c,d].map(p=>[p[0]-o[0],p[1]-o[1],p[2]-o[2]]).concat([a,b,c,d]),col); };
-    const LH=wd?[-0.735,0.33]:alco?[-0.735,0.27]:[-0.735,0.235], CB=wd?[0.33,0.53]:alco?[0.27,0.47]:[0.235,0.45], SH=wd?[0.53,0.735]:alco?[0.47,0.725]:[0.45,0.735];   /* long hood, cab, short hood (x from, to) */
-    const WL=0.142, WS=0.128, HT=0.505, HS=alco?0.462:0.475, CW=0.2, CT=0.578, R=alco?0.05:0.022;   /* half widths, tops */
+    const LH=Q?Q.LH:wd?[-0.735,0.33]:alco?[-0.735,0.27]:[-0.735,0.235], CB=Q?Q.CB:wd?[0.33,0.53]:alco?[0.27,0.47]:[0.235,0.45], SH=Q?Q.SH:wd?[0.53,0.735]:alco?[0.47,0.725]:[0.45,0.735];   /* long hood, cab, short hood (x from, to) */
+    const WL=Q&&Q.WL||0.142, WS=0.128, HT=Q&&Q.HT||0.505, HS=Q&&Q.HS||(alco?0.462:0.475), CW=0.2, CT=Q&&Q.CT||0.578, R=Q&&Q.R||(alco?0.05:0.022);   /* half widths, tops */
     const BAND=L.band?C(L.band):BODY, BA=0.35, BB=0.41, bcol=(x,y,z,p)=>wd&&p!=='top'&&y>BA&&y<BB?BAND:BODY;   /* the WDM-2's cream band along the hoods and the cab: rows of their shells at its edges */
     const brows=(rows,lo,hi)=>wd?rows.concat([[BA],[BB]].filter(([y])=>y>lo&&y<hi).map(([y])=>[y,rows[0][1],rows[0][2]])).sort((a,b)=>a[0]-b[0]):rows;
+    /* (Q) the flared radiator section from LH[0] to XR, the wide nose (half width NZ, height N1), the colours of the nose's
+       front, the chevrons and the band; the walkway handrails' runs; chev: safety chevrons (stripes in a ^) on an end */
+    const F=Q&&Q.flare, XR=F?LH[0]+F.len:LH[0], NZ=CW-0.004, N1=Q&&Q.noseH||0.405, ENDS=C(L.ends||L.body), CHEV=L.chev?C(L.chev):null, STR=L.stripe?C(L.stripe):null;
+    const qRails=Q?[[Math.max(LH[0]-0.01,-XE+0.012),CB[0]]].concat(SH&&!Q.wide?[[CB[1],SH[1]+0.01]]:[]):null;
+    const clipY=(P,y0)=>{ const o=[]; for(let i=0;i<P.length;i++){ const a=P[i], b=P[(i+1)%P.length], ia=a[1]>=y0, ib=b[1]>=y0; if(ia) o.push(a); if(ia!==ib){ const u=(y0-a[1])/(b[1]-a[1]); o.push([a[0]+(b[0]-a[0])*u,y0]); } } return o; };   /* (z, y) points above y0 */
+    const chev=(x,d,y0,y1,w)=>{ const t=0.02, m=0.6; for(let c=y1;c-t>y0;c-=2*t) both(s=>{ const P=clipY([[0,c],[0,c-t],[w,c-t-w*m],[w,c-w*m]],y0); for(let i=1;i<P.length-1;i++) G.tri([x,P[0][1],s*P[0][0]],[x,P[i][1],s*P[i][0]],[x,P[i+1][1],s*P[i+1][0]],CHEV,[d,0,0]); }); };
     /* the deck: its plate, the side sills (with the frame line), the end platforms */
     B(0,D-0.006,0,2*XE,0.012,0.42,DECK); both(s=>{ B(0,0.172,s*0.207,2*XE,0.044,0.008,BODY); LZ(0,0.172,s*0.2115,2*XE-0.02,0.012,s,LN); });
     B(0,0.155,0,2*XE-0.04,0.03,0.36,UF);
     /* the long hood and the short hood: straight sides, rounded top edges (the Alco's well rounded) */
     const hood=(x0,x1,w,h,yb)=>heroShell(G,brows([[yb,w,0.012],[h-R*0.9,w,0.012],[h-R*0.35,w-R*0.28,0.012],[h,w-R,0.012]],yb,h-R*0.9).map(([y,ww,r])=>({y,f:x1,b:x0,w:ww,r})),
       bcol,{nS:6,nC:2,zs:[1,0.5,0,-0.5,-1]});
-    hood(LH[0],LH[1]+0.01,WL,HT,D); hood(SH[0]-0.01,SH[1],WS,HS,D);   /* (their inner ends 1 cm inside the cab: no corner shared with it) */
+    if(!Q){ hood(LH[0],LH[1]+0.01,WL,HT,D); hood(SH[0]-0.01,SH[1],WS,HS,D); }   /* (their inner ends 1 cm inside the cab: no corner shared with it) */
+    else { hood(F?XR-0.01:LH[0],LH[1]+0.01,WL,HT,D); if(SH&&!Q.wide) hood(SH[0]-0.01,SH[1],WS,HS,D);
+      /* GE's radiator section at the far end, its sides flaring out above the walkways (a hair wider than the hood below,
+         which ends inside it) */
+      if(F) heroShell(G,[[D,WL+0.004],[F.y0,WL+0.004],[F.y1,F.w],[F.top-0.012,F.w],[F.top,F.w-0.012]].map(([y,w])=>({y,f:XR,b:LH[0],w,r:0.012})),()=>BODY,{nS:4,nC:2,zs:[1,0.5,0,-0.5,-1]});
+      /* the safety cab's full-width nose: upright to N1, then sloping back to its top */
+      if(Q.wide) heroShell(G,[[D,SH[1],NZ,0.02],[N1,SH[1],NZ,0.02],[N1+0.03,SH[1]-0.035,NZ-0.006,0.025],[N1+0.05,SH[1]-0.09,NZ-0.012,0.03]].map(([y,f,w,r])=>({y,f,b:SH[0]-0.01,w,r})),
+        (x,y,z,p)=>(p==='f'||p==='cf')&&y<N1?ENDS:BODY,{nS:4,nC:2,zs:[1,0.5,0,-0.5,-1]}); }
     /* the cab: square, its roof overhanging a little all round; windows front, back and sides */
     heroShell(G,brows([[D,CW,0.01],[CT-0.01,CW,0.01],[CT,CW,0.01]],D,CT-0.01).map(([y,w,r])=>({y,f:CB[1],b:CB[0],w,r})),bcol,{nS:3,nC:2,zs:[1,0.5,0,-0.5,-1]});
     B((CB[0]+CB[1])/2,CT+0.006,0,CB[1]-CB[0]+0.03,0.012,2*CW+0.02,ROOF); B((CB[0]+CB[1])/2,CT+0.016,0,CB[1]-CB[0]-0.02,0.008,2*CW-0.06,ROOF);
     both(s=>{ /* front and back windows over the hoods, side windows (one sliding, its frame), the cab doors' grab irons */
-      for(const [x,d,y,h] of [[CB[1],1,0.522,0.085],[CB[0],-1,0.54,0.058]]){ LX(x+d*0.0015,y,s*0.12,0.1,h,d,RUB); LX(x+d*0.0025,y+0.002,s*0.12,0.088,h-0.013,d,WIN); }
+      const wq=!!(Q&&Q.wide);   /* (the safety cab: two big windscreens) */
+      for(const [x,d,y,h] of [[CB[1],1,wq?0.525:0.522,0.085],[CB[0],-1,Q&&Q.bwy||0.54,0.058]]){ const zc=wq&&d>0?0.1:0.12, a=wq&&d>0?0.15:0.1, b=wq&&d>0?0.138:0.088; LX(x+d*0.0015,y,s*zc,a,h,d,RUB); LX(x+d*0.0025,y+0.002,s*zc,b,h-0.013,d,WIN); }
       const z=s*(CW+0.0012), z2=s*(CW+0.0024), cm=(CB[0]+CB[1])/2;
       LZ(cm+0.045,0.5,z,0.075,0.08,s,RUB); LZ(cm+0.045,0.502,z2,0.066,0.07,s,WIN); LZ(cm-0.045,0.5,z,0.075,0.08,s,RUB); LZ(cm-0.045,0.502,z2,0.066,0.07,s,WIN); LZ(cm,0.5,z2,0.004,0.08,s,RUB);
       LZ(cm,0.448,z,CB[1]-CB[0]-0.02,0.003,s,SEAM); });
     /* the long hood's sides: door seams, louvres (the GP7 on every door, the GP9 on a few), the radiator grilles at the far
        end (the RS-3: tall shutters); the short hood's doors */
-    both(s=>{ const z=s*(WL+0.0012), z2=s*(WL+0.0024), n=8, dx=(LH[1]-LH[0]-0.02)/n;
+    if(!Q) both(s=>{ const z=s*(WL+0.0012), z2=s*(WL+0.0024), n=8, dx=(LH[1]-LH[0]-0.02)/n;
       for(let i=0;i<=n;i++) LZ(LH[0]+0.01+i*dx,0.34,z,0.0025,0.26,s,SEAM);
       for(let i=0;i<n;i++){ const x=LH[0]+0.01+(i+0.5)*dx; if(i<2) continue; if(k==='gp9'&&!(i===2||i===5||i===n-1)) continue;
         LZ(x,0.44,z,dx*0.7,0.05,s,GRL); for(let q=0;q<4;q++) LZ(x,0.423+q*0.0115,z2,dx*0.66,0.004,s,SLAT); }
@@ -26261,35 +26429,71 @@ void main(){ gl_FragColor=texture2D(map,vUv);
       else { LZ(LH[0]+0.11,0.465,z,0.17,0.05,s,GRL); for(let q=0;q<4;q++) LZ(LH[0]+0.11,0.448+q*0.0115,z2,0.164,0.004,s,SLAT); }   /* the radiator grilles high up */
       for(const x of [SH[0]+0.07,SH[0]+0.17]) LZ(x,0.33,s*(WS+0.0012),0.0025,0.22,s,SEAM);
       LZ((SH[0]+SH[1])/2,0.42,s*(WS+0.0024),0.1,0.03,s,GRL); });
+    /* (Q) the long hood's sides: door seams (none over the radiator grilles), louvres on some doors, the radiator grilles
+       of each kind; the short hood's or the nose's doors; the band along the hoods, the cab and the nose */
+    if(Q) both(s=>{ const z=s*(WL+0.0012), z2=s*(WL+0.0024), n=Q.doors, dx=(LH[1]-XR-0.02)/n, rl=Q.fans.length>2?0.36:0.26;
+      const rx=Q.rad==='fm'?LH[0]+0.245:Q.rad==='emd2'?LH[0]+0.02+rl:Q.rad==='ge'?LH[0]+0.365:XR;   /* (the grilles' end: no seam laid over them) */
+      for(let i=0;i<=n;i++){ const x=XR+0.01+i*dx; if(x>rx) LZ(x,0.34,z,0.0025,0.26,s,SEAM); }
+      for(const i of Q.louv){ const x=XR+0.01+(i+0.5)*dx; LZ(x,0.44,z,dx*0.7,0.05,s,GRL); for(let q=0;q<4;q++) LZ(x,0.423+q*0.0115,z2,dx*0.66,0.004,s,SLAT); }
+      if(Q.rad==='fm'){ LZ(LH[0]+0.13,0.37,z,0.22,0.24,s,GRL); for(let q=0;q<17;q++) LZ(LH[0]+0.13+(q-8)*0.012,0.37,z2,0.004,0.23,s,SLAT); }   /* the Train Master's tall radiator shutters */
+      if(Q.rad==='emd2'){ const xc=LH[0]+0.015+rl/2; LZ(xc,HT-0.045,z,rl,0.06,s,GRL); for(let q=0;q<5;q++) LZ(xc,HT-0.07+q*0.0115,z2,rl-0.006,0.004,s,SLAT); }   /* EMD's radiator grilles high along the far end */
+      if(Q.rad==='ge'){ LZ(LH[0]+0.19,HT-0.04,z,0.34,0.055,s,GRL); for(let q=0;q<29;q++) LZ(LH[0]+0.03+q*0.0115,HT-0.04,z2,0.004,0.05,s,SLAT); }   /* the U-boat's long radiator intake */
+      if(F){ const xc=(LH[0]+XR)/2, l=F.len-0.03, yc=(F.y1+F.top-0.012)/2, h=F.top-0.012-F.y1-0.012; LZ(xc,yc,s*(F.w+0.0012),l,h,s,GRL); for(let q=0;q<Math.floor(l/0.0115);q++) LZ(LH[0]+0.021+q*0.0115,yc,s*(F.w+0.0024),0.004,h-0.006,s,SLAT); }   /* the grilles on the radiator wings */
+      if(SH&&!Q.wide) for(const x of [SH[0]+0.07,SH[0]+0.17]) LZ(x,0.33,s*(WS+0.0012),0.0025,0.22,s,SEAM);
+      if(Q.wide) for(const x of [SH[0]+0.05,SH[0]+0.15]) LZ(x,0.3,s*(NZ+0.0012),0.0025,0.17,s,SEAM);
+      if(STR){ const y=0.355, h=0.045, b0=Math.max(XR+0.012,Q.bandX||-9); LZ((b0+LH[1])/2,y,s*(WL+0.0018),LH[1]-b0,h,s,STR);   /* (above the handrails) */
+        LZ((CB[0]+CB[1])/2,y,s*(CW+0.0018),CB[1]-CB[0]-0.02,h,s,STR);
+        if(Q.wide) LZ((SH[0]+SH[1])/2-0.01,y,s*(NZ+0.0018),SH[1]-SH[0]-0.04,h,s,STR); else if(SH) LZ((SH[0]+SH[1])/2,y,s*(WS+0.0018),SH[1]-SH[0]-0.02,h,s,STR); } });
     /* the long hood's top: the radiator fans at the far end (the Alco one big one), the exhaust stacks, the GP9's dynamic
        brake blister with its fan, lifting rings */
     const yt=HT+0.001, fan=(x,r)=>{ discY(x,yt+0.002,0,r,r+0.007,RUB,12); discY(x,yt+0.0025,0,0,r,GRL,12); for(const a of [0,Math.PI/2]) LY(x,yt+0.003,0,Math.abs(Math.cos(a))*2*r+0.004,Math.abs(Math.sin(a))*2*r+0.004,STEEL); };
-    if(alco) fan(LH[0]+0.11,0.06); else { fan(LH[0]+0.07,0.05); fan(LH[0]+0.19,0.05); }
-    for(const x of alco?[-0.3]:[-0.12,-0.2]) { G.cyl(x,yt+0.01,0,alco?0.028:0.018,0.024,'y',DK,8); discY(x,yt+0.0225,0,0,alco?0.022:0.013,BLK,8); }
+    const fanY=(x,r,y)=>{ discY(x,y+0.002,0,r,r+0.007,RUB,12); discY(x,y+0.0025,0,0,r,GRL,12); for(const a of [0,Math.PI/2]) LY(x,y+0.003,0,Math.abs(Math.cos(a))*2*r+0.004,Math.abs(Math.sin(a))*2*r+0.004,STEEL); };   /* (Q: on the hood or on the radiator section) */
+    if(Q) for(const [x,r] of Q.fans) fanY(x,r,F&&x<XR?F.top+0.001:yt); else if(alco) fan(LH[0]+0.11,0.06); else { fan(LH[0]+0.07,0.05); fan(LH[0]+0.19,0.05); }
+    if(Q) for(const [x,r] of Q.stacks){ G.cyl(x,yt+0.01,0,r,0.024,'y',DK,8); discY(x,yt+0.0225,0,0,r*0.75,BLK,8); }
+    if(Q&&Q.blister!=null){ const x=Q.blister; B(x,yt+0.014,0,0.2,0.028,0.22,BODY); LY(x,yt+0.0285,0,0.18,0.2,mix(BODY,GREY,0.15)); discY(x,yt+0.029,0,0.045,0.052,RUB,10); discY(x,yt+0.0295,0,0,0.045,GRL,10);
+      both(s=>{ LZ(x,yt+0.014,s*0.1112,0.18,0.02,s,GRL); }); }   /* the dynamic brake blister with its fan */
+    if(Q&&Q.dbx){ const [a,e]=Q.dbx, xc=(a+e)/2, w=WL-0.02; B(xc,yt+0.02,0,e-a,0.04,2*w,BODY); LY(xc,yt+0.0405,0,e-a-0.02,2*w-0.03,mix(BODY,GREY,0.15));
+      both(s=>{ LZ(xc,yt+0.02,s*(w+0.0012),e-a-0.02,0.028,s,GRL); for(let q=0;q<Math.floor((e-a-0.03)/0.0115);q++) LZ(a+0.016+q*0.0115,yt+0.02,s*(w+0.0024),0.004,0.026,s,SLAT); }); }   /* GE's dynamic brake box behind the cab */
+    if(!Q) for(const x of alco?[-0.3]:[-0.12,-0.2]) { G.cyl(x,yt+0.01,0,alco?0.028:0.018,0.024,'y',DK,8); discY(x,yt+0.0225,0,0,alco?0.022:0.013,BLK,8); }
     if(k==='gp9'){ B(-0.42,yt+0.014,0,0.2,0.028,0.22,BODY); LY(-0.42,yt+0.0285,0,0.18,0.2,mix(BODY,GREY,0.15)); discY(-0.42,yt+0.029,0,0.045,0.052,RUB,10); discY(-0.42,yt+0.0295,0,0,0.045,GRL,10);
       both(s=>{ LZ(-0.42,yt+0.014,s*0.1112,0.18,0.02,s,GRL); }); }
     /* the hood ends: headlights (GP: two in one housing, the Alco one) with number boards either side, the bell, the horn
        on the cab roof */
-    for(const [x,d,h] of [[SH[1],1,HS],[LH[0],-1,HT]]){
+    if(!Q) for(const [x,d,h] of [[SH[1],1,HS],[LH[0],-1,HT]]){
       if(alco){ G.cyl(x+d*0.008,h-0.06,0,0.026,0.016,'x',DK,10); discX(x+d*0.0165,h-0.06,0,0.02,d,LENS,10); }
       else { B(x+d*0.008,h-0.035,0,0.016,0.04,0.075,DK); for(const z of [-0.018,0.018]) discX(x+d*0.0165,h-0.035,z,0.014,d,LENS,10);
         both(s=>{ B(x+d*0.006,h-0.035,s*0.075,0.012,0.03,0.05,DK); LX(x+d*0.0125,h-0.035,s*0.075,0.04,0.02,d,NB); }); }
       if(k==='gp9') for(const s of [-1,1]) LX(x+d*0.0013,0.31,s*0.06,0.035,0.11,d,LN);   /* yellow stripes on the ends */
     }
-    if(!wd) G.cyl(SH[1]-0.04,HS+0.016,0.06,0.016,0.03,'y',C('#b89a3a'),8);   /* the bell (none on the WDM-2) */
+    /* (Q) the ends: twin headlights (number boards beside them on the hood ends), the switcher's radiator grille on the
+       front of its hood, safety chevrons, the wide nose's door and headlights (the SD70's on the cab front), number boards
+       on the safety cab's front, ditch lights low on the front */
+    if(Q){ const lamp2=(x,d,h,nb)=>{ B(x+d*0.008,h,0,0.016,0.04,0.075,DK); for(const z of [-0.018,0.018]) discX(x+d*0.0165,h,z,0.014,d,LENS,10); if(nb) both(s=>{ B(x+d*0.006,h,s*0.075,0.012,0.03,0.05,DK); LX(x+d*0.0125,h,s*0.075,0.04,0.02,d,NB); }); };
+      const hr=F?F.top:HT; lamp2(LH[0],-1,hr-0.035,true);
+      if(Q.rad==='sw'){ LX(LH[0]-0.0015,0.33,0,2*WL-0.05,0.19,-1,GRL); for(let q=0;q<12;q++) LX(LH[0]-0.0025,0.25+q*0.0145,0,2*WL-0.06,0.005,-1,SLAT); }
+      else if(CHEV) chev(LH[0]-0.0015,-1,D+0.012,hr-0.08,WL-0.014);
+      if(Q.wide){ const xf=SH[1]; if(CHEV) chev(xf+0.0015,1,D+0.012,N1-0.06,NZ-0.024); else LX(xf+0.0015,0.3,0,0.075,0.17,1,mix(ENDS,BLK,0.3));
+        if(Q.head==='cab') lamp2(CB[1],1,CT-0.03,false); else lamp2(xf,1,N1-0.03,false);
+        both(s=>{ B(CB[1]+0.006,CT-0.03,s*0.15,0.012,0.028,0.06,DK); LX(CB[1]+0.0125,CT-0.03,s*0.15,0.05,0.02,1,NB); });
+        both(s=>{ G.cyl(XE+0.014,0.165,s*0.15,0.012,0.012,'x',DK,8); discX(XE+0.0205,0.165,s*0.15,0.01,1,LENS,8); }); }
+      else if(SH){ lamp2(SH[1],1,HS-0.035,true); G.cyl(SH[1]-0.04,HS+0.016,0.06,0.016,0.03,'y',C('#b89a3a'),8); }
+      else { lamp2(CB[1],1,CT-0.045,false); if(CHEV) chev(CB[1]+0.0015,1,D+0.012,0.44,CW-0.02); } }
+    else if(!wd) G.cyl(SH[1]-0.04,HS+0.016,0.06,0.016,0.03,'y',C('#b89a3a'),8);   /* the bell (none on the WDM-2) */
     G.cyl((CB[0]+CB[1])/2,CT+0.022,0,0.01,0.014,'y',DK,6); for(const [dz,l] of [[-0.03,0.05],[0,0.07],[0.03,0.04]]) coneX((CB[0]+CB[1])/2+l,(CB[0]+CB[1])/2,CT+0.034,dz,0.011,0.005,HORN,6);
     /* handrails along the walkways on stanchions, across the ends; the steps and the pilot at each corner */
     both(s=>{ const z=s*0.198;
-      for(const [x0,x1] of [[LH[0]-0.01,CB[0]],[CB[1],SH[1]+0.01]]){ rod3([x0,0.31,z],[x1,0.31,z],0.006,RAIL); for(let x=x0;x<=x1+1e-4;x+=(x1-x0)/Math.max(1,Math.round((x1-x0)/0.12))) B(x,0.255,z,0.006,0.11,0.006,RAIL); } });
+      for(const [x0,x1] of qRails||[[LH[0]-0.01,CB[0]],[CB[1],SH[1]+0.01]]){ rod3([x0,0.31,z],[x1,0.31,z],0.006,RAIL); for(let x=x0;x<=x1+1e-4;x+=(x1-x0)/Math.max(1,Math.round((x1-x0)/0.12))) B(x,0.255,z,0.006,0.11,0.006,RAIL); } });
     both(m=>{ const X=x=>m*x;
       rod3([X(XE-0.01),0.31,-0.198],[X(XE-0.01),0.31,0.198],0.006,RAIL); for(const z of [-0.198,-0.07,0.07,0.198]) B(X(XE-0.01),0.255,z,0.006,0.11,0.006,RAIL);
-      both(s=>{ for(let q=0;q<3;q++) B(X(XE-0.045),0.155-q*0.04,s*0.17,0.06,0.006,0.06,DK); B(X(XE-0.045),0.11,s*0.2,0.06,0.1,0.004,DK); });
+      const SX=Q&&Q.stepX||XE-0.045, SW=Q&&Q.stepX?0.04:0.06;   /* (the SW1500's steps narrower, clear of its wheels) */
+      both(s=>{ for(let q=0;q<3;q++) B(X(SX),0.155-q*0.04,s*0.17,SW,0.006,0.06,DK); B(X(SX),0.11,s*0.2,SW,0.1,0.004,DK); });
       B(X(XE+0.004),0.16,0,0.012,0.05,0.42,BODY); LX(X(XE+0.0105),0.16,0,0.4,0.012,m,LN);   /* end sill with the frame line */
       both(s=>slab([X(XE+0.005),0.135,0],[X(XE+0.005),0.135,s*0.11],[X(XE+0.04),0.05,s*0.1],[X(XE+0.04),0.05,0],0.006,DK));   /* the pilot */
       B(X(XE+0.03),0.13,0,0.05,0.035,0.04,DK); B(X(XE+0.06),0.13,0,0.024,0.05,0.05,BLK); both(s=>rod3([X(XE+0.02),0.1,s*0.07],[X(XE+0.04),0.06,s*0.08],0.01,BLK)); });
     /* the fuel tank and air reservoirs between the bogies */
-    const ft=wd?0.32:0.44;   /* (shorter between the WDM-2's six-wheeled bogies) */
-    B(0,0.115,0,ft,0.075,0.32,BLK); both(s=>{ for(const x of wd?[-0.1,0,0.1]:[-0.15,0,0.15]) LZ(x,0.115,s*0.1602,0.008,0.075,s,UF); G.cyl(0,0.148,s*0.14,0.016,wd?0.34:0.5,'x',UF,8); });
+    if(!Q){ const ft=wd?0.32:0.44;   /* (shorter between the WDM-2's six-wheeled bogies) */
+      B(0,0.115,0,ft,0.075,0.32,BLK); both(s=>{ for(const x of wd?[-0.1,0,0.1]:[-0.15,0,0.15]) LZ(x,0.115,s*0.1602,0.008,0.075,s,UF); G.cyl(0,0.148,s*0.14,0.016,wd?0.34:0.5,'x',UF,8); }); }
+    else if(Q.ft){ const f=Q.ft; B(0,0.115,0,f,0.075,0.32,BLK); both(s=>{ for(const x of [-f/3,0,f/3]) LZ(x,0.115,s*0.1602,0.008,0.075,s,UF); G.cyl(0,0.148,s*0.14,0.016,f+0.02,'x',UF,8); }); }   /* (shorter between six-wheeled bogies; none under the switcher) */
     return {eng:G, ...(sp.ax.length===3?heroCoCo(sp):heroBoBo(sp))};
   }
   /* ---- Stainless streamliner (1934; 28 Nov 2026, pack American diesel classics, sold on its own as
@@ -28125,6 +28329,14 @@ const SHED_HISTORY={
   sa25:'Between 1953 and 1955 ninety of these big engines were built in Britain and Germany for the line across the Karoo, where water was scarce and often salty. Their huge tenders turned the used steam back into water through radiators cooled by big fans, so one fill lasted hundreds of miles. They were noisy and complicated, and from the 1970s most were rebuilt as ordinary engines, but in their day they were a wonder of the railway world.',
   vics:'Victoria built four of these big three-cylinder Pacifics in 1928 to haul its heaviest expresses. In 1937 they were dressed in streamlined casings and painted blue and gold to haul a new fast train from Melbourne to the New South Wales border, a train famous all over Australia for its speed and comfort. They worked the line until diesels came in the early 1950s.',
   nzja:'Built from 1946, first in New Zealand’s own workshops in Dunedin and later in Scotland, the Ja class hauled expresses and goods trains along the South Island’s long main lines. They were among the last steam engines New Zealand ever built, and among the best loved: the last ones worked until 1971, and several are kept and still steam on special trips.',
+  fmtm:'Fairbanks-Morse built engines for ships and submarines before it built railway engines, and in 1953 it brought out the Train Master, at 2,400 horsepower the strongest single diesel on American rails. Inside, its opposed-piston engine had two pistons in every cylinder, driving towards each other, which gave it a hard, hammering sound all its own. Railroads used them on heavy goods trains and busy commuter lines, but only about a hundred and twenty-seven were built, and sadly none survive today.',
+  sd402:'When it arrived in 1972 the SD40-2 was built to be tough and easy to mend, with better wiring and electrics than the engines before it, and railroads loved it. Nearly four thousand were made for America, Canada, Mexico and beyond, and for thirty years they hauled coal, grain and goods trains right across the continent, often four or five coupled together. Many are still at work today, more than fifty years on.',
+  gp382:'The GP38-2 was built from 1972 for the everyday work of the railroads: local goods trains, shunting in the yards and short runs from town to town. With no turbocharger on its engine it was simple and cheap to look after, and more than two thousand were built. They were so dependable that a great many still potter about today, taking a few wagons out to farms and factories.',
+  sd70:'From 1993 EMD built the SD70 family with new, steadier six-wheeled bogies and a stronger engine, and most of them wore the wide "safety cab": a full-width nose to protect the crew, and a roomy, quieter cab for long days at work. Thousands of the family were built for long-distance goods trains across North America, and they still lead heavy trains of containers, coal and grain every day.',
+  dash9:'In the 1990s General Electric became America\'s biggest builder of diesels, and the Dash 9 of 1993 helped take it there. More than three thousand were built, hauling heavy goods trains across America and Canada and as far away as Brazil. Its flared radiators at the back make it easy to spot, and its deep, uneven engine beat makes it easy to hear.',
+  es44:'GE\'s Evolution engines of the 2000s did the work of the old sixteen-cylinder diesels with only twelve cylinders, burning less fuel and making far less smoke. Thousands have been built since 2003, and today they are one of the commonest sights on American railroads, often three or four together at the head of a train of containers more than a mile long.',
+  u25b:'General Electric had long made the electrical parts for other builders\' engines, and in 1959 it built a whole road diesel of its own. The U25B, nicknamed the "U-boat", was more powerful than anything its rivals sold, with a pressurised engine room that kept out the dust, and railroads bought nearly five hundred. It was the start of GE\'s rise to become America\'s leading diesel builder.',
+  sw1500:'Every American railroad needs engines to sort wagons in its yards and fetch them from factories, and from 1966 the SW1500 was one of the favourites. About eight hundred were built, with the cab at one end so the crew could see the couplings, and they were so tough and simple that many still shunt in yards, ports and steelworks today.',
   c800:'Built from 2014, many of them in a new factory in the north-east of England to a Japanese design, these trains took over the fast services from London to the West Country, Wales, Yorkshire and Scotland from 2017. Each one can run from the overhead wires or, where there are none, from diesel engines under its floors, changing over on the move. Hundreds of their cars now run on Britain\'s main lines.',
   saint:'In 1902 the Great Western built a bold new express engine with two big outside cylinders, a tapered boiler and long-travel valves, ideas gathered from America and France. Over seventy followed, many named after saints, ladies of legend and the heroes of famous novels. They ran the fastest expresses to the West Country and South Wales, and in 1924 one was rebuilt with smaller wheels to become the very first Hall.',
   nohab:'In 1954 a Swedish engine works began building diesels under licence from America, with the same rounded "bulldog" nose as the famous streamliners but on six-wheeled bogies for lighter European track. Denmark, Norway, Belgium, Luxembourg and Hungary bought them too. They were so well built that many ran for fifty years, and they are still loved across Scandinavia.',
