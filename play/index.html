@@ -1801,6 +1801,11 @@ const WHISTLES={
   es44:{horn:true,notes:[53,56,60,63,65],step:0,len:1.5,lp:1500,vol:0.17},   /* ES44 (28 Nov 2026): today's five-chime horn, bright and clear */
   u25b:{horn:true,notes:[50,54,57],step:0,len:1.1,lp:1250,vol:0.16},   /* U25B (28 Nov 2026): an early three-chime horn, low and mellow */
   sw1500:{horn:true,notes:[56,60,63],step:0,len:0.75,lp:1600,vol:0.15},   /* SW1500 (28 Nov 2026): a short, bright three-chime toot for the yard */
+  c395:{horn:true,notes:[79,74],step:0.3,len:0.34,lp:2500,vol:0.13},   /* Class 395 (30 Nov 2026, pack Electric & tube trains): a clean modern high-low two-tone, a shade below the Class 800's */
+  c455:{horn:true,notes:[73,68],step:0.32,len:0.3,lp:1900,vol:0.13},   /* Class 455 (30 Nov 2026, pack Electric & tube trains): a short suburban two-tone */
+  cep:{horn:true,notes:[71,66],step:0.36,len:0.36,lp:1700,vol:0.13},   /* 4-CEP (30 Nov 2026, pack Electric & tube trains): the Southern's older, mellower two-tone */
+  c483:{horn:true,notes:[81],step:0,len:0.5,lp:2600,vol:0.12},   /* Class 483 (30 Nov 2026, pack Electric & tube trains): a tube train's single shrill toot */
+  tube38:{horn:true,notes:[83],step:0,len:0.42,lp:2800,vol:0.12},   /* 1938 tube train (30 Nov 2026, pack Electric & tube trains): a shorter, higher toot for the tunnels */
   ge66:{horn:true,wave:'square',notes:[65,60],step:0.42,len:0.48},   /* Ge 6/6 I little crocodile (28 Nov 2026, pack France & the Alps): a Swiss two-tone like the big Crocodile's, a shade higher and quicker */
   r141:{notes:[63,67,70],mix:[1,0.78,0.55],len:1.25,att:0.12},   /* 141R (28 Nov 2026): a soft, mellow French chime, rounder and lower than the 241P's */
   p241:{notes:[68,72,75],mix:[1,0.7,0.5],len:1.0,att:0.08},   /* 241P (28 Nov 2026): a soft French chime, lighter and higher, for an express */
@@ -1808,6 +1813,14 @@ const WHISTLES={
   re44:{horn:true,notes:[69,64],step:0.4,len:0.46,lp:2100,vol:0.14},   /* Re 4/4 II (28 Nov 2026): the Swiss two-tone, high then low, a shade below the Ae 4/7's */
   ob1020:{horn:true,notes:[78],step:0,len:0.7,lp:2400,vol:0.13},   /* Class 1020 (28 Nov 2026): an old electric's single shrill whistle, a shade lower than the E 94's */
   bb9200:{horn:true,notes:[70,65],step:0.34,len:0.4,lp:2200,vol:0.14},   /* BB 9200 (28 Nov 2026): a French two-tone, a little lower and slower than the CC 6500's */
+  /* pack Europe's grand expresses (30 Nov 2026, backlog E3 pack P14) */
+  etr300:{horn:true,notes:[76,72],step:0.32,len:0.38,lp:2300,vol:0.13},   /* ETR 300 Settebello: a bright Italian two-tone, high then low */
+  gr685:{notes:[86,90],mix:[1,0.45],len:0.8,att:0.03},   /* Gr 685: a shrill, bright little Italian whistle */
+  ns1600:{horn:true,notes:[72,67],step:0.36,len:0.42,lp:2200,vol:0.14},   /* NS 1600: the French-built two-tone, a shade below the CC 6500's */
+  type12:{notes:[81,85,88],mix:[1,0.62,0.42],len:0.85,att:0.05},   /* Type 12 Atlantic: a clear, quick three-note chime for a fast little express */
+  p36:{notes:[55,59,62],mix:[1,0.82,0.62],len:1.6,att:0.16},   /* P36: a deep, long, booming Russian chime */
+  ol49:{notes:[77,84],mix:[1,0.35],len:1.0,att:0.06},   /* Ol49: a plain, clear Polish whistle with a faint upper note */
+  cz498:{notes:[66,70,73],mix:[1,0.72,0.5],len:1.2,att:0.1},   /* 498 Albatross: a mellow, rounded three-note chime */
   c121:{horn:true,notes:[70,65],step:0.36,len:0.34,lp:1400,vol:0.13},   /* Class 121 (28 Nov 2026, pack Branch-line units): an old, mellow two-tone, lower and slower than the Class 101's */
   c150:{horn:true,notes:[75,70],step:0.3,len:0.3,lp:1900,vol:0.13},   /* Class 150 (28 Nov 2026, pack Branch-line units): a short, clear two-tone */
   c156:{horn:true,notes:[74,68],step:0.34,len:0.34,lp:1800,vol:0.13},   /* Class 156 (28 Nov 2026, pack Branch-line units): a two-tone a little lower and wider than the Class 150's */
@@ -1904,6 +1917,7 @@ const WHISTLES={
    are all separate: the soft, quick "eight-beat" for which the class is known */
 const STEAM_BPT={mn:6,wc:6,rscot:6,jub:6,v2:6,a1pc:6,a2:6,schools:6,nelson:8,k4lner:6,br44:6,vics:6,shay:0,sentinel:0,fairlie:8};   /* (28 Nov 2026: the Sentinel's quick engine is geared to its wheels by chains, like the Shay's; the Fairlie's two engines, four beats each) */   /* (the LNER K4: three cylinders, 27 Nov 2026; the BR 44 too, 28 Nov 2026) */
 const beatsPerTurn=k=>STEAM_BPT[k]!=null?STEAM_BPT[k]:4;
+STEAM_BPT.cz498=6;   /* the 498 Albatross: three cylinders (30 Nov 2026, pack Europe's grand expresses) */
 const HERITAGE_SOUNDS={
   /* 26 Nov 2026 (Peter's go, docs/research/2026-11-26-sound-reference.md): every recipe brighter (lp about 1.6x, crisp
      1.5x: real beats are much brighter than ours were, S5); the four-cylinder engines (Duchess, Princess Royal, King)
@@ -1985,6 +1999,11 @@ const HERITAGE_SOUNDS={
   es44:{kind:'diesel',pulse:[3.6,6.4],fire:[1,0.64,0.9,0.58],thump:40,dec:0.074,tw:0.6,body:1.85,rasp:0.8,rc:760,rdec:0.08,clat:0.1,jit:0.08,lump:0.19,lp:[1080,2750],whine:[1200,2300],wv:0.05,vol:0.074},   /* ES44 (28 Nov 2026): GE's twelve-cylinder Evolution engine, a deep, throaty, uneven beat */
   u25b:{kind:'diesel',pulse:[4,6.8],fire:[1,0.58,0.86,0.54],thump:45,dec:0.07,tw:0.6,body:1.75,rasp:0.8,rc:820,rdec:0.075,clat:0.12,jit:0.1,lump:0.22,lp:[1150,2900],whine:[1000,1900],wv:0.05,vol:0.073},   /* U25B (28 Nov 2026): GE's first big four-stroke, a lumpy, rumbling chant */
   sw1500:{kind:'diesel',pulse:[4.8,8],fire:[1,0.82,0.92,0.79,0.96,0.8],thump:52,dec:0.05,tw:0.6,body:1.55,rasp:0.7,rc:950,rdec:0.06,clat:0.12,jit:0.06,lump:0.1,lp:[1350,3200],whine:[520,900],wv:0.015,vol:0.068},   /* SW1500 (28 Nov 2026): a busy little EMD drone, revving up and down in the yard */
+  c395:{kind:'electric',hum:104,whine:[260,1600],lp:2000,vol:0.044},   /* Class 395 (30 Nov 2026): a quiet modern hum, its motors' whine smooth and high, like the bullet trains' */
+  c455:{kind:'electric',hum:60,whine:[150,1100],lp:1500,vol:0.058},   /* Class 455 (30 Nov 2026): third-rail current: a faint hum under the growl and rising whine of its motors */
+  cep:{kind:'electric',hum:52,whine:[110,820],lp:1250,vol:0.062},   /* 4-CEP (30 Nov 2026): the deep growl of its old nose-hung motors, a low whine */
+  c483:{kind:'electric',hum:48,whine:[130,900],lp:1300,vol:0.064},   /* Class 483 (30 Nov 2026): an old tube train's growl and grind, a little rattly */
+  tube38:{kind:'electric',hum:45,whine:[140,960],lp:1350,vol:0.066},   /* 1938 tube train (30 Nov 2026): the tube's growling motors, the whine climbing as it leaves the platform */
   ge66:{kind:'electric',hum:92,whine:[170,1020],lp:1450,vol:0.058},   /* Ge 6/6 I (28 Nov 2026, pack France & the Alps): an old Swiss transformer's hum, the whirr of its gears and jackshafts */
   r141:{kind:'steam',accent:[1,0.84,0.95,0.82],lilt:[1,1.03,0.98,1.01],rate:1.05,pitch:0.84,len:1.12,thump:1.2,crisp:0.36,lp:4000},   /* 141R (28 Nov 2026): two big cylinders: a strong, deep, plain beat */
   p241:{kind:'steam',accent:[1,0.93,0.97,0.92],lilt:[1,1.01,1,0.99],rate:1.0,pitch:0.9,len:1.08,thump:1.05,crisp:0.3,lp:4300},   /* 241P (28 Nov 2026): four cylinders using the steam twice (a compound): an even, soft beat */
@@ -1992,6 +2011,13 @@ const HERITAGE_SOUNDS={
   re44:{kind:'electric',hum:88,whine:[200,1400],lp:1900,vol:0.056},   /* Re 4/4 II (28 Nov 2026): the Swiss transformer's hum and a smooth, rising whine */
   ob1020:{kind:'electric',hum:69,whine:[125,780],lp:1150,vol:0.064},   /* Class 1020 (28 Nov 2026): the deep hum and the growl of heavy nose-hung motors, like the E 94's */
   bb9200:{kind:'electric',hum:56,whine:[210,1350],lp:1850,vol:0.056},   /* BB 9200 (28 Nov 2026): direct current: a faint hum under its motors' whine */
+  etr300:{kind:'electric',hum:52,whine:[260,1700],lp:2300,vol:0.052},   /* ETR 300 Settebello (30 Nov 2026, pack Europe's grand expresses): direct current, a faint hum under the motors' smooth whine */
+  gr685:{kind:'steam',accent:[1,0.94,0.97,0.93],lilt:[1,1.01,1,0.99],rate:1.03,pitch:0.95,len:1.02,thump:1.0,crisp:0.34,lp:4500},   /* Gr 685: four cylinders working the steam twice (a compound): a light, even, soft beat */
+  ns1600:{kind:'electric',hum:48,whine:[230,1550],lp:2000,vol:0.054},   /* NS 1600: direct current, a faint hum, its two big motors' whine */
+  type12:{kind:'steam',accent:[1,0.86,0.96,0.84],lilt:[1,1.02,0.99,1],rate:1.1,pitch:1.0,len:0.95,thump:0.95,crisp:0.42,lp:4800},   /* Type 12: two inside cylinders on huge wheels: a quick, crisp, light beat */
+  p36:{kind:'steam',accent:[1,0.82,0.94,0.8],lilt:[1,1.04,0.97,1.02],rate:0.98,pitch:0.8,len:1.15,thump:1.25,crisp:0.33,lp:3800},   /* P36: two big cylinders: a deep, strong, heavy beat */
+  ol49:{kind:'steam',accent:[1,0.85,0.95,0.83],lilt:[1,1.02,0.98,1.01],rate:1.02,pitch:0.88,len:1.08,thump:1.1,crisp:0.35,lp:4200},   /* Ol49: two cylinders: a sturdy, plain beat */
+  cz498:{kind:'steam',accent:[1,0.9,0.95,0.88,0.97,0.9],lilt:[1,1.01,0.99,1,1.01,0.99],rate:1.0,pitch:0.86,len:1.05,thump:1.1,crisp:0.33,lp:4100},   /* 498 Albatross: three cylinders, six even beats a turn */
   c121:{kind:'diesel',pulse:[5.1,8.1],fire:[1,0.6,0.86,0.56,0.9,0.62],thump:72,dec:0.032,tw:0.4,body:2,rasp:0.58,rc:1150,rdec:0.036,clat:0.32,jit:0.09,lump:0.22,lp:[2100,3800],tc:0.5,whine:[420,780],wv:0.03,vol:0.065},   /* Class 121 (28 Nov 2026): the lumpy, clattering chug of its two old bus-type engines and the mechanical gearbox's low whine */
   c150:{kind:'diesel',pulse:[5.6,8.8],fire:[1,0.76,0.9,0.72,0.92,0.74],thump:80,dec:0.026,tw:0.4,body:2,rasp:0.5,rc:1350,rdec:0.03,clat:0.16,jit:0.06,lump:0.12,lp:[2200,4000],tc:0.5,whine:[800,1500],wv:0.035,vol:0.06},   /* Class 150 (28 Nov 2026): a busy, steady underfloor chug, the gearbox singing as it gathers speed */
   c156:{kind:'diesel',pulse:[5.7,9.0],fire:[1,0.78,0.9,0.75,0.93,0.76],thump:82,dec:0.025,tw:0.4,body:2,rasp:0.48,rc:1400,rdec:0.029,clat:0.14,jit:0.055,lump:0.11,lp:[2200,4000],tc:0.5,whine:[900,1650],wv:0.035,vol:0.058},   /* Class 156 (28 Nov 2026): the Class 150's sister: the same chug, a little smoother and higher */
@@ -3817,6 +3843,29 @@ const TRAIN_TYPES={
     consist:['engF','engR','open','van','tankw','open','flat','van','open','tankw','van'],liv:{body:'#e4d9bd',stripe:'#b3262a',lining:'#b3262a',rail:'#b3262a',roof:'#b3262a',wheel:'#1e1e1e'}},
   sw1500:{name:'EMD SW1500',short:'SW1500',group:'Diesel',era:'1966',desc:'The yard switcher of 1966: a long hood with its radiator grille on the front, the cab at the back end with windows all round, walkways and handrails and two four-wheeled bogies, in yellow with black safety stripes on the ends. Small and strong, it shunts wagons round the yard all day; 35 mph with a short goods train',cost:38000,speed:1.75,steam:false,run:450,fare:5.2,goods:true,hero:true,
     consist:['engT','open','van','tankw','open','flat'],liv:{body:'#e5b52a',lining:'#1b1b1b',rail:'#1b1b1b',roof:'#1b1b1b',chev:'#1b1b1b',wheel:'#1e1e1e'}},
+  /* pack Electric & tube trains (30 Nov 2026, backlog E3 pack P13): ENGINE_SKUS.c395 / c455 / cep / c483 / tube38, not
+     Pro and not Heritage, soon until their store items exist; hero models near the camera. Generic era colours: no logos,
+     no names, no numbers. Each driving car is two carriage places on two four-wheeled bogies, the far driving car the same
+     turned round (pcR, pcF); the middle cars are coaches in the unit's own colours (sleek: the Class 395's smooth
+     trailers; emuCar: the other units' middle cars at their driving cars' height, see buildCarGeo). The cars carry the
+     passengers (unitPax, unit). Third-rail shoes on the bogies (all five; the Class 395 has a pantograph as well).
+     The Class 395: dark blue (body) with a pale blue line (stripe) and a fine white one (band), a yellow nose (ends) */
+  c395:{name:'Class 395 Javelin',short:'Class 395',group:'Electric',era:'2009',desc:'The Javelin of 2009, Britain’s first everyday high-speed train: six smooth cars, a long pointed nose with a big raked windscreen and a yellow tip, a pantograph on the roof for the high-speed line and shoes on the bogies for the third rail, in deep blue with a pale blue line. 140 mph from London into Kent, with a matching driving car at the far end',cost:150000,speed:7.0,steam:false,run:1500,fare:10.2,goods:false,hero:true,
+    consist:['engF','engR','coach','coach','coach','coach','pcR','pcF'],liv:{body:'#1d3463',stripe:'#79aee0',band:'#e8eef4',ends:'#f2c230',roof:'#2a2d31',wheel:'#202020',coachLo:'#1d3463',coachHi:'#1d3463',coachLine:'#79aee0',roof2:'#2a2d31',sleek:true}},
+  /* the Class 455: four cars (engF, engR, two middle cars, pcR, pcF); BR blue (body) below, light grey (band) from the
+     window line up, grey doors with blue below (doors), a yellow front (ends) */
+  c455:{name:'Class 455',short:'Class 455',group:'Electric',era:'1982',desc:'The suburban electric unit of 1982 for the lines south of London: four boxy cars with flat fronts, a gangway door between two windscreens and a route box above, a yellow front, two pairs of wide sliding doors on each side of every car and shoes on the bogies for the third rail, in BR blue and grey. 75 mph, carrying crowds of commuters in and out of town',cost:52000,speed:3.75,steam:false,run:520,fare:7.0,goods:false,hero:true,unitPax:5,unit:'a four-car unit',
+    consist:['engF','engR','coach','coach','pcR','pcF'],liv:{body:'#28497a',band:'#c6c9c5',doors:'#c6c9c5',ends:'#f2c230',roof:'#55595c',wheel:'#202020',coachLo:'#28497a',coachHi:'#c6c9c5',roof2:'#55595c',emuCar:'dbl'}},
+  /* the 4-CEP: four cars; Southern green (body) all over, a small yellow panel on the front (ends), a grey roof, slam doors */
+  cep:{name:'4-CEP Express Unit',short:'4-CEP',group:'Electric',era:'1956',desc:'The Southern express electric of 1956: four green cars with slam doors all along their sides, a rounded cab front with a gangway door in the middle, a two-character headcode box above it, a small yellow panel, buffers, and shoes on the bogies for the third rail. 90 mph down to the Kent coast and the seaside',cost:64000,speed:4.5,steam:false,run:640,fare:7.6,goods:false,hero:true,unitPax:5,unit:'a four-car unit',
+    consist:['engF','engR','coach','coach','pcR','pcF'],liv:{body:'#2f6643',ends:'#f2c230',roof:'#4e5250',wheel:'#202020',coachLo:'#2f6643',coachHi:'#2f6643',roof2:'#4e5250',emuCar:'slam'}},
+  /* the Class 483: two small tube cars (engF, engR, pcR, pcF); red (body), a yellow lower front (ends), a dark grey roof */
+  c483:{name:'Class 483 Island Tube Train',short:'Class 483',group:'Electric',era:'1989',desc:'An old London tube train given a new life by the sea: two small red cars built in 1938 for the deep tube tunnels and rebuilt in 1989 for the Isle of Wight, whose railway runs through a tunnel too low for ordinary trains. A low, round-roofed body, a flat front with a door in the middle and a yellow lower panel, wide sliding doors and shoes on the bogies for the third rail. 45 mph along the island’s seaside line',cost:26000,speed:2.25,steam:false,run:260,fare:5.2,goods:false,hero:true,unitPax:3,unit:'a two-car tube train',
+    consist:['engF','engR','pcR','pcF'],liv:{body:'#b3282d',ends:'#f2c230',roof:'#4f5357',wheel:'#202020'}},
+  /* the 1938 tube train: four small tube cars (engF, engR, two middle cars, pcR, pcF); red (body) all over, a light grey
+     roof, a destination blind over the front door */
+  tube38:{name:'1938 Tube Train',short:'1938 Tube',group:'Electric',era:'1938',desc:'The classic London tube train of 1938: four small, round-roofed red cars with smooth sides and wide sliding doors, a flat front with a door in the middle and a destination blind above it, and all its motors and switchgear tucked under the floor so that the whole car could carry passengers. 40 mph through the deep tunnels under the city',cost:30000,speed:2.0,steam:false,run:320,fare:5.4,goods:false,hero:true,unitPax:5,unit:'a four-car tube train',
+    consist:['engF','engR','coach','coach','pcR','pcF'],liv:{body:'#a9262b',roof:'#8e9396',wheel:'#202020',coachLo:'#a9262b',coachHi:'#a9262b',roof2:'#8e9396',emuCar:'tube'}},
   /* pack France & the Alps (28 Nov 2026, backlog E3 pack P9): seven engines, ENGINE_SKUS.ge66 / r141 / p241 / cc6500 /
      re44 / ob1020 / bb9200, not Pro and not Heritage, soon until their store items exist; hero models near the camera.
      The little crocodile (heroCroc, no pony axles): body brown, lining its frames. The 141R and 241P (heroDRS, their look
@@ -3838,6 +3887,27 @@ const TRAIN_TYPES={
     consist:['engF','engR','van','open','van','van','open','van','tankw','van','open','van'],liv:{body:'#57301f',lining:'#202020',roof:'#5f6366',wheel:'#1c1c1c'}},
   bb9200:{name:'BB 9200',short:'BB 9200',group:'Electric',era:'1957',desc:'The French express electric of 1957: a neat, boxy body with a flat cab front at each end and two big windscreens, four-wheeled bogies, grilles and small windows along the sides and two diamond-shaped pantographs, in deep blue with a white band. Some were the first French engines to run trains at 124 mph every day; 100 mph with blue coaches',cost:112000,speed:5.0,steam:false,run:1250,fare:8.6,goods:false,hero:true,
     consist:['engF','engR','coach','coach','coach','coach','coach','coach','coach'],liv:{body:'#23437a',stripe:'#ecebe6',roof:'#5f6366',wheel:'#1e1e1e',coachLo:'#2b4a7e',coachHi:'#2b4a7e',roof2:'#4f5256'}},
+  /* pack Europe's grand expresses (backlog E3 pack P14, 30 Nov 2026): ENGINE_SKUS.etr300 / gr685 / ns1600 / type12 / p36 /
+     ol49 / cz498, not Pro and not Heritage, soon until their store items exist; hero models near the camera. The ETR 300
+     (heroETR300): pearl grey (body) over dark green (lower), a pale line between (stripe), five matching coaches and the
+     far driving car facing back (pcR, pcF). The NS 1600 (heroAlpsElec, its look in ALPS_E): yellow (body), dark grey
+     below (band), a white line (stripe). The five steam engines on heroDRS (their looks in DRS): body, lining, frame and
+     wheels (frame: the red wheels), beam (the buffer beams), smokebox (the Type 12's in its casing's green). Generic
+     colours of their era: no emblem, name or number */
+  etr300:{name:'ETR 300 Settebello',short:'Settebello',group:'Electric',era:'1952',desc:'Italy’s luxury express train of 1952, the “Settebello”: at each end a rounded glass nose where passengers sit in an observation lounge looking straight down the line, with the driver perched in a little cab up on the roof above them. Smooth cars in pearl grey over dark green with big windows, a pantograph on the roof and four-wheeled bogies. It ran between Rome and Milan; 112 mph with five matching cars and a driving car at the far end',cost:150000,speed:5.6,steam:false,run:1650,fare:10.2,goods:false,hero:true,
+    consist:['engF','engR','coach','coach','coach','coach','coach','pcR','pcF'],liv:{body:'#cdc8bb',lower:'#2d5b45',stripe:'#ece8dc',roof:'#8d9194',wheel:'#202020',coachLo:'#2d5b45',coachHi:'#cdc8bb',coachLine:'#ece8dc',roof2:'#8d9194'}},
+  gr685:{name:'Gr 685 2-6-2',short:'Gr 685',group:'Steam',era:'1912',desc:'The elegant Italian express engine of 1912: a 2-6-2 with three pairs of tall red driving wheels between a pony truck and a trailing truck, four cylinders that use the steam twice over (a compound), a tall chimney, two domes, a pointed wedge-fronted cab and a tender on two bogies, in black with red frames. Light and lively, it ran Italy’s expresses for fifty years; 68 mph with six chestnut-brown coaches',cost:82000,speed:3.4,steam:true,run:900,fare:7.6,goods:false,hero:true,
+    consist:['engF','engR','tender','coach','coach','coach','coach','coach','coach'],liv:{body:'#171717',chimney:'#151515',dome:'#171717',smokebox:'#161616',frame:'#a32a26',beam:'#a32a26',wheel:'#a32a26',coachLo:'#5b3a2c',coachHi:'#5b3a2c',roof:'#4f504c',roof2:'#424340'}},
+  ns1600:{name:'NS 1600',short:'NS 1600',group:'Electric',era:'1981',desc:'The Dutch express electric of 1981, built in France: the famous “broken nose”, its windscreens leaning forwards under a peaked brow, on a long, smooth body with two four-wheeled bogies, a row of grilles along the sides and single-arm pantographs, in bright yellow with dark grey below and a white line. It hauled intercity trains across the Netherlands for forty years; 100 mph with yellow coaches',cost:118000,speed:5.0,steam:false,run:1300,fare:8.8,goods:false,hero:true,
+    consist:['engF','engR','coach','coach','coach','coach','coach','coach','coach'],liv:{body:'#f0bf1d',band:'#4d5256',stripe:'#ece9e2',roof:'#5e6265',wheel:'#1e1e1e',coachLo:'#e9b923',coachHi:'#e9b923',roof2:'#55595c'}},
+  type12:{name:'Type 12 Atlantic',short:'Type 12',group:'Steam',era:'1939',desc:'Belgium’s streamlined Atlantic of 1939, built to race light expresses from Brussels to the coast: a 4-4-2 with two pairs of huge driving wheels, a smooth casing over the boiler ending in a rounded nose, a wedge-fronted cab, its cylinders hidden between the frames so only the coupling rods show, and a tender on two bogies, in dark green lined in yellow. One of the fastest steam engines of its day; 90 mph with five green coaches',cost:92000,speed:4.5,steam:true,run:950,fare:8.4,goods:false,hero:true,
+    consist:['engF','engR','tender','coach','coach','coach','coach','coach'],liv:{body:'#22503b',lining:'#e0c04a',chimney:'#151515',dome:'#22503b',smokebox:'#22503b',frame:'#1b1b1b',beam:'#b3262b',wheel:'#1b1b1b',coachLo:'#2f5240',coachHi:'#2f5240',roof:'#4f504c',roof2:'#424340'}},
+  p36:{name:'P36 4-8-4',short:'P36',group:'Steam',era:'1950',desc:'The last great Russian express steam engine, 1950: a big 4-8-4 with four pairs of red driving wheels between a four-wheeled bogie and a four-wheeled trailing truck, a long smooth casing along the top of the boiler from the chimney to the cab, a roomy cab and a big tender on two bogies, in green with a cream stripe. It hauled the long overnight expresses between Moscow and Leningrad; 77 mph with seven green coaches',cost:98000,speed:3.85,steam:true,run:1050,fare:8.4,goods:false,hero:true,
+    consist:['engF','engR','tender','coach','coach','coach','coach','coach','coach','coach'],liv:{body:'#2b6a45',lining:'#ebe4cc',chimney:'#151515',dome:'#2b6a45',smokebox:'#1a1a1a',frame:'#a8232a',beam:'#a8232a',wheel:'#a8232a',coachLo:'#2c4a38',coachHi:'#2c4a38',roof:'#4f504c',roof2:'#424340'}},
+  ol49:{name:'Ol49 2-6-2',short:'Ol49',group:'Steam',era:'1951',desc:'Poland’s sturdy passenger engine of 1951: a 2-6-2 with three pairs of red driving wheels between a pony truck and a trailing truck, small smoke deflectors high beside the smokebox, two domes, a big cab and a tender on two bogies, in dark green with red frames. Over a hundred were built, and some still pull trains in Poland today; 62 mph with six green coaches',cost:72000,speed:3.1,steam:true,run:850,fare:7.2,goods:false,hero:true,
+    consist:['engF','engR','tender','coach','coach','coach','coach','coach','coach'],liv:{body:'#1f4430',lining:'#c9b98a',chimney:'#151515',dome:'#1f4430',smokebox:'#161616',frame:'#a8232a',beam:'#a8232a',wheel:'#a8232a',coachLo:'#355a43',coachHi:'#355a43',roof:'#4f504c',roof2:'#424340'}},
+  cz498:{name:'498 Albatross 4-8-2',short:'Albatross',group:'Steam',era:'1946',desc:'The Czechoslovak “Albatross” of 1946: a powerful 4-8-2 with three cylinders, four pairs of red driving wheels between a four-wheeled bogie and a trailing truck, big smoke deflectors, one long casing over its domes, a feed-water heater across the smokebox and a big tender on two bogies, in sky blue with cream lines. One once ran at about 100 mph on a test, a record for steam in its country; 75 mph with seven green coaches',cost:94000,speed:3.75,steam:true,run:1000,fare:8.2,goods:false,hero:true,
+    consist:['engF','engR','tender','coach','coach','coach','coach','coach','coach','coach'],liv:{body:'#356cad',lining:'#e9dfc2',chimney:'#151515',dome:'#356cad',smokebox:'#161616',frame:'#a8232a',beam:'#a8232a',wheel:'#a8232a',coachLo:'#2f5a3e',coachHi:'#2f5a3e',roof:'#4f504c',roof2:'#424340'}},
   /* pack Branch-line units (backlog E3 pack P10, 28 Nov 2026): ENGINE_SKUS.c121 / c150 / c156 / c170 / c175 / c166, not
      Pro and not Heritage, soon until their store items exist; hero models near the camera. Generic era colours: no
      logos, no names, no numbers. Each driving car is two carriage places on two four-wheeled bogies; a two-car unit's
@@ -7452,6 +7522,27 @@ const DRS={
      board, the feed-water heater across the smokebox, the wedge-fronted cab, a big tender */
   p241:{rD:0.13,dx:[0.33,0.055,-0.22,-0.495],YB:0.51,RB:0.15,X0:-0.3,X1:0.55,XS:0.785,RBY:0.355,CF:-0.57,CB:-0.83,EAVE:0.69,XB:0.815,cyl:[0.56,0.72],
     defl:'wagner',midcyl:true,wedge:true,fwh:0.735,drop:[0.66,0.745,0.27],domes:[[0.3,0.048,0.5],[0.06,0.054,0.55]],bands:[0.42,0.2,-0.02,-0.2],chim:[0.64,0.06],pumps:[[0.25,0.19],[0.1,-0.19]],seg:14,spokes:14,sspokes:4,tender:{H:0.57}},
+  /* pack Europe's grand expresses (30 Nov 2026, backlog E3 pack P14): red wheels and frames on all but the Type 12.
+     Gr 685 2-6-2 (1912): a compound, the inside cylinders' cover between the frames, no deflectors, a tall chimney, two
+     domes, the wedge-fronted cab, a tender on two bogies */
+  gr685:{rD:0.135,dx:[0.27,-0.05,-0.37],YB:0.5,RB:0.138,X0:-0.26,X1:0.54,XS:0.765,RBY:0.35,CF:-0.53,CB:-0.8,EAVE:0.67,XB:0.815,cyl:[0.42,0.58],cr:0.05,
+    midcyl:true,wedge:true,domes:[[0.3,0.045,0.5],[0.05,0.054,0.55]],bands:[0.44,0.24,0.04,-0.14],chim:[0.66,0.1],pumps:[[0.42,-0.172]],spokes:16,tender:{H:0.52}},
+  /* Type 12 4-4-2 (1939): the streamlined Atlantic: the boiler, smokebox and firebox in one smooth casing (a big "boiler"
+     in the body colour, no bands or domes, a short chimney) ending in a rounded nose (bullet: its
+     length), its sides carried straight down to the running board (skirt) with a yellow line along them; inside cylinders (inside: none drawn outside; cyl only places the crosshead), the wedge-fronted cab */
+  type12:{rD:0.152,dx:[0.13,-0.21],YB:0.545,RB:0.172,X0:-0.53,X1:0.43,XS:0.67,RBY:0.36,CF:-0.55,CB:-0.82,EAVE:0.715,XB:0.815,cyl:[0.5,0.5],
+    inside:true,bullet:0.14,skirt:true,wedge:true,bands:[],chim:[0.6,0.06],bigWin:true,spokes:18,seg:18,tender:{H:0.56}},
+  /* P36 4-8-4 (1950): a big boiler, one long casing along its top from the chimney back to the cab, a short chimney, air
+     pumps either side, no deflectors, a roomy cab, a four-wheeled trailing truck, a big tender on two bogies */
+  p36:{rD:0.13,dx:[0.39,0.12,-0.15,-0.42],YB:0.53,RB:0.158,X0:-0.3,X1:0.56,XS:0.785,RBY:0.37,CF:-0.57,CB:-0.84,EAVE:0.71,XB:0.815,cyl:[0.6,0.76],cr:0.056,
+    dcase:[-0.26,0.5],bands:[0.44,0.2,-0.05,-0.25],chim:[0.66,0.03],pumps:[[0.32,0.19],[0.32,-0.19]],bigWin:true,seg:16,spokes:14,sspokes:4,tender:{H:0.6}},
+  /* Ol49 2-6-2 (1951): small Witte-style deflectors high beside the smokebox, two domes, an air pump, a big cab */
+  ol49:{rD:0.128,dx:[0.27,-0.04,-0.35],YB:0.5,RB:0.142,X0:-0.24,X1:0.56,XS:0.785,RBY:0.35,CF:-0.53,CB:-0.8,EAVE:0.68,XB:0.815,cyl:[0.42,0.58],
+    defl:'witte',domes:[[0.3,0.046,0.5],[0.06,0.054,0.55]],bands:[0.46,0.26,0.06,-0.12],chim:[0.66,0.06],pumps:[[0.44,-0.17]],bigWin:true,spokes:14,tender:{H:0.53}},
+  /* 498 Albatross 4-8-2 (1946): three cylinders (the inside one's cover between the frames), big deflectors standing on
+     the running board, one long casing over the domes, the feed-water heater across the smokebox, a big tender */
+  cz498:{rD:0.13,dx:[0.33,0.055,-0.22,-0.495],YB:0.51,RB:0.15,X0:-0.3,X1:0.55,XS:0.785,RBY:0.355,CF:-0.57,CB:-0.83,EAVE:0.69,XB:0.815,cyl:[0.56,0.72],
+    defl:'wagner',midcyl:true,fwh:0.735,drop:[0.66,0.745,0.27],dcase:[-0.02,0.32],bands:[0.42,0.2,-0.02,-0.2],chim:[0.64,0.055],pumps:[[0.25,0.19],[0.1,-0.19]],seg:14,spokes:14,sspokes:4,tender:{H:0.57}},
 };
 /* the five from above (28 Nov 2026): the running board (lined on some) with the red wheels just showing beside it,
    cylinders and rods, the deflectors, the side tanks, the boiler with its bands and domes, the smokebox (pointed on the
@@ -7483,6 +7574,19 @@ function heritDRS(id,part,box,dt,poly,L){ const o=DRS[id], b=L.body, RED=L.frame
   box(BM,XB-0.015,XB+0.015,-0.21,0.21); for(const z of [-0.13,0.13]) dt('#2a2a2a',XB+0.05,z,0.033); for(const z of [-0.15,0.15]) dt('#ece6d6',XB-0.015,z,0.016);   /* buffer beam, buffers, lamps */
 }
 for(const id of Object.keys(DRS)) HERIT_2D[id]=(part,box,dt,poly,L)=>heritDRS(id,part,box,dt,poly,L);
+HERIT_2D.type12=(part,box,dt,poly,L)=>{ heritDRS('type12',part,box,dt,poly,L); if(part==='tender') return; const o=DRS.type12, r=o.RB+0.008, N=[];   /* the Type 12 (30 Nov 2026): the casing's rounded nose */
+  for(let i=0;i<=8;i++){ const a=i/8*Math.PI/2*0.94; N.push([o.XS+o.bullet*Math.sin(a),r*Math.cos(a)]); }
+  poly(L.smokebox||L.body,N.map(([x,z])=>[x,-z]).concat(N.slice().reverse())); box('rgba(255,255,255,0.12)',o.XS,o.XS+0.04,-0.07,-0.02); dt('#ece6d6',o.XS+0.045,0,0.016); };
+/* the ETR 300 Settebello from above (30 Nov 2026): the pearl-grey body with the green showing along its edges, the
+   roof, the lounge's glass nose, the raised cab with its windscreen, the pantograph, the bellows at the back */
+HERIT_2D.etr300=(part,box,dt,poly,L)=>{ if(part==='tender') return; const b=L.body, R=L.roof||'#8d9194', LO=L.lower||'#2d5b45', G='#1a242c', hi='rgba(255,255,255,0.1)';
+  poly(b,[[-0.81,-0.205],[0.6,-0.205],[0.72,-0.192],[0.8,-0.155],[0.845,-0.085],[0.862,0],[0.845,0.085],[0.8,0.155],[0.72,0.192],[0.6,0.205],[-0.81,0.205]]);
+  box(LO,-0.8,0.62,-0.208,-0.199); box(LO,-0.8,0.62,0.199,0.208);
+  box(R,-0.79,0.56,-0.17,0.17,0.05); box(hi,-0.78,0.55,-0.09,-0.03);
+  poly(G,[[0.66,-0.196],[0.77,-0.162],[0.83,-0.09],[0.85,0],[0.83,0.09],[0.77,0.162],[0.66,0.196],[0.7,0]]);   /* the lounge's glass nose */
+  box(b,0.35,0.65,-0.13,0.13,0.04); box(hi,0.37,0.6,-0.1,-0.04); box(G,0.6,0.648,-0.11,0.11);   /* the raised cab and its windscreen */
+  box('#3a3d40',-0.5,-0.3,-0.08,0.08); box('#b9bdc1',-0.405,-0.395,-0.14,0.14); box('#b9bdc1',-0.47,-0.33,-0.004,0.004);   /* the pantograph */
+  box('#141414',-0.815,-0.8,-0.16,0.16); };
 /* The two streamliners of Around the world II (28 Nov 2026), built on the Duchess Streamliner's model (heroStreamliner with
    these looks; see it for what each number means): the NSW 38 (1943) with a rounder, higher nose, two yellow stripes and the
    headlight on top of the nose; the Victorian S (1937) with a long, sloping nose that falls away early to a low tip and
@@ -7680,24 +7784,35 @@ for(const id of Object.keys(US_FREIGHT)) HERIT_2D[id]=(part,box,dt,poly,L)=>usFr
    150 and 156, the Class 170's curved nose), the coupler; the Class 121 with a cab at both ends (the roof dome, the small
    yellow panel, buffers) and its rain strips; the others the gangway bellows at the back. The Class 175 is heritDEMU2D's */
 function heritBranch2D(box,dt,poly,L,k){ const b=L.body, R=L.roof||'#6e7276', Y=L.ends||'#f2c230', ST=L.stripe||b, hi='rgba(255,255,255,0.12)', lo='rgba(0,0,0,0.16)', dbl=k==='c121', WS='#1c2731';
-  const fx={c121:0.8,c150:0.83,c156:0.828,c170:0.856,c166:0.834}[k], rr={c121:0.03,c150:0.035,c156:0.07,c170:0.09,c166:0.05}[k], xb=dbl?-fx:-0.81;
+  /* (30 Nov 2026, pack Electric & tube trains: the Class 455, the 4-CEP (a green front, the roof's rain strips) and the two
+     tube trains, narrower (TB: everything across drawn at 0.93), red fronts (the Class 483's yellow); no exhaust, the tube
+     trains no gangway at the back) */
+  const EL=['c455','cep','c483','tube38'].includes(k), TB=k==='c483'||k==='tube38', YF=k==='cep'||k==='tube38'?b:Y, GD=['c150','c156','c455','cep','c483','tube38'].includes(k);
+  if(TB){ const b0=box, d0=dt, p0=poly; box=(c,x0,x1,z0,z1,r)=>b0(c,x0,x1,z0*0.93,z1*0.93,r); dt=(c,x,z,r)=>d0(c,x,z*0.93,r); poly=(c,P)=>p0(c,P.map(([x,z])=>[x,z*0.93])); }
+  const fx={c121:0.8,c150:0.83,c156:0.828,c170:0.856,c166:0.834,c455:0.826,cep:0.814,c483:0.81,tube38:0.81}[k], rr={c121:0.03,c150:0.035,c156:0.07,c170:0.09,c166:0.05,c455:0.04,cep:0.035,c483:0.05,tube38:0.05}[k], xb=dbl?-fx:-0.81;
   box(b,xb,fx,-0.205,0.205,rr);
   if(ST!==b){ box(ST,xb+0.03,fx-0.06,-0.211,-0.203); box(ST,xb+0.03,fx-0.06,0.203,0.211); }
+  if(k==='c455'){ box(L.band,xb+0.03,fx-0.06,-0.208,-0.198); box(L.band,xb+0.03,fx-0.06,0.198,0.208); }
   box(R,xb+0.02,fx-(dbl?0.06:0.07),-0.188,0.188,0.04); box(hi,xb+0.03,fx-0.08,-0.08,-0.02); box(lo,xb+0.03,fx-0.08,0.11,0.188);
   for(const m of dbl?[1,-1]:[1]){ const X=(a,c)=>m>0?[a,c]:[-c,-a];
     if(dbl){ box(b,...X(0.74,0.79),-0.16,0.16,0.04); box('rgba(0,0,0,0.25)',...X(0.755,0.775),-0.04,0.04); box(WS,...X(0.79,0.8),-0.17,0.17); box(Y,...X(0.8,0.806),-0.09,0.09);
       box('#141414',...X(0.806,0.818),-0.2,0.2); for(const z of [-0.135,0.135]) dt('#2a2a2a',m*0.83,z,0.022); continue; }
     if(k==='c170'){ poly(WS,[[fx-0.12,-0.19],[fx-0.05,-0.17],[fx-0.025,-0.1],[fx-0.018,0],[fx-0.025,0.1],[fx-0.05,0.17],[fx-0.12,0.19],[fx-0.1,0]]); poly(Y,[[fx-0.035,-0.15],[fx-0.008,-0.08],[fx,0],[fx-0.008,0.08],[fx-0.035,0.15],[fx-0.05,0]]); }
     else if(k==='c166'){ box(WS,fx-0.11,fx-0.025,-0.18,0.18,0.02); box('#141414',fx-0.07,fx-0.06,-0.18,0.18); box(Y,fx-0.025,fx,-0.19,0.19,0.01); }
-    else { box('#141414',fx-0.06,fx-0.012,-0.19,0.19,0.02); box(WS,fx-0.045,fx-0.012,-0.17,0.17); box(Y,fx-0.012,fx,-0.19,0.19,0.01); }
-    if(k==='c150'||k==='c156') box(Y,fx-0.05,fx+0.006,-0.045,0.045);
+    else { box('#141414',fx-0.06,fx-0.012,-0.19,0.19,0.02); box(WS,fx-0.045,fx-0.012,-0.17,0.17); box(YF,fx-0.012,fx,-0.19,0.19,0.01); }
+    if(GD) box(YF,fx-0.05,fx+0.006,-0.045,0.045);
+    if(k==='cep') for(const z of [-0.135,0.135]) dt('#2a2a2a',fx+0.02,z,0.02);
     box('#141414',fx,fx+0.04,-0.03,0.03); }
   if(k==='c170'||k==='c166') for(const x of [-0.3,0.25]){ box('rgba(0,0,0,0.25)',x-0.12,x+0.12,-0.1,0.1,0.02); for(let i=0;i<4;i++) box('rgba(0,0,0,0.3)',x-0.08+i*0.05,x-0.07+i*0.05,-0.08,0.08); }
   else if(dbl){ for(const z of [-0.17,0.17]) box('rgba(0,0,0,0.25)',-0.72,0.72,z-0.004,z+0.004); for(let i=0;i<8;i++) dt('rgba(0,0,0,0.28)',-0.56+i*0.16,0,0.016); for(const x of [-0.6,0.6]) dt('#1b1b1b',x,0.12,0.012); }
+  else if(k==='cep'){ for(const z of [-0.17,0.17]) box('rgba(0,0,0,0.25)',-0.72,0.66,z-0.004,z+0.004); for(let i=0;i<7;i++) dt('rgba(0,0,0,0.28)',-0.54+i*0.17,0,0.016); }
+  else if(TB) for(let i=0;i<4;i++) box('rgba(0,0,0,0.25)',-0.515+i*0.3,-0.445+i*0.3,-0.025,0.025);
   else for(let i=0;i<5;i++) dt('rgba(0,0,0,0.3)',-0.4+i*0.2,0,0.03);
-  if(!dbl){ box('#1b1b1b',-0.645,-0.595,0.03,0.07); box('#141414',-0.825,-0.805,-0.085,0.085); }
+  if(!dbl&&!EL) box('#1b1b1b',-0.645,-0.595,0.03,0.07);
+  if(!dbl&&!TB) box('#141414',-0.825,-0.805,-0.085,0.085);
 }
-for(const id of ['c121','c150','c156','c170','c166']) HERIT_2D[id]=(part,box,dt,poly,L)=>{ if(part==='tender') return; heritBranch2D(box,dt,poly,L,id); };
+for(const id of ['c121','c150','c156','c170','c166','c455','cep','c483','tube38']) HERIT_2D[id]=(part,box,dt,poly,L)=>{ if(part==='tender') return; heritBranch2D(box,dt,poly,L,id); };
+HERIT_2D.c395=(...a)=>HERIT_2D.c800(...a);   /* the Class 395 from above (30 Nov 2026): the Class 800's drawing in its own colours (its Hitachi cousin) */
 HERIT_2D.c175=(part,box,dt,poly,L)=>{ if(part==='tender') return; heritDEMU2D(box,dt,poly,L,{w:0.52,n:[[0.52,0.205],[0.66,0.2],[0.75,0.18],[0.81,0.14],[0.835,0.08],[0.845,0]]}); };
 /* the stainless streamliner from above: the fluted roof, the red stripe showing at the edges, the rounded shovel nose
    with its windscreens, grille and headlight, the bellows at the back */
@@ -7730,6 +7845,11 @@ const ALPS_E={
   bb9200:{six:false, P:[[0.175,0.8,0.01],[0.25,0.8,0.01],[0.33,0.797,0.01],[0.418,0.793,0.01],[0.434,0.792,0.01],[0.443,0.79,0.01],[0.455,0.789,0.01],
       [0.55,0.772,0.008],[0.562,0.769,0.008],[0.578,0.763,0.007],[0.594,0.742,0.004,0.19],[0.607,0.712,0.002,0.16],[0.616,0.672,0.001,0.11]],
     YC:0.578, w0:0.455, w1:0.55, YB:0, line:0.426, R:0.05, hl:0.3, side:{g:[-0.33,-0.11,0.11,0.33],w:[-0.22,0,0.22],gy:0.5,door:0.52,win:0.6}, pan:'dia', px:0.38},
+  /* NS 1600 (1981, pack Europe's grand expresses): the CC 6500's broken nose on a shorter body with four-wheeled bogies;
+     yellow above dark grey (band), a white line between */
+  ns1600:{six:false, P:[[0.175,0.795,0.012],[0.25,0.8,0.014],[0.296,0.796,0.014],[0.312,0.794,0.014],[0.33,0.79,0.014],[0.4,0.77,0.014],[0.438,0.756,0.012],[0.45,0.754,0.012],
+      [0.545,0.786,0.016],[0.557,0.791,0.016],[0.575,0.787,0.014],[0.592,0.768,0.008,0.19],[0.605,0.735,0.004,0.16],[0.614,0.69,0.001,0.11]],
+    YC:0.575, w0:0.45, w1:0.545, YB:0.304, line:0.304, R:0.06, hl:0.36, side:{g:[-0.36,-0.24,-0.12,0.12,0.24,0.36],w:[0],gy:0.5,door:0.52,win:0.6}, pan:'arm', px:0.4},
 };
 /* the three from above: the body (its corners rounded), the line showing along the sides, the roof, the windscreens at
    both ends (the CC 6500's brow over them), the pantographs, the roof line and breakers, the buffer beams and buffers */
@@ -7747,6 +7867,8 @@ function heritAlpsE(k,part,box,dt,poly,L){ if(part==='tender') return; const o=A
   box('#9a9fa4',-0.28,0.28,0.026,0.034); for(const x of [-0.08,0.08]) dt('#232323',x,0.03,0.022);
 }
 for(const id of Object.keys(ALPS_E)) HERIT_2D[id]=(part,box,dt,poly,L)=>heritAlpsE(id,part,box,dt,poly,L);
+HERIT_2D.ns1600=(part,box,dt,poly,L)=>{ heritAlpsE('ns1600',part,box,dt,poly,L); if(part==='tender') return;   /* the NS 1600 (30 Nov 2026): with the CC 6500's brow over its forward-leaning windscreens */
+  for(const m of [-1,1]) box(L.body,...(m>0?[0.772,0.795]:[-0.795,-0.772]),-0.17,0.17); };
 /* the little crocodile from above (28 Nov 2026): the platform with the rods just showing beside it, the two snouts with
    their door seams and handrails, the headlamps, the buffers, the centre cab's roof with its two pantographs and busbar */
 HERIT_2D.ge66=(part,box,dt,poly,L)=>{ if(part==='tender') return; const b=L.body, R=L.roof||'#6e7174', RAIL='#c8c8c0', hi='rgba(255,255,255,0.13)', lo='rgba(0,0,0,0.2)';
@@ -10288,6 +10410,13 @@ ENGINE_SKUS.cc6500={sku:'trainmasters.engine.cc6500',added:'2026-11-28'};   /* o
 ENGINE_SKUS.re44={sku:'trainmasters.engine.re44',added:'2026-11-28'};   /* on sale 2026-11-28 (Amazon item Approved, Play product active; New for 14 days) */   /* Re 4/4 II (28 Nov 2026, pack France & the Alps): soon until its store items exist */
 ENGINE_SKUS.ob1020={sku:'trainmasters.engine.ob1020',added:'2026-11-28'};   /* on sale 2026-11-28 (Amazon item Approved, Play product active; New for 14 days) */   /* Class 1020 (28 Nov 2026, pack France & the Alps): soon until its store items exist */
 ENGINE_SKUS.bb9200={sku:'trainmasters.engine.bb9200',added:'2026-11-28'};   /* on sale 2026-11-28 (Amazon item Approved, Play product active; New for 14 days) */   /* BB 9200 (28 Nov 2026, pack France & the Alps): soon until its store items exist */
+ENGINE_SKUS.etr300={sku:'trainmasters.engine.etr300',soon:true};   /* ETR 300 Settebello (30 Nov 2026, pack Europe's grand expresses): soon until its store items exist */
+ENGINE_SKUS.gr685={sku:'trainmasters.engine.gr685',soon:true};   /* Gr 685 2-6-2 (30 Nov 2026, pack Europe's grand expresses): soon until its store items exist */
+ENGINE_SKUS.ns1600={sku:'trainmasters.engine.ns1600',soon:true};   /* NS 1600 (30 Nov 2026, pack Europe's grand expresses): soon until its store items exist */
+ENGINE_SKUS.type12={sku:'trainmasters.engine.type12',soon:true};   /* Type 12 Atlantic (30 Nov 2026, pack Europe's grand expresses): soon until its store items exist */
+ENGINE_SKUS.p36={sku:'trainmasters.engine.p36',soon:true};   /* P36 4-8-4 (30 Nov 2026, pack Europe's grand expresses): soon until its store items exist */
+ENGINE_SKUS.ol49={sku:'trainmasters.engine.ol49',soon:true};   /* Ol49 2-6-2 (30 Nov 2026, pack Europe's grand expresses): soon until its store items exist */
+ENGINE_SKUS.cz498={sku:'trainmasters.engine.cz498',soon:true};   /* 498 Albatross 4-8-2 (30 Nov 2026, pack Europe's grand expresses): soon until its store items exist */
 ENGINE_SKUS.c121={sku:'trainmasters.engine.c121',added:'2026-11-28'};   /* on sale 2026-11-28 (Amazon item Approved, Play product active; New for 14 days) */   /* Class 121 (28 Nov 2026, pack Branch-line units): soon until its store items exist */
 ENGINE_SKUS.c150={sku:'trainmasters.engine.c150',added:'2026-11-28'};   /* on sale 2026-11-28 (Amazon item Approved, Play product active; New for 14 days) */   /* Class 150 (28 Nov 2026, pack Branch-line units): soon until its store items exist */
 ENGINE_SKUS.c156={sku:'trainmasters.engine.c156',added:'2026-11-28'};   /* on sale 2026-11-28 (Amazon item Approved, Play product active; New for 14 days) */   /* Class 156 (28 Nov 2026, pack Branch-line units): soon until its store items exist */
@@ -10311,6 +10440,11 @@ ENGINE_SKUS.dash9={sku:'trainmasters.engine.dash9',added:'2026-11-30'};   /* on 
 ENGINE_SKUS.es44={sku:'trainmasters.engine.es44',added:'2026-11-30'};   /* on sale 2026-11-30 (Amazon item Approved, Play product active; New for 14 days) */   /* GE ES44 Evolution (28 Nov 2026, pack American freight today): soon until its store items exist */
 ENGINE_SKUS.u25b={sku:'trainmasters.engine.u25b',added:'2026-11-30'};   /* on sale 2026-11-30 (Amazon item Approved, Play product active; New for 14 days) */   /* GE U25B (28 Nov 2026, pack American freight today): soon until its store items exist */
 ENGINE_SKUS.sw1500={sku:'trainmasters.engine.sw1500',added:'2026-11-30'};   /* on sale 2026-11-30 (Amazon item Approved, Play product active; New for 14 days) */   /* EMD SW1500 (28 Nov 2026, pack American freight today): soon until its store items exist */
+ENGINE_SKUS.c395={sku:'trainmasters.engine.c395',added:'2026-11-30'};   /* on sale 2026-11-30 (Amazon item Approved, Play product active; New for 14 days) */   /* Class 395 Javelin (30 Nov 2026, pack Electric & tube trains): soon until its store items exist */
+ENGINE_SKUS.c455={sku:'trainmasters.engine.c455',added:'2026-11-30'};   /* on sale 2026-11-30 (Amazon item Approved, Play product active; New for 14 days) */   /* Class 455 (30 Nov 2026, pack Electric & tube trains): soon until its store items exist */
+ENGINE_SKUS.cep={sku:'trainmasters.engine.cep',added:'2026-11-30'};   /* on sale 2026-11-30 (Amazon item Approved, Play product active; New for 14 days) */   /* 4-CEP Express Unit (30 Nov 2026, pack Electric & tube trains): soon until its store items exist */
+ENGINE_SKUS.c483={sku:'trainmasters.engine.c483',added:'2026-11-30'};   /* on sale 2026-11-30 (Amazon item Approved, Play product active; New for 14 days) */   /* Class 483 Island Tube Train (30 Nov 2026, pack Electric & tube trains): soon until its store items exist */
+ENGINE_SKUS.tube38={sku:'trainmasters.engine.tube38',added:'2026-11-30'};   /* on sale 2026-11-30 (Amazon item Approved, Play product active; New for 14 days) */   /* 1938 Tube Train (30 Nov 2026, pack Electric & tube trains): soon until its store items exist */
 ENGINE_SKUS.c800={sku:'trainmasters.engine.c800'};   /* Class 800 (24 Nov 2026): soon until its store item exists */
 ENGINE_SKUS.saint={sku:'trainmasters.engine.saint'};   /* GWR Saint (24 Nov 2026): soon until its store item exists */
 ENGINE_SKUS.k4={sku:'trainmasters.engine.k4'};   /* American K4 Pacific (24 Nov 2026): soon until its store item exists */
@@ -10399,6 +10533,11 @@ const ENGINE_PACKS=[
      released together; soon (hidden everywhere) until its store items and its engines' exist */
   {id:'alps',      name:'France & the Alps',               blurb:'Seven engines from France, Switzerland and Austria, from the little crocodile of the Swiss mountains to the broken-nosed CC 6500',
     types:['ge66','r141','p241','cc6500','re44','ob1020','bb9200'], added:'2026-11-28'},
+  /* Europe's grand expresses (backlog E3 pack P14, 30 Nov 2026): seven express engines and trains from Italy, the
+     Netherlands, Belgium, Russia, Poland and Czechoslovakia, built whole and released together; soon (hidden everywhere)
+     until its store items and its engines' exist */
+  {id:'euroexp',   name:'Europe’s grand expresses',        blurb:'Seven European expresses, from Italy’s glass-nosed Settebello and Belgium’s streamlined Atlantic to the big Russian P36 and the blue Albatross',
+    types:['etr300','gr685','ns1600','type12','p36','ol49','cz498'], soon:true},
   /* Branch-line units (backlog E3 pack P10, 28 Nov 2026): six British diesel multiple units, built whole and released
      together; soon (hidden everywhere) until its store items and its engines' exist */
   {id:'branchunits', name:'Branch-line units',               blurb:'Six British diesel units for the local lines, from the little green bubble car of 1960 to the Turbostar',
@@ -10411,6 +10550,10 @@ const ENGINE_PACKS=[
      released together; soon (hidden everywhere) until its store items and its engines' exist */
   {id:'usfreight', name:'American freight today',          blurb:'Eight American freight diesels, from the hammering Train Master of 1953 and the first U-boat to the wide-cab giants that haul today’s mile-long trains',
     types:['fmtm','sd402','gp382','sd70','dash9','es44','u25b','sw1500'], added:'2026-11-30'},
+  /* Electric & tube trains (backlog E3 pack P13, 30 Nov 2026): five electric trains, built whole and released together;
+     soon (hidden everywhere) until its store items and its engines' exist */
+  {id:'electube',  name:'Electric & tube trains',          blurb:'Five electric trains from the south of England and under London, from the little red tube train of 1938 to the 140 mph Javelin',
+    types:['c395','c455','cep','c483','tube38'], added:'2026-11-30'},
 ];
 function packSku(p){ return 'trainmasters.pack.'+p.id; }
 function packById(id){ return ENGINE_PACKS.find(p=>p.id===id)||null; }
@@ -14120,6 +14263,19 @@ void main(){ gl_FragColor=texture2D(map,vUv);
       bx(d1-0.03,sp.dx[0]+0.03,sp.rD+0.01,s*0.224,0.018,0.012,ROD); cx(c0,c1,sp.yc,s*0.24,o.cr||0.052,body,8); }
     wh(sp.dx,sp.rD,RED); for(const [x,r,on] of sp.small) if(on==='e') wh([x],r,RED); }
   for(const id of ['br18','br44','br23','br64','br80','r141','p241']) HERO_FAR[id]=(K,part)=>heroFarDRS(K,part,id);   /* (and the 141R and 241P, 28 Nov 2026) */
+  for(const id of ['gr685','p36','ol49','cz498']) HERO_FAR[id]=(K,part)=>heroFarDRS(K,part,id);   /* (pack Europe's grand expresses, 30 Nov 2026) */
+  HERO_FAR.type12=(K,part)=>{ heroFarDRS(K,part,'type12'); if(part==='tender') return; const o=DRS.type12;   /* the Type 12's rounded nose */
+    K.cx(o.XS,o.XS+0.035,o.YB,0,o.RB*0.82,K.C(K.L.smokebox||K.L.body),12); K.cx(o.XS+0.035,o.XS+0.062,o.YB,0,o.RB*0.5,K.C(K.L.smokebox||K.L.body),10); };
+  /* the ETR 300 Settebello far away (30 Nov 2026): the green lower body and the grey upper with its pale line, the row of
+     windows, the rounded nose with the lounge's glass, the raised cab on the roof with its windscreen, the roof and its
+     pantograph, the skirts, the bellows, the bogies */
+  HERO_FAR.etr300=(K)=>{ const {bx,tp,wh,C,body,L}=K, LO=C(L.lower||'#2d5b45'), ST=C(L.stripe||'#ece8dc'), ROOF=C(L.roof||'#8d9194'), WIN=C('#1d2a34'), BLK=C('#141414'), DK=C('#202020'), PAN=C('#9a9ea2');
+    bx(-0.8,0.62,0.25,0,0.16,0.41,LO); bx(-0.8,0.62,0.335,0,0.012,0.412,ST); bx(-0.8,0.62,0.45,0,0.22,0.41,body); bx(-0.7,0.52,0.45,0,0.08,0.414,WIN); bx(-0.79,0.6,0.575,0,0.04,0.36,ROOF);
+    tp(0.62,0.862,0.17,0.41,0.165,0.3,0.15,0,LO); tp(0.62,0.85,0.335,0.41,0.2,0.28,0.12,-0.02,WIN); tp(0.62,0.74,0.535,0.39,0.05,0.2,0.02,-0.02,body);
+    bx(0.36,0.63,0.63,0,0.1,0.25,body); bx(0.6,0.632,0.635,0,0.04,0.21,WIN);
+    bx(-0.5,-0.3,0.605,0,0.012,0.15,PAN); bx(-0.41,-0.39,0.68,0,0.012,0.26,PAN);
+    bx(-0.81,-0.8,0.39,0,0.38,0.32,BLK); bx(-0.3,0.3,0.15,0,0.06,0.4,DK);
+    wh([0.65,0.39,-0.39,-0.65],0.066,DK); };
   /* Little engines II far away (28 Nov 2026, pack Little engines II): each one's main shapes in a few boxes and drums.
      The Standard 2MT tank: frames, the running board, side tanks, boiler, smokebox, chimney and dome, the cab and its
      roof, the bunker, cylinders, rods, buffer beams and the wheels */
@@ -14253,26 +14409,40 @@ void main(){ gl_FragColor=texture2D(map,vUv);
   /* pack Branch-line units far away (28 Nov 2026): the body with its lines and window band, the row of windows, the
      doors, the yellow front with its windscreen (and gangway door), the roof, the bogies; the Class 121 with a cab at
      both ends (small yellow panels, buffers), the others the gangway at the back. The Class 175 is heroFarDEMU's */
-  function heroFarBranch(K,k){ const {bx,cx,wh,C,body,L}=K, DK=C('#202020'), BLK=C('#141414'), WIN=C('#1f2a35'), YEL=C(L.ends||'#f2c230'), ROOF=C(L.roof||'#6e7276'),
-      ST=C(L.stripe||L.body), ST2=C(L.stripe2||L.stripe||L.body), BAND=C(L.band||L.body), LOW=C(L.lower||L.body), DOOR=C(L.doors||L.body), dbl=k==='c121', xb=dbl?-0.79:-0.81, xf=dbl?0.79:0.8;
-    const lines={c121:[[0.405,0.008,ST],[0.545,0.007,ST]],c150:[[0.4,0.02,ST],[0.478,0.135,BAND]],c156:[[0.265,0.13,LOW],[0.338,0.015,ST]],c170:[[0.368,0.015,ST],[0.488,0.115,BAND]],c166:[[0.338,0.015,ST],[0.362,0.015,ST2]]}[k];
-    const doors={c121:[],c150:[[0.27,0.11],[-0.32,0.11]],c156:[[0.6,0.075],[-0.66,0.075]],c170:[[0.3,0.12],[-0.32,0.12]],c166:[[0.27,0.11],[-0.3,0.11]]}[k];
+  /* (30 Nov 2026, pack Electric & tube trains: the Class 455 with its grey window band and yellow front, the 4-CEP green
+     with a small yellow panel and buffers, the two tube trains squashed as their hero models are (heroBranchDMU's sq) with
+     no gangway at the back, the Class 483's front yellow below) */
+  function heroFarBranch(K0,k){ const TB=k==='c483'||k==='tube38', Yq=y=>y>0.17?0.17+(y-0.17)*0.76:y,
+      K=TB?{...K0, bx:(x0,x1,y,z,h,w,c)=>{ const a=Yq(y-h/2), b=Yq(y+h/2); K0.bx(x0,x1,(a+b)/2,z*0.93,b-a,w*0.93,c); }, cx:(x0,x1,y,z,r,c,seg)=>K0.cx(x0,x1,Yq(y),z*0.93,r,c,seg)}:K0;
+    const {bx,cx,wh,C,body,L}=K, DK=C('#202020'), BLK=C('#141414'), WIN=C('#1f2a35'), YEL=C(L.ends||'#f2c230'), ROOF=C(L.roof||'#6e7276'),
+      ST=C(L.stripe||L.body), ST2=C(L.stripe2||L.stripe||L.body), BAND=C(L.band||L.body), LOW=C(L.lower||L.body), DOOR=L.doors?C(L.doors):TB?body.clone().multiplyScalar(0.72):body, dbl=k==='c121', xb=dbl?-0.79:-0.81, xf=dbl?0.79:0.8;
+    const lines={c121:[[0.405,0.008,ST],[0.545,0.007,ST]],c150:[[0.4,0.02,ST],[0.478,0.135,BAND]],c156:[[0.265,0.13,LOW],[0.338,0.015,ST]],c170:[[0.368,0.015,ST],[0.488,0.115,BAND]],c166:[[0.338,0.015,ST],[0.362,0.015,ST2]],
+      c455:[[0.488,0.155,BAND]],cep:[],c483:[],tube38:[]}[k];
+    const doors={c121:[],c150:[[0.27,0.11],[-0.32,0.11]],c156:[[0.6,0.075],[-0.66,0.075]],c170:[[0.3,0.12],[-0.32,0.12]],c166:[[0.27,0.11],[-0.3,0.11]],
+      c455:[[0.3,0.11],[-0.34,0.11]],cep:[],c483:[[0.36,0.11],[-0.22,0.11],[-0.7,0.055]],tube38:[[0.34,0.11],[-0.24,0.11],[-0.7,0.055]]}[k];
     bx(xb,xf,0.39,0,0.36,0.41,body); bx(xb+0.01,xf-0.03,0.595,0,0.045,0.38,ROOF);
     for(const [y,h,c] of lines) bx(xb,xf,y,0,h,0.414,c);
-    bx(dbl?-0.7:-0.74,dbl?0.7:0.66,dbl?0.474:0.482,0,0.09,0.416,WIN);
+    const wv=TB?[-0.74,0.48,0.455]:k==='cep'?[-0.7,0.68,0.474]:dbl?[-0.7,0.7,0.474]:[-0.74,0.66,0.482];
+    bx(wv[0],wv[1],wv[2],0,0.09,0.416,WIN);
     for(const [x,w] of doors) bx(x-w/2,x+w/2,0.39,0,0.32,0.418,DOOR);
     for(const m of dbl?[1,-1]:[1]){ const X=(a,b)=>m>0?[a,b]:[-b,-a];
       if(dbl){ bx(...X(0.79,0.802),0.474,0,0.1,0.34,WIN); bx(...X(0.79,0.804),0.33,0,0.11,0.2,YEL); bx(...X(0.795,0.81),0.17,0,0.05,0.4,BLK); for(const s of [-1,1]) cx(...X(0.8,0.84),0.17,s*0.135,0.022,DK,6); continue; }
+      if(k==='c455'||k==='cep'||TB){ const fr=k==='c455'?0.826:0.812, FC=k==='c455'?YEL:body;
+        bx(0.8,fr,0.39,0,0.42,0.38,FC); if(k==='cep') bx(fr-0.002,fr+0.004,0.31,0,0.07,0.2,YEL); if(k==='c483') bx(fr-0.002,fr+0.004,0.27,0,0.14,0.38,YEL);
+        bx(fr-0.002,fr+0.002,TB?0.45:0.476,0,0.1,0.32,WIN); bx(fr,fr+0.008,0.37,0,0.3,0.08,FC); bx(fr+0.006,fr+0.01,TB?0.45:0.47,0,0.07,0.05,WIN);
+        if(k==='cep') for(const s of [-1,1]) cx(fr,fr+0.03,0.17,s*0.135,0.022,DK,6); else bx(fr,fr+0.04,0.15,0,0.04,0.07,BLK);
+        continue; }
       const raked=k==='c166', fr=k==='c170'?0.845:0.828;
       bx(0.8,fr,0.29,0,0.2,0.38,YEL); bx(0.8,fr-0.002,0.33+0.002,0,0.02,0.39,YEL);
       if(raked){ bx(0.74,0.8,0.48,0,0.15,0.38,BLK); bx(0.76,0.802,0.47,0,0.12,0.3,WIN); }
       else { bx(0.8,fr-0.006,0.49,0,0.15,0.37,BLK); bx(0.8,fr-0.004,0.48,0,0.11,0.32,WIN); }
       if(k==='c150'||k==='c156') bx(fr-0.004,fr+0.01,0.39,0,0.36,0.08,YEL);
       bx(fr,fr+0.04,0.15,0,0.04,0.07,BLK); }
-    if(!dbl) bx(-0.825,-0.8,0.39,0,0.34,0.16,BLK);
+    if(!dbl&&!TB) bx(-0.825,-0.8,0.39,0,0.34,0.16,BLK);
     bx(-0.3,0.3,0.11,0,0.08,0.32,BLK);
     wh([0.655,0.405,-0.405,-0.655],0.0625,DK); }
-  for(const id of ['c121','c150','c156','c170','c166']) HERO_FAR[id]=K=>heroFarBranch(K,id);
+  for(const id of ['c121','c150','c156','c170','c166','c455','cep','c483','tube38']) HERO_FAR[id]=K=>heroFarBranch(K,id);
+  HERO_FAR.c395=(K)=>HERO_FAR.c800(K);   /* the Class 395 far away (30 Nov 2026): the Class 800's far model in its own colours */
   HERO_FAR.c175=(K)=>heroFarDEMU(K,{xs:0.52,tip:0.84,yl:0.4});
   /* the stainless streamliner far away: the fluted body down over the bogies, the red stripe, the shovel nose in two
      steps with its windscreens, grille and headlight, the windows, the roof, the wheels */
@@ -14973,6 +15143,27 @@ void main(){ gl_FragColor=texture2D(map,vUv);
           G.box(hl+gp/2,0.35,0,gp+0.02,0.32,W*0.78,0,BLACK); bogie(G,hl+gp/2);
           if(L.obsEnd&&i===t.cars-1){ G.taper(-hl,-hl-0.13,0.17,W*0.93,0.34,W*0.48,0.26,0.02,lo); G.taper(-hl,-hl-0.1,0.39,W*0.95,0.08,W*0.62,0.06,0.01,WIN); G.taper(-hl,-hl-0.12,0.5,W*0.94,0.03,W*0.5,0.02,-0.01,roof); bogie(G,-hl+0.13); }   /* (the stainless streamliner's last trailer, 28 Nov 2026: the rounded observation end with its windows wrapping round, and its own bogie) */
           break; }
+        if(kind==='coach'&&L.emuCar){   /* pack Electric & tube trains (30 Nov 2026): an electric unit's middle car, as tall as its driving
+            cars (heroBranchDMU's): the lower colour (coachLo) and the window band (coachHi) with its windows, the doors (emuCar
+            'slam': slam doors all along with droplights, the 4-CEP's; 'dbl': two pairs of wide sliding doors, the Class 455's;
+            'tube': the 1938 tube train's car, low and round-roofed as its driving cars are squashed, with double doors and a
+            single door at each end), a rounded roof, the gangways (the tube car: plain ends) */
+          const ek=L.emuCar, tb=ek==='tube', Y=y=>tb?0.17+(y-0.17)*0.76:y, Wc=tb?0.38:0.41, ym=Y(tb?0.395:ek==='dbl'?0.41:0.36), yt=Y(tb?0.54:0.565),
+            dk=lo.clone().multiplyScalar(ek==='slam'?0.86:0.7), dr=C(L.doors||L.coachHi||L.body), z1=Wc/2+0.002, z2=Wc/2+0.004, yd0=0.2, yd1=Y(tb?0.515:0.55), wy=Y(tb?0.455:0.478), wh=tb?0.068:0.095;
+          G.box(0,(0.17+ym)/2,0,len,ym-0.17,Wc,0,lo); G.box(0,(ym+yt)/2,0,len,yt-ym,Wc,0,hi);
+          G.arc(0,yt,0,len,Wc,Y(0.618)-yt,0.03,roof,8);
+          for(const s of [-1,1]){
+            if(ek==='slam'){ for(let q=0;q<7;q++){ const x=-hl+0.06+q*(len-0.12)/6; G.box(x,(yd0+0.53)/2,s*z1,0.05,0.53-yd0,0.004,0,dk); G.box(x,0.465,s*z2,0.034,0.07,0.004,0,WIN);
+                if(q<6) G.box(x+(len-0.12)/12,0.468,s*z1,0.05,0.08,0.004,0,WIN); } }
+            else { const D=tb?[[-0.2,0.11],[0.2,0.11],[-0.345,0.05],[0.345,0.05]]:[[-0.19,0.11],[0.19,0.11]], Wn=tb?[-0.07,0.07,-0.29,0.29]:[-0.315,-0.065,0.065,0.315];
+              for(const [x,w] of D){ G.box(x,(yd0+yd1)/2,s*z1,w+0.008,yd1-yd0+0.008,0.004,0,C('#141414')); G.box(x,(yd0+yd1)/2,s*z2,w,yd1-yd0,0.004,0,tb?dk:dr);
+                if(ek==='dbl') G.box(x,(yd0+ym)/2,s*(z2+0.0015),w,ym-yd0,0.004,0,lo);
+                for(const d of w>0.08?[-w/4,w/4]:[0]) G.box(x+d,wy,s*(z2+0.003),w>0.08?w/2-0.02:w-0.02,wh,0.004,0,WIN); }
+              for(const x of Wn) G.box(x,wy,s*z1,tb?0.05:0.1,wh,0.004,0,WIN); } }
+          G.box(0,0.15,0,len*0.6,0.05,Wc*0.8,0,DARK);
+          if(!tb) for(const s of [-1,1]) G.box(s*(hl+0.01),Y(0.39),0,0.03,0.3,Wc*0.8,0,BLACK);
+          bogie(G,-hl+0.13); bogie(G,hl-0.13);
+          break; }
         if(kind==='coach'&&L.sleek){   /* the Japanese bullet train's trailers (24 Nov 2026): smooth white sides down to a skirt over the
             bogies, a broad blue stripe under the row of small windows and a thin line below it, a smooth rounded roof, covered gangways */
           const st=C(L.coachLine||'#1f4ea3');
@@ -15647,6 +15838,18 @@ void main(){ gl_FragColor=texture2D(map,vUv);
       tris:e=>({engine:heroTris(e.eng), bogies:2*heroTris(e.bog), wheels:8*heroTris(e.drvR)})},
     sw1500:{rD:0.064, bog:0.195, wb:0.085, ax:[-0.085,0.085], wz:0.19, cars:1, build:(L,sp)=>heroUSHood(L,sp,'sw1500'), pose:(t,CP,o)=>heroPoseBogies(t,CP,o),
       tris:e=>({engine:heroTris(e.eng), bogies:2*heroTris(e.bog), wheels:8*heroTris(e.drvR)})},
+    /* pack Electric & tube trains (30 Nov 2026): each driving car in two carriage places on two four-wheeled bogies with
+       third-rail shoes; the Class 395 heroC800's (its Hitachi cousin), the others heroBranchDMU's */
+    c395:{rD:0.068, bog:0.5, wb:0.13, ax:[-0.13,0.13], wz:0.19, cars:2, build:(L,sp)=>heroC800(L,sp,'c395'), pose:(t,CP,o)=>heroPoseBogies(t,CP,o),
+      tris:e=>({engine:heroTris(e.eng), bogies:2*heroTris(e.bog), wheels:8*heroTris(e.drvR)})},
+    c455:{rD:0.0625, bog:0.53, wb:0.125, ax:[-0.125,0.125], wz:0.19, cars:2, build:(L,sp)=>heroBranchDMU(L,sp,'c455'), pose:(t,CP,o)=>heroPoseBogies(t,CP,o),
+      tris:e=>({engine:heroTris(e.eng), bogies:2*heroTris(e.bog), wheels:8*heroTris(e.drvR)})},
+    cep:{rD:0.0625, bog:0.53, wb:0.125, ax:[-0.125,0.125], wz:0.19, cars:2, build:(L,sp)=>heroBranchDMU(L,sp,'cep'), pose:(t,CP,o)=>heroPoseBogies(t,CP,o),
+      tris:e=>({engine:heroTris(e.eng), bogies:2*heroTris(e.bog), wheels:8*heroTris(e.drvR)})},
+    c483:{rD:0.0625, bog:0.53, wb:0.125, ax:[-0.125,0.125], wz:0.19, cars:2, build:(L,sp)=>heroBranchDMU(L,sp,'c483'), pose:(t,CP,o)=>heroPoseBogies(t,CP,o),
+      tris:e=>({engine:heroTris(e.eng), bogies:2*heroTris(e.bog), wheels:8*heroTris(e.drvR)})},
+    tube38:{rD:0.0625, bog:0.53, wb:0.125, ax:[-0.125,0.125], wz:0.19, cars:2, build:(L,sp)=>heroBranchDMU(L,sp,'tube38'), pose:(t,CP,o)=>heroPoseBogies(t,CP,o),
+      tris:e=>({engine:heroTris(e.eng), bogies:2*heroTris(e.bog), wheels:8*heroTris(e.drvR)})},
     /* pack Branch-line units (28 Nov 2026): each driving car in two carriage places on two four-wheeled bogies, 0.84 m
        wheels; the Class 121 with a cab at both ends; the Class 175 heroDEMU's, set as the Class 180 */
     c121:{rD:0.0625, bog:0.53, wb:0.125, ax:[-0.125,0.125], wz:0.19, cars:2, build:(L,sp)=>heroBranchDMU(L,sp,'c121'), pose:(t,CP,o)=>heroPoseBogies(t,CP,o),
@@ -15689,6 +15892,32 @@ void main(){ gl_FragColor=texture2D(map,vUv);
       tris:e=>({engine:heroTris(e.eng), bogies:2*heroTris(e.bog), wheels:8*heroTris(e.drvR)})},
     bb9200:{rD:0.082, bog:0.44, wb:0.14, ax:[-0.14,0.14], wz:0.19, cars:2, build:(L,sp)=>heroAlpsElec(L,sp,'bb9200'), pose:(t,CP,o)=>heroPoseBogies(t,CP,o),
       tris:e=>({engine:heroTris(e.eng), bogies:2*heroTris(e.bog), wheels:8*heroTris(e.drvR)})},
+    /* pack Europe's grand expresses (30 Nov 2026). ETR 300 Settebello: the driving car in two carriage places on two
+       four-wheeled bogies, 0.9 m wheels; NS 1600: two four-wheeled monomotor bogies, 1.25 m wheels */
+    etr300:{rD:0.066, bog:0.52, wb:0.13, ax:[-0.13,0.13], wz:0.19, cars:2, build:(L,sp)=>heroETR300(L,sp), pose:(t,CP,o)=>heroPoseBogies(t,CP,o),
+      tris:e=>({engine:heroTris(e.eng), bogies:2*heroTris(e.bog), wheels:8*heroTris(e.drvR)})},
+    ns1600:{rD:0.082, bog:0.45, wb:0.15, ax:[-0.15,0.15], wz:0.19, cars:2, build:(L,sp)=>heroAlpsElec(L,sp,'ns1600'), pose:(t,CP,o)=>heroPoseBogies(t,CP,o),
+      tris:e=>({engine:heroTris(e.eng), bogies:2*heroTris(e.bog), wheels:8*heroTris(e.drvR)})},
+    /* Gr 685 2-6-2: a pony truck, three coupled axles on 1.85 m wheels, a trailing truck; four cylinders, the outside pair
+       driving the middle axle with outside Walschaerts gear; a tender on two bogies */
+    gr685:{rD:DRS.gr685.rD, dx:DRS.gr685.dx, main:1, small:[[0.62,0.064,'e'],[-0.6,0.075,'e'],[0.295,0.068,'t'],[0.145,0.068,'t'],[-0.145,0.068,'t'],[-0.295,0.068,'t']],
+      wz:0.19, rc:0.048, yc:0.2, lcr:0.36, K:[0.1,0.22], V:[0.37,0.25], Le:0.15, build:(L,sp)=>heroDRS(L,sp,DRS.gr685)},
+    /* Type 12 4-4-2: a leading bogie, two coupled axles on 2.1 m wheels, a trailing axle; inside cylinders driving the
+       first axle, so only the coupling rods show; a tender on two bogies */
+    type12:{rD:DRS.type12.rD, dx:DRS.type12.dx, main:0, small:[[0.6,0.062,'e'],[0.44,0.062,'e'],[-0.52,0.08,'e'],[0.295,0.068,'t'],[0.145,0.068,'t'],[-0.145,0.068,'t'],[-0.295,0.068,'t']],
+      wz:0.19, rc:0.052, yc:0.2, lcr:0.34, gear:'none', build:(L,sp)=>heroDRS(L,sp,DRS.type12)},
+    /* P36 4-8-4: a leading bogie, four coupled axles on 1.85 m wheels, a four-wheeled trailing truck; two outside cylinders
+       driving the second axle with outside Walschaerts gear; a big tender on two bogies */
+    p36:{rD:DRS.p36.rD, dx:DRS.p36.dx, main:1, small:[[0.74,0.058,'e'],[0.6,0.058,'e'],[-0.63,0.064,'e'],[-0.76,0.064,'e'],[0.295,0.068,'t'],[0.145,0.068,'t'],[-0.145,0.068,'t'],[-0.295,0.068,'t']],
+      wz:0.19, rc:0.046, yc:0.2, lcr:0.4, K:[0.24,0.225], V:[0.59,0.27], Le:0.14, build:(L,sp)=>heroDRS(L,sp,DRS.p36)},
+    /* Ol49 2-6-2: a pony truck, three coupled axles on 1.75 m wheels, a trailing truck; two outside cylinders driving the
+       middle axle with outside Walschaerts gear; a tender on two bogies */
+    ol49:{rD:DRS.ol49.rD, dx:DRS.ol49.dx, main:1, small:[[0.62,0.064,'e'],[-0.6,0.075,'e'],[0.295,0.068,'t'],[0.145,0.068,'t'],[-0.145,0.068,'t'],[-0.295,0.068,'t']],
+      wz:0.19, rc:0.046, yc:0.2, lcr:0.36, K:[0.1,0.22], V:[0.37,0.25], Le:0.15, build:(L,sp)=>heroDRS(L,sp,DRS.ol49)},
+    /* 498 Albatross 4-8-2: a leading bogie, four coupled axles on 1.83 m wheels, a trailing truck; three cylinders, the
+       outside pair driving the second axle with outside Walschaerts gear; a big tender on two bogies */
+    cz498:{rD:DRS.cz498.rD, dx:DRS.cz498.dx, main:1, small:[[0.72,0.058,'e'],[0.56,0.058,'e'],[-0.7,0.064,'e'],[0.295,0.068,'t'],[0.145,0.068,'t'],[-0.145,0.068,'t'],[-0.295,0.068,'t']],
+      wz:0.19, rc:0.046, yc:0.2, lcr:0.42, K:[0.2,0.22], V:[0.55,0.27], Le:0.14, build:(L,sp)=>heroDRS(L,sp,DRS.cz498)},
     /* Class 1020: the E 94's Co'Co' bogies and bonnets, the cab with single-arm pantographs */
     ob1020:{rD:0.08, fx:0.44, fh:0.17, ax:[-0.17,0,0.17], pv:-0.24, wz:0.19, cars:2, build:(L,sp)=>heroE94(L,sp,{arm:true}), pose:(t,CP,o)=>heroPoseE94(t,CP,o),
       tris:e=>({engine:2*heroTris(e.eng)+heroTris(e.cab), wheels:12*heroTris(e.drvR)})},
@@ -17318,12 +17547,12 @@ void main(){ gl_FragColor=texture2D(map,vUv);
       if(!o.lean) for(const x of sp.dx) B(x,sp.rD+0.01,s*0.158,0.06*q+0.01,0.05*q+0.005,0.02,DK); });
     if(lead.length>1){ const m=(lead[0]+lead[1])/2, w=lead[0]-lead[1]; B(m,0.095,0,w+0.04,0.04,0.27,RED); heroBoth(s=>{ B(m,0.085,s*0.145,w+0.11,0.05,0.014,RED); for(const x of lead) B(x,0.075,s*0.145,0.04,0.04,0.02,DK); }); }
     else if(lead.length){ const x=lead[0]; B(x,0.09,0,0.12,0.035,0.27,RED); rod3([x,0.1,0],[d0,0.13,0],0.03,RED); heroBoth(s=>B(x,0.074,s*0.145,0.05,0.046,0.018,REDd)); }
-    for(const tx of trail) heroBoth(s=>{ B(tx,0.095,s*0.228,0.2,0.035,0.012,RED); B(tx,0.088,s*0.236,0.05,0.05,0.018,DK); for(let n=0;n<2;n++) B(tx,0.126+n*0.01,s*0.234,0.12-n*0.04,0.009,0.016,DK); });
+    for(const tx of trail) heroBoth(s=>{ B(tx,0.095,s*0.228,trail.length>1?0.12:0.2,0.035,0.012,RED);   /* (the P36's two trailing axles: a frame each, clear of the other) */ B(tx,0.088,s*0.236,0.05,0.05,0.018,DK); for(let n=0;n<2;n++) B(tx,0.126+n*0.01,s*0.234,0.12-n*0.04,0.009,0.016,DK); });
     for(const x of sp.dx) heroBoth(s=>B(x-sp.rD-0.012,sp.rD*0.8,s*0.19,0.016,sp.rD*0.6,0.03,DK));
     heroBoth(s=>{ for(const x of sp.dx.slice(0,2)) rod3([x+sp.rD+0.016,ft-0.01,s*0.172],[x+sp.rD+0.006,0.03,s*0.185],0.008,DK); B(XB-0.04,0.1,s*0.19,0.012,0.12,0.022,RED); if(tk) B(XR+0.04,0.1,s*0.19,0.012,0.12,0.022,RED); });
     /* ---- the outside cylinders with their valve chests on top, drain cocks, slide bars, the motion bracket, the
        expansion link's bracket and the reach rod back to the cab; the smokebox saddle; the third cylinder's cover ---- */
-    heroBoth(s=>{ const z=s*0.24, y0=Xc-0.08;
+    if(!o.inside) heroBoth(s=>{ const z=s*0.24, y0=Xc-0.08;   /* (o.inside: the Type 12's cylinders are between the frames, 30 Nov 2026) */
       coneX(cx0,cx1,yc,z,CR,CR,BLK,12); discX(cx1,yc,z,CR,1,DK,12); discX(cx0,yc,z,CR,-1,DK,12);
       for(const x of [cx0+0.008,cx1-0.008]) coneX(x-0.005,x+0.005,yc,z,CR+0.0035,CR+0.0035,DK,8,-2.4,2.4);
       coneX(cx0-0.01,cx1+0.012,yv,z-s*0.008,VR,VR,BLK,10); discX(cx1+0.012,yv,z-s*0.008,VR,1,DK,10); discX(cx0-0.01,yv,z-s*0.008,VR,-1,DK,10);
@@ -17351,7 +17580,14 @@ void main(){ gl_FragColor=texture2D(map,vUv);
     /* ---- the smokebox on its saddle; the round door with its central locking wheel and hinges, or the BR 18's pointed
        door; handrail; the top lamp ---- */
     coneX(X1,XS-0.006,YB,0,RB+0.008,RB+0.008,SMK,18); coneX(XS-0.008,XS,YB,0,RB+0.011,RB+0.011,SMK,18);
-    if(o.cone){ coneX(XS,XS+0.008,YB,0,RB+0.004,RB-0.004,SMK,18); coneX(XS+0.008,XS+0.085,YB,0,RB-0.004,0.016,SMK,18); discX(XS+0.085,YB,0,0.016,1,SMK,8);
+    if(o.bullet){ const n=6, ln=o.bullet, r0=RB+0.008, A=i=>i/n*Math.PI/2*0.94;   /* (the Type 12's rounded nose on its casing, 30 Nov 2026) */
+      for(let i=0;i<n;i++) coneX(XS+ln*Math.sin(A(i)),XS+ln*Math.sin(A(i+1)),YB,0,r0*Math.cos(A(i)),r0*Math.cos(A(i+1)),SMK,18);
+      discX(XS+ln*Math.sin(A(n)),YB,0,r0*Math.cos(A(n)),1,SMK,18);
+      if(LN) coneX(XS-0.002,XS+0.004,YB,0,r0+0.002,r0*0.995+0.002,LN,18);
+      lamp(XS+ln*0.6,YB+r0*0.8+0.012,0,1);
+      if(o.skirt) heroBoth(s=>{ plateZ([[X0,RBY+0.007],[XS,RBY+0.007],[XS,YB],[X0,YB]],s*(RB+0.006),0.006,SMK);   /* the casing's sides, straight down to the running board */
+        if(LN) for(const y of [YB-0.02,RBY+0.03]) LZ((X0+XS)/2,y,s*(RB+0.0105),XS-X0,0.005,s,LN); }); }
+    else if(o.cone){ coneX(XS,XS+0.008,YB,0,RB+0.004,RB-0.004,SMK,18); coneX(XS+0.008,XS+0.085,YB,0,RB-0.004,0.016,SMK,18); discX(XS+0.085,YB,0,0.016,1,SMK,8);
       for(const a of [0.5,-0.5]) rod3([XS+0.01,YB+Math.cos(a)*(RB-0.006),Math.sin(a)*(RB-0.006)],[XS+0.075,YB+Math.cos(a)*0.028,Math.sin(a)*0.028],0.006,C('#2a2a2a'));
       lamp(XS+0.012,YB+RB-0.012,0,1); }
     else { coneX(XS,XS+0.01,YB,0,RB-0.004,RB-0.03*q,SMK,18); discX(XS+0.01,YB,0,RB-0.03*q,1,SMK,18);
@@ -17368,7 +17604,7 @@ void main(){ gl_FragColor=texture2D(map,vUv);
     for(const x of o.bands) coneX(x-0.005,x+0.005,YB,0,RB+0.003,RB+0.003,DK,10,-2.0,2.0);
     for(const [x,r,h] of o.domes||[]){ G.cyl(x,YB+RB-0.006,0,r,0.024,'y',body,10); G.dome(x,YB+RB+0.006,0,r,body,10,2,h); }
     if(o.dcase){ const [a,b]=o.dcase, m=(a+b)/2, yt=YB+RB-0.012; B(m,yt+0.03,0,b-a,0.05,0.08,body); G.cyl(b,yt+0.03,0,0.04,0.05,'y',body,10); G.cyl(a,yt+0.03,0,0.04,0.05,'y',body,10); G.arc(m,yt+0.055,0,b-a+0.08,0.08,0.02,0.015,body,6); }
-    heroBoth(s=>{ const zb=Math.sqrt(RB**2-(0.075*q)**2)+0.022; rod3([XS-0.04,YB+0.075*q,s*(zb-0.004)],[CF-0.01,YB+0.075*q,s*(zb+0.01)],0.007,HR);
+    if(!o.skirt) heroBoth(s=>{ const zb=Math.sqrt(RB**2-(0.075*q)**2)+0.022; rod3([XS-0.04,YB+0.075*q,s*(zb-0.004)],[CF-0.01,YB+0.075*q,s*(zb+0.01)],0.007,HR);
       for(const x of [X1+0.06,(X1+X0)/2,X0+0.04]) B(x,YB+0.075*q,s*(zb-0.012),0.006,0.006,0.024,STEEL); });
     /* ---- the air and feed pumps standing on the running board beside the boiler ---- */
     for(const [x,z] of o.pumps||[]){ const y=RBY+0.1*q, zs=Math.sign(z); G.cyl(x,y,z,0.03*q,0.17*q,'y',BLK,8); G.cyl(x,y+0.09*q,z,0.026*q,0.02,'y',DK,8); G.cyl(x,RBY+0.02,z,0.034*q,0.03,'y',DK,8); rod3([x,y+0.07*q,z],[x+0.05,YB+0.04,zs*(RB-0.01)],0.008,STEEL); }
@@ -21910,6 +22146,11 @@ void main(){ gl_FragColor=texture2D(map,vUv);
   /* ---- a Bo-Bo bogie (centre 0, two axles at sp.ax), the Class 20's: a plate frame outside the wheels with its horn
      guides, axleboxes, coil springs over each axlebox and an equalising beam below, brake blocks and cylinders, sandboxes,
      life guards; and its disc wheel ---- */
+  /* third-rail pickup shoes (30 Nov 2026, pack Electric & tube trains), added to a bogie's model: on each side a wooden shoe
+     beam just outside the axleboxes, a shoe hanging from each end of it outside the wheels */
+  function heroShoes(Bg,sp){ const C=h=>new THREE.Color(h), K=heroKit(Bg), WD=C('#3a3128'), DK=C('#1e1e1e'), a=sp.ax[1];
+    for(const s of [-1,1]){ K.B(0,0.06,s*0.258,2*a+0.06,0.016,0.012,WD);
+      for(const d of [-1,1]){ K.B(d*(a+0.045),0.045,s*0.262,0.04,0.008,0.03,DK); K.B(d*(a+0.03),0.056,s*0.258,0.008,0.02,0.012,DK); } } }
   function heroBoBo(sp){
     const C=h=>new THREE.Color(h), DK=C('#232323'), BF=C('#262626'), BX=C('#3b3b3b'), SP=C('#4a4a4a'), both=f=>{ f(1); f(-1); };
     const Bg=new Geo(), K=heroKit(Bg), b=K.B, ay=sp.rD+0.01, xe=sp.ax[1]+sp.rD+0.025;
@@ -23495,6 +23736,72 @@ void main(){ gl_FragColor=texture2D(map,vUv);
     const wc={tread:C('#8d9195'), tyre:C('#3a3c3e'), rim:C(L.wheel||'#7a1c1a'), rimIn:C('#151515'), cap:C('#555'), th:0.03};
     return {eng:G, cab:Cb, drvR:heroWheel(sp.rD,1,{...wc,seg:14,spokes:12,hub:0.26})};
   }
+  /* ---- ETR 300 "Settebello" (1952; 30 Nov 2026, pack Europe's grand expresses, sold on its own as
+     trainmasters.engine.etr300): the Italian luxury express train's driving car in two carriage places on two
+     four-wheeled bogies; the far driving car is the same, turned round (pcR / pcF, drawn by its far model). Its famous
+     front: a rounded nose whose whole upper part is the glass of the observation lounge (the "belvedere"), slim pillars
+     between the panes, and the driver's cab lifted up on to the roof above it in a small rounded cockpit with its own
+     windscreen. Smooth sides with a row of big windows, a door at the back end, the gangway bellows at the back, a
+     pantograph on the roof, skirts between the bogies, two headlights low on the nose. Pearl grey above, dark green below
+     (L.lower), a fine pale line between (L.stripe), part of the shell itself; no emblem, no number. ---- */
+  function heroETR300(L,sp){
+    const C=h=>new THREE.Color(h), UP=C(L.body), LO=C(L.lower||'#2d5b45'), ST=C(L.stripe||'#ece8dc'), ROOF=C(L.roof||'#8d9194'),
+      BLK=C('#121212'), DK=C('#262829'), UF=C('#1c1d1e'), STEEL=C('#aab0b5'), WIN=C('#1d2a34'), RUB=C('#0b0b0b'), LENS=C('#fff6dc'), RLENS=C('#c0392b'),
+      SEAM=UP.clone().multiplyScalar(0.72), PAN=C('#b9bdc1'), CER=C('#7a4a32'), ROOFDK=ROOF.clone().multiplyScalar(0.7);
+    const G=new Geo(), {B,LZ,LX,rod3,discX}=heroKit(G), both=f=>{ f(1); f(-1); };
+    const XB=-0.8, W=0.205, YC=0.56, YL=0.335, YW0=0.37, YW1=0.535;
+    /* the body's slices, bottom to top: [y, front x, half width, corner radius in plan, bulge of the front]; the back flat */
+    const P=[[0.17,0.8,W,0.11,0.01],[0.21,0.835,W,0.12,0.012],[0.26,0.855,W,0.12,0.014],[0.3,0.861,W,0.12,0.014],[YL-0.006,0.862,W,0.12,0.014],[YL+0.006,0.861,W,0.12,0.014],[YW0,0.852,W,0.12,0.013],
+      [0.42,0.834,W,0.12,0.012],[0.47,0.81,W-0.001,0.12,0.01],[0.51,0.782,W-0.003,0.118,0.008],[YW1,0.76,W-0.005,0.115,0.006],[YC,0.73,W-0.01,0.11,0.004],[0.578,0.69,0.18,0.1,0],[0.59,0.63,0.13,0.07,0],[0.597,0.56,0.08,0.04,0]];
+    const S=P.map(([y,f,w,r,bf])=>({y,f,b:y<=YC?XB:y<0.585?XB+0.006:XB+0.016,w,r,bf}));
+    const nC=3, zs=[1,0.6,0.2,-0.2,-0.6,-1];
+    heroShell(G,S,(x,y,z,p,kk)=>{
+      if(p==='top'||y>YC+0.004) return ROOF;
+      const front=x>0.55&&(p==='f'||p==='cf');
+      if(front&&y>YW0&&y<YW1) return WIN;                                    /* the lounge's panoramic glass, wrapping round the nose */
+      if(Math.abs(y-YL)<0.004) return ST;                                     /* the pale line */
+      return y<YL?LO:UP;
+    },{nS:8,nC,zs});
+    /* a point on the nose's surface at height y and across-position z (front face, or round its corner) */
+    const sl=y=>{ let i=0; while(i<P.length-2&&P[i+1][0]<y) i++; const a=P[i], b=P[i+1], q=clamp((y-a[0])/(b[0]-a[0]),0,1); return [a[1]+(b[1]-a[1])*q,a[2]+(b[2]-a[2])*q,a[3]+(b[3]-a[3])*q,a[4]+(b[4]-a[4])*q]; };
+    const nx=(y,z)=>{ const [f,w,r,bf]=sl(y), zw=w-r, az=Math.abs(z); return az<=zw?f+bf*(1-(az/zw)**2):f-r+Math.sqrt(Math.max(0,r*r-(az-zw)**2)); };
+    /* the glass's slim pillars, standing on the nose's surface */
+    for(const z of [-0.15,-0.05,0.05,0.15]){ const pt=y=>[nx(y,z)+0.003,y,z]; for(let i=0;i<3;i++){ const y0=YW0+i*(YW1-YW0)/3, y1=YW0+(i+1)*(YW1-YW0)/3; rod3(pt(y0),pt(y1),0.008,UP); } }
+    /* two headlights low on the nose, a red tail light beside each; the coupler's cover under it */
+    both(s=>{ const y=0.25, z=s*0.08, x=nx(y,z); G.cyl(x-0.002,y,z,0.019,0.008,'x',RUB,10); discX(x+0.003,y,z,0.015,1,LENS,10);
+      const z2=s*0.135, x2=nx(y,z2); discX(x2+0.003,y,z2,0.009,1,RLENS,8); });
+    B(0.77,0.135,0,0.1,0.06,0.3,DK);
+    /* the raised cab on the roof: its own rounded shell, the windscreen round its front, side windows, a horn */
+    heroShell(G,[{y:0.566,f:0.665,b:0.34,w:0.13,r:0.06,bf:0.01},{y:0.612,f:0.66,b:0.345,w:0.13,r:0.06,bf:0.01},{y:0.65,f:0.632,b:0.355,w:0.122,r:0.056,bf:0.008},
+      {y:0.675,f:0.592,b:0.37,w:0.104,r:0.05,bf:0.006},{y:0.69,f:0.54,b:0.39,w:0.072,r:0.036,bf:0}],
+      (x,y,z,p)=>p==='top'||y>0.676?ROOF:(x>0.55&&(p==='f'||p==='cf')&&y>0.612&&y<0.672?WIN:UP),{nS:4,nC:3,zs:[1,0.5,0,-0.5,-1]});
+    both(s=>{ LZ(0.47,0.635,s*0.1312,0.12,0.034,s,RUB); LZ(0.47,0.635,s*0.1322,0.11,0.026,s,WIN); });
+    G.cyl(0.42,0.7,0,0.01,0.016,'y',DK,6);
+    /* the sides: a row of big windows (the lounge's longest at the front), the door at the back end, seams */
+    both(s=>{ const z=s*(W+0.0024), z2=s*(W+0.0034);
+      for(const [x,w] of [[0.5,0.14],[0.33,0.13],[0.18,0.12],[0.04,0.12],[-0.1,0.12],[-0.24,0.12],[-0.38,0.12],[-0.52,0.12]]){ LZ(x,0.45,z,w,0.085,s,RUB); LZ(x,0.45,z2,w-0.008,0.077,s,WIN); }
+      const xd=-0.67; for(const d of [-0.032,0.032]) LZ(xd+d,0.36,z,0.003,0.34,s,SEAM); LZ(xd,0.531,z,0.067,0.003,s,SEAM); LZ(xd,0.46,z2,0.034,0.07,s,WIN);
+      B(xd+0.024,0.36,s*(W+0.004),0.004,0.02,0.004,STEEL); B(xd,0.2,s*(W-0.004),0.07,0.008,0.016,DK);
+      LZ(0,YC-0.004,z,1.3,0.003,s,SEAM); });
+    /* the back: the bellows round the gangway, a tail light each side */
+    B(XB-0.006,0.39,0,0.012,0.4,0.2,RUB); B(XB-0.012,0.39,0,0.004,0.34,0.15,DK);
+    both(s=>discX(XB-0.0015,0.3,s*0.15,0.01,-1,RLENS,8));
+    /* the roof: a diamond pantograph on its insulators, the roof line to the cab, a ventilator row */
+    const yt=0.597, xp=-0.4;
+    for(const d of [-0.06,0.06]) both(s=>{ G.cyl(xp+d,yt+0.008,s*0.07,0.009,0.024,'y',CER,6); });
+    B(xp,yt+0.022,0,0.16,0.008,0.15,DK);
+    both(s=>{ const z=s*0.05; rod3([xp-0.07,yt+0.026,z],[xp,yt+0.07,z],0.008,PAN); rod3([xp+0.07,yt+0.026,z],[xp,yt+0.07,z],0.008,PAN);
+      rod3([xp,yt+0.07,z],[xp-0.05,yt+0.1,s*0.035],0.006,PAN); rod3([xp,yt+0.07,z],[xp+0.05,yt+0.1,s*0.035],0.006,PAN);
+      rod3([xp-0.05,yt+0.1,s*0.035],[xp,yt+0.115,s*0.02],0.005,PAN); rod3([xp+0.05,yt+0.1,s*0.035],[xp,yt+0.115,s*0.02],0.005,PAN); });
+    rod3([xp,yt+0.115,-0.14],[xp,yt+0.115,0.14],0.012,PAN);
+    rod3([xp+0.08,yt+0.03,0.03],[0.33,yt+0.03,0.03],0.007,STEEL);
+    for(const x of [-0.7,-0.6,-0.1,0.05,0.2]) B(x,yt+0.006,0,0.06,0.012,0.08,ROOFDK);
+    /* underneath: the solebar, the skirts between the bogies (green), the equipment cases */
+    B(-0.02,0.165,0,1.5,0.026,0.4,UF);
+    both(s=>{ B(0,0.15,s*0.199,0.62,0.06,0.008,LO); for(const x of [-0.2,0,0.2]) LZ(x,0.15,s*0.2032,0.004,0.06,s,DK); });
+    B(0,0.115,0,0.5,0.07,0.34,BLK);
+    return {eng:G, ...heroBoBo(sp)};
+  }
   /* ---- France & the Alps electrics (28 Nov 2026, pack France & the Alps; each sold on its own as
      trainmasters.engine.<k>): the CC 6500, the Re 4/4 II and the BB 9200 from one builder, with each engine's own nose,
      colours, side grilles and pantographs (ALPS_E[k]). Two carriage places on two bogies (six-wheeled under the CC 6500,
@@ -24907,6 +25214,17 @@ void main(){ gl_FragColor=texture2D(map,vUv);
          window band, a purple line and purple doors; air-conditioning pods on the roof;
        c166 (1992): the lower front upright, the windscreen raked steeply back to the roof, a pillar in its middle, no
          gangway; double sliding doors; white with blue and green lines; air-conditioning pods on the roof.
+     Pack Electric & tube trains (30 Nov 2026), electric (elec: no exhaust or engine, equipment cases under the floor,
+     third-rail shoes on the bogies, shoe):
+       c455 (1982): the Class 150's family: a flat front leaning back a little, the gangway door between two windscreens, all
+         yellow, a route box above; two pairs of sliding doors, grey above and blue below (dlow); BR blue with a grey band;
+       cep (4-CEP, 1956): the Class 121's rounded cab with a gangway door in the middle (green, gdc), a small yellow panel,
+         a two-character headcode box on the dome (hc), marker lamps, buffers (buf); slam doors all along; green;
+       c483 and tube38 (the 1938 tube train): a tube car: upright sides and a big round roof (tubeC), built full size and
+         then squashed to 0.76 of the height and 0.93 of the width (sq); a flat front with a door in the middle between two
+         windows, marker lamps; the Class 483's front yellow below, the 1938 train's all red with a destination blind
+         (dest); double sliding doors and a single one at the back, a windowless equipment room behind the cab; at the
+         back a plain end with a door (tube), no gangway.
      The back (-x) of a second-generation car: a flat end with the gangway's bellows. Under the floor the engine raft,
      fuel tank and equipment cases (the Class 121's two engines and gearboxes). No logos, no numbers. ---- */
   function heroBranchDMU(L,sp,k){
@@ -24916,6 +25234,10 @@ void main(){ gl_FragColor=texture2D(map,vUv);
       SEAM=BODY.clone().multiplyScalar(0.72), ROOFDK=ROOF.clone().multiplyScalar(0.6), ROOFGR=ROOF.clone().multiplyScalar(0.4), GRY=C('#5b6066'), BX=C('#2e2f30'), BLIND=C('#d8d8d0');
     const G=new Geo(), {B,LZ,LX,LY,rod3,coneX,discX,discY}=heroKit(G), both=f=>{ f(1); f(-1); };
     const W=0.205, yc=0.565, XB=-0.81, nC=3;
+    /* the tube trains' crown (pack Electric & tube trains, 30 Nov 2026): the sides upright to 0.515, a little in at the foot,
+       a big round roof above (the whole car is then squashed, sq) */
+    const tubeC=y=>y<0.2?W-0.012:y<=0.515?W:y<=0.54?W-0.006:y<=yc?W-0.018:y<=0.586?0.165:y<=0.601?0.135:y<=0.612?0.1:0.06;
+    const tubeP=f=>[[0.17,f,0.006],[0.2,f+0.006,0.008],[0.395,f+0.01,0.01],[0.505,f+0.008,0.009],[0.515,f+0.006,0.009],[0.54,f,0.008],[yc,f-0.01,0.007],[0.586,f-0.026,0.005],[0.601,f-0.048,0.003],[0.612,f-0.078,0.001],[0.618,f-0.11,0]];
     const wAt=y=>y<=yc?W:y<=0.586?0.195:y<=0.601?0.172:y<=0.612?0.135:0.09;   /* the roof's crown: its half width above the eaves */
     /* each unit: its front in side view (prof: [height, front x, how far the middle of the face bulges, half width, corner
        radius], the last two from the crown and r if not given), the corner radius in plan (r), the end split across
@@ -24948,11 +25270,33 @@ void main(){ gl_FragColor=texture2D(map,vUv);
         prof:[[0.17,0.83,0.01],[0.39,0.834,0.012],[0.41,0.828,0.011],[0.47,0.79,0.009],[0.53,0.752,0.007],[0.56,0.733,0.006],[yc,0.73,0.006],[0.586,0.716,0.004],[0.601,0.7,0.002],[0.612,0.68,0],[0.618,0.655,0]],
         cuts:[0.2,0.33,0.345,0.355,0.37], zones:[[0.2,DK],[0.33,BODY],[0.345,ST],[0.355,BODY],[0.37,ST2],[yc+0.001,BODY]],
         fc:(y,p,q)=>y<0.2?BLK:y<0.39?YEL:y<0.41?BLK:y<0.56?(p==='f'&&(q===1||q===3)?WIN:BLK):y<yc+0.001?BLK:null,
-        doors:[[0.67,0.045,'cab'],[0.27,0.11,'dbl'],[-0.3,0.11,'dbl']], win:[0.48,0.1,0.11,0.12], sx:0.63}}[k];
+        doors:[[0.67,0.045,'cab'],[0.27,0.11,'dbl'],[-0.3,0.11,'dbl']], win:[0.48,0.1,0.11,0.12], sx:0.63},
+      c455:{r:0.04, zs:[1,0.84,0.32,-0.32,-0.84,-1], gang:true, elec:true, shoe:true, w0:0.41, w2:0.535, dlow:0.41, hc:0.55,
+        prof:[[0.17,0.822,0.004],[0.41,0.826,0.005],[0.535,0.806,0.004],[yc,0.798,0.003],[0.586,0.786,0.002],[0.601,0.77,0],[0.612,0.75,0],[0.618,0.724,0]],
+        cuts:[0.2], zones:[[0.2,DK],[0.41,BODY],[yc+0.001,BAND]],
+        fc:(y,p,q)=>y<0.2?BLK:y<0.41?YEL:y<0.535?(p==='f'&&(q===1||q===3)?WIN:p==='f'&&q===2?YEL:BLK):y<yc+0.001?YEL:null,
+        doors:[[0.72,0.05,'cab'],[0.3,0.11,'dbl'],[-0.34,0.11,'dbl']], win:[0.476,0.1,0.12,0.13], sx:0.68},
+      cep:{r:0.035, zs:[1,0.84,0.42,-0.42,-0.84,-1], gang:true, elec:true, shoe:true, buf:true, lamps:'marker', hc:0.575, w0:0.42, w2:0.53,
+        gdc:i=>i===1?YEL:BODY,
+        prof:[[0.195,0.81,0.004,W-0.004],[0.215,0.812,0.005],[0.42,0.812,0.005],[0.53,0.804,0.004,W-0.001],[0.556,0.792,0.002,W-0.004,0.034],[0.582,0.772,0,W-0.013,0.045],[0.6,0.744,0,0.168,0.055],[0.612,0.708,0,0.115,0.05],[0.617,0.672,0,0.06,0.04]],
+        cuts:[0.27,0.34], zones:[[0.2,DK],[yc+0.001,BODY]],
+        fc:(y,p,q)=>y<0.215?BLK:p!=='f'?BODY:y>0.27&&y<0.34&&q>=1&&q<=3?YEL:y>0.42&&y<0.53&&(q===1||q===3)?WIN:BODY,
+        doors:[[0.72,0.045,'cab'],[0.5,0.05,'slam'],[0.2,0.05,'slam'],[-0.12,0.05,'slam'],[-0.44,0.05,'slam'],[-0.72,0.05,'slam']], win:[0.474,0.092,0.068,0.078], sx:0.68},
+      c483:{r:0.05, zs:[1,0.62,0.32,-0.32,-0.62,-1], gang:true, elec:true, shoe:true, tube:true, lamps:'marker', ly:0.27, sq:[0.76,0.93], crown:tubeC, seamY:0.512,
+        w0:0.395, w2:0.505, dy:0.365, dh:0.3, dwy:0.455, dwh:0.09, gdc:i=>i<2?YEL:BODY, prof:tubeP(0.8),
+        cuts:[0.21,0.34], zones:[[0.21,DK],[yc+0.001,BODY]],
+        fc:(y,p,q)=>y<0.21?BLK:y<0.34?YEL:y>0.395&&y<0.505&&p==='f'&&(q===1||q===3)?WIN:y<yc+0.001?BODY:null,
+        doors:[[0.74,0.045,'cab'],[0.36,0.11,'dbl'],[-0.22,0.11,'dbl'],[-0.7,0.055,'one']], win:[0.455,0.09,0.1,0.12], sx:0.5},
+      tube38:{r:0.05, zs:[1,0.62,0.32,-0.32,-0.62,-1], gang:true, elec:true, shoe:true, tube:true, lamps:'marker', ly:0.27, sq:[0.76,0.93], crown:tubeC, seamY:0.512, dest:true,
+        w0:0.395, w2:0.505, dy:0.365, dh:0.3, dwy:0.455, dwh:0.09, gdc:()=>BODY, prof:tubeP(0.8),
+        cuts:[0.21], zones:[[0.21,DK],[yc+0.001,BODY]],
+        fc:(y,p,q)=>y<0.21?BLK:y>0.395&&y<0.505&&p==='f'&&(q===1||q===3)?WIN:y<yc+0.001?BODY:null,
+        doors:[[0.74,0.045,'cab'],[0.34,0.11,'dbl'],[-0.24,0.11,'dbl'],[-0.7,0.055,'one']], win:[0.455,0.09,0.1,0.12], sx:0.5}}[k];
+    const wA=O.crown||wAt, dy=O.dy||0.385, dh=O.dh||0.34, dwy=O.dwy||0.48, dwh=O.dwh||0.1;
     const P=O.prof;
     const at=y=>{ let i=0; while(i<P.length-2&&P[i+1][0]<y) i++; const a=P[i], b=P[i+1], u=clamp((y-a[0])/(b[0]-a[0]),0,1),
       m=(j,d)=>{ const va=a[j]!=null?a[j]:d(a[0]), vb=b[j]!=null?b[j]:d(b[0]); return va+(vb-va)*u; };
-      return {f:m(1), bf:m(2), w:m(3,wAt), r:m(4,yy=>Math.min(O.r,wAt(yy)-0.03))}; };
+      return {f:m(1), bf:m(2), w:m(3,wA), r:m(4,yy=>Math.min(O.r,wA(yy)-0.03))}; };
     const ys=[...new Set(P.map(p=>p[0]).concat(O.cuts))].sort((a,b)=>a-b);
     const S=ys.map(y=>{ const q=at(y); return {y,f:q.f,b:O.dbl?-q.f:XB+(y>0.6?0.02:y>yc?0.006:0),w:q.w,r:q.r,bf:q.bf,bb:O.dbl?q.bf:0}; });
     const sideCol=y=>{ for(const [t,c] of O.zones) if(y<t) return c; return ROOF; };
@@ -24984,51 +25328,67 @@ void main(){ gl_FragColor=texture2D(map,vUv);
       /* ---- the cab end: the gangway door (Classes 150 and 156), wipers, the light clusters, the coupler with its air
          pipes, the skirt and plough, the destination blind ---- */
       if(O.gang){ const Y=[0.2,0.27,0.34,w0+0.012,w2-0.022,w2], xd=y=>fX(y,0)+0.007;
-        for(let i=0;i<Y.length-1;i++){ const ya=Y[i], yb=Y[i+1]; G.quad([xd(ya),ya,-0.04],[xd(ya),ya,0.04],[xd(yb),yb,0.04],[xd(yb),yb,-0.04],i===3?WIN:YEL,[1,0,0]);   /* the door, proud of the front */
-          for(const z of [-0.047,0.047]) rod3([xd(ya)-0.002,ya,z],[xd(yb)-0.002,yb,z],0.012,BLK); }   /* and its frame, following the front's lean */
-        rod3([xd(w2)-0.002,w2,-0.047],[xd(w2)-0.002,w2,0.047],0.012,BLK); B(xd(0.36),0.36,0.026,0.006,0.03,0.008,STEEL); }
+        for(let i=0;i<Y.length-1;i++){ const ya=Y[i], yb=Y[i+1]; G.quad([xd(ya),ya,-0.04],[xd(ya),ya,0.04],[xd(yb),yb,0.04],[xd(yb),yb,-0.04],i===3?WIN:O.gdc?O.gdc(i):YEL,[1,0,0]);   /* the door, proud of the front */
+          for(const z of [-0.047,0.047]) rod3([xd(ya)-0.002,ya,z],[xd(yb)-0.002,yb,z],O.tube?0.007:0.012,BLK); }   /* and its frame, following the front's lean (thinner on the tube trains' door) */
+        rod3([xd(w2)-0.002,w2,-0.047],[xd(w2)-0.002,w2,0.047],O.tube?0.007:0.012,BLK); B(xd(0.36),0.36,0.026,0.006,0.03,0.008,STEEL); }
       else { const y=(w2+yc)/2+0.002; LX(fX(y,0)+0.003,y,0,0.16,0.016,1,RUB); LX(fX(y,0)+0.0042,y,0,0.15,0.01,1,C('#e8a23a')); }   /* the destination display over the windscreen */
+      if(O.hc){ const yh=O.hc; B(fX(yh,0)-0.004,yh,0,0.016,0.03,0.085,BLK); LX(fX(yh,0)+0.007,yh,0,0.06,0.016,1,BLIND); }   /* the headcode or route box */
+      if(O.dest){ const yh=0.535; B(fX(yh,0)-0.002,yh,0,0.012,0.03,0.11,BLK); LX(fX(yh,0)+0.0045,yh,0,0.09,0.018,1,BLIND); }   /* the destination blind */
       both(s=>{ const z=s*(k==='c170'?0.12:0.135), y=k==='c170'?0.29:0.3, x=fX(y,z);
-        B(x+0.004,y,z,0.012,0.042,0.075,RUB); discX(x+0.011,y,z-s*0.02,0.013,1,LENS,10); discX(x+0.011,y,z+s*0.006,0.011,1,LENS,10); discX(x+0.011,y,z+s*0.028,0.009,1,RLENS,8);
+        if(O.lamps==='marker'){ const ym=O.ly||0.258, zm=s*0.15, xm=fX(ym,zm); B(xm+0.002,ym,zm,0.008,0.028,0.032,RUB); discX(xm+0.0065,ym,zm,0.011,1,s>0?LENS:RLENS,8); }
+        else { B(x+0.004,y,z,0.012,0.042,0.075,RUB); discX(x+0.011,y,z-s*0.02,0.013,1,LENS,10); discX(x+0.011,y,z+s*0.006,0.011,1,LENS,10); discX(x+0.011,y,z+s*0.028,0.009,1,RLENS,8); }
         const zw=O.gang?0.1:0.07; rod3([fX(w0+0.012,s*zw)+0.005,w0+0.012,s*zw],[fX(w0+0.075,s*(zw-0.04))+0.005,w0+0.075,s*(zw-0.04)],0.004,BLK);   /* wipers */
         rod3([xc+0.01,0.14,s*0.04],[xc+0.032,0.1,s*0.05],0.01,BLK); });
-      B(xc+0.012,0.15,0,0.04,0.035,0.06,BLK); B(xc+0.037,0.15,0,0.012,0.05,0.07,DK); B(xc+0.045,0.15,0,0.006,0.03,0.05,STEEL);   /* the coupler */
-      G.hexa([[xc-0.03,0.04,-0.19],[xc+0.015,0.035,-0.07],[xc+0.015,0.035,0.07],[xc-0.03,0.04,0.19],[xc-0.03,0.12,-0.2],[xc-0.005,0.12,-0.07],[xc-0.005,0.12,0.07],[xc-0.03,0.12,0.2]],BLK);   /* skirt and plough */
+      if(O.buf){ const d=xc-0.8; both(s=>{ const zb=s*0.135; coneX(0.802+d,0.826+d,0.17,zb,0.016,0.016,BLK,6); coneX(0.824+d,0.838+d,0.17,zb,0.01,0.01,STEEL,5); G.cyl(0.839+d,0.17,zb,0.026,0.006,'x',STEEL,8); });
+        B(0.803+d,0.17,0,0.01,0.05,0.4,BLK); B(0.82+d,0.168,0,0.03,0.014,0.014,BLK); B(0.835+d,0.163,0,0.01,0.01,0.026,STEEL); }   /* buffer beam, buffers, drawhook */
+      else { B(xc+0.012,0.15,0,0.04,0.035,0.06,BLK); B(xc+0.037,0.15,0,0.012,0.05,0.07,DK); B(xc+0.045,0.15,0,0.006,0.03,0.05,STEEL); }   /* the coupler */
+      if(!O.buf&&!O.tube) G.hexa([[xc-0.03,0.04,-0.19],[xc+0.015,0.035,-0.07],[xc+0.015,0.035,0.07],[xc-0.03,0.04,0.19],[xc-0.03,0.12,-0.2],[xc-0.005,0.12,-0.07],[xc-0.005,0.12,0.07],[xc-0.03,0.12,0.2]],BLK);   /* skirt and plough */
       /* ---- the back: the gangway's rubber bellows and a small coupler to the next car ---- */
-      B(XB-0.006,0.39,0,0.012,0.36,0.17,RUB); B(XB-0.012,0.39,0,0.004,0.31,0.12,DK); B(XB-0.015,0.15,0,0.03,0.035,0.05,BLK);
+      if(O.tube){ B(XB-0.003,0.37,0,0.006,0.31,0.1,DK); LX(XB-0.0065,0.45,0,0.06,0.08,-1,WIN); }   /* a tube car's plain end and its door */
+      else { B(XB-0.006,0.39,0,0.012,0.36,0.17,RUB); B(XB-0.012,0.39,0,0.004,0.31,0.12,DK); }
+      B(XB-0.015,0.15,0,0.03,0.035,0.05,BLK);
     }
     /* ---- the sides: the doors (slam doors with droplights, the cab doors, sliding or plug doors with their windows), the
        windows filling the panels between them, the Class 121's cream lines, the cantrail gutter ---- */
     both(s=>{ const z=s*(W+0.0012), z2=s*(W+0.0024), z3=s*(W+0.0034), z4=s*(W+0.0044);
       for(const [x,w,kind] of O.doors){
         if(kind==='slam'){ for(const d of [-w/2,w/2]) LZ(x+d,0.37,z2,0.003,0.33,s,SEAM); LZ(x,0.535,z2,w,0.003,s,SEAM); LZ(x,0.474,z3,w-0.016,0.08,s,WIN); B(x+w*0.3,0.37,s*(W+0.004),0.004,0.03,0.004,STEEL); continue; }
-        if(kind==='cab'){ for(const d of [-w/2,w/2]) LZ(x+d,0.385,z2,0.003,0.33,s,SEAM); LZ(x,0.55,z2,w,0.003,s,SEAM); LZ(x,0.485,z3,w-0.012,0.08,s,WIN); B(x+w*0.3,0.37,s*(W+0.004),0.004,0.02,0.004,STEEL); continue; }
-        LZ(x,0.385,z2,w,0.34,s,RUB); LZ(x,0.385,z3,w-0.007,0.33,s,DOOR);
-        if(kind==='one') LZ(x,0.48,z4,w-0.026,0.1,s,WIN); else { for(const d of [-w/4,w/4]) LZ(x+d,0.48,z4,w/2-0.022,0.1,s,WIN); LZ(x,0.385,z4,0.002,0.33,s,RUB); }
+        if(kind==='cab'){ for(const d of [-w/2,w/2]) LZ(x+d,dy,z2,0.003,dh-0.01,s,SEAM); LZ(x,dy+dh/2-0.005,z2,w,0.003,s,SEAM); LZ(x,dwy+0.005,z3,w-0.012,0.08,s,WIN); B(x+w*0.3,dy-0.015,s*(W+0.004),0.004,0.02,0.004,STEEL); continue; }
+        LZ(x,dy,z2,w,dh,s,RUB); LZ(x,dy,z3,w-0.007,dh-0.01,s,DOOR);
+        if(O.dlow){ const y0=dy-dh/2+0.005; LZ(x,(y0+O.dlow)/2,s*(W+0.0039),w-0.007,O.dlow-y0,s,BODY); }   /* (the Class 455's doors: blue below the grey) */
+        if(kind==='one') LZ(x,dwy,z4,w-0.026,dwh,s,WIN); else { for(const d of [-w/4,w/4]) LZ(x+d,dwy,z4,w/2-0.022,dwh,s,WIN); LZ(x,dy,z4,0.002,dh-0.01,s,RUB); }
         B(x,0.21,s*(W-0.004),w,0.008,0.016,DK); }
       const [wy,wh,ww,wp]=O.win, obs=O.doors.map(([x,w])=>[x-w/2-0.012,x+w/2+0.012]).concat([[O.sx,9],[-9,O.dbl?-O.sx:-0.76]]).sort((a,b)=>a[0]-b[0]);
       for(let i=0;i<obs.length-1;i++){ const a=obs[i][1], b=obs[i+1][0], n=Math.floor((b-a)/wp); if(n<1) continue; const pw=(b-a)/n, w=Math.min(ww,pw-0.012);
         for(let j=0;j<n;j++){ const x=a+pw*(j+0.5); LZ(x,wy,z2,w,wh,s,RUB); LZ(x,wy,z3,w-0.008,wh-0.01,s,WIN); } }
       if(O.dbl){ LZ(0,0.405,z3,1.5,0.007,s,ST); LZ(0,0.545,z3,1.5,0.006,s,ST); }   /* the cream lines */
-      else LZ(-0.06,yc-0.003,z2,1.4,0.004,s,SEAM);
+      else LZ(-0.06,O.seamY||yc-0.003,z2,1.4,0.004,s,SEAM);
       LZ(0,0.2,z2,O.dbl?1.56:1.6,0.004,s,DK); });
     /* ---- the roof: the Class 121's rain strips, round ventilators and exhaust pipes; the others' exhaust stack and
        ventilator domes, or air-conditioning pods (Classes 170 and 166) ---- */
     const yt=0.618;
     if(O.dbl){ both(s=>rod3([-0.72,0.597,s*0.17],[0.72,0.597,s*0.17],0.006,ROOFDK)); for(let i=0;i<8;i++) G.cyl(-0.56+i*0.16,0.62,0,0.016,0.012,'y',ROOFDK,5);
       for(const x of [-0.6,0.6]) G.cyl(x,0.632,0.12,0.011,0.04,'y',BLK,6); }
+    else if(O.elec){ if(k==='cep'){ both(s=>rod3([-0.72,0.597,s*0.17],[0.66,0.597,s*0.17],0.006,ROOFDK)); for(let i=0;i<7;i++) G.cyl(-0.54+i*0.17,0.62,0,0.016,0.012,'y',ROOFDK,5); }   /* rain strips and ventilators */
+      else if(O.tube) for(let i=0;i<4;i++) B(-0.48+i*0.3,yt+0.003,0,0.07,0.01,0.05,ROOFDK);
+      else for(let i=0;i<5;i++){ const x=-0.4+i*0.2; G.cyl(x,yt+0.002,0,0.03,0.008,'y',ROOFDK,10); discY(x,yt+0.0065,0,0,0.024,ROOFGR,10); } }
     else { B(-0.62,yt+0.01,0.05,0.05,0.02,0.04,DK); G.cyl(-0.62,yt+0.03,0.05,0.012,0.03,'y',BLK,8);
       if(k==='c170'||k==='c166') for(const x of [-0.3,0.25]){ B(x,yt+0.008,0,0.24,0.026,0.2,ROOFDK); LY(x,yt+0.0215,0,0.22,0.18,ROOF); for(let i=0;i<4;i++) LY(x-0.075+i*0.05,yt+0.022,0,0.012,0.16,ROOFGR); }
       else for(let i=0;i<5;i++){ const x=-0.4+i*0.2; G.cyl(x,yt+0.002,0,0.03,0.008,'y',ROOFDK,10); discY(x,yt+0.0065,0,0,0.024,ROOFGR,10); } }
     /* ---- underframe: the solebar, the engine raft (the Class 121's two engines and gearboxes), the fuel tank, the
        equipment cases and air tanks ---- */
-    if(O.dbl) B(0,0.18,0,1.6,0.03,0.4,UF); else B(0,0.162,0,1.6,0.026,0.4,UF);   /* (the Class 121's body comes down to 0.195) */
+    if(O.dbl||O.buf) B(0,0.18,0,1.6,0.03,0.4,UF); else B(0,0.162,0,1.6,0.026,0.4,UF);   /* (the Class 121's body comes down to 0.195) */
     if(O.dbl){ for(const x of [-0.16,0.16]){ B(x,0.12,0,0.15,0.08,0.24,BLK); B(x+(x>0?-0.105:0.105),0.12,0,0.04,0.06,0.16,DK); }
       B(0,0.12,0,0.06,0.07,0.32,DK); both(s=>{ for(const x of [-0.16,0.16]) B(x,0.15,s*0.13,0.12,0.012,0.012,STEEL); }); }
+    else if(O.elec){ B(-0.08,0.11,0,0.38,0.075,0.3,BLK); both(s=>{ for(let q=0;q<3;q++) LZ(-0.2+q*0.12,0.11,s*0.1505,0.09,0.055,s,GRY); }); B(0.2,0.115,0,0.16,0.06,0.3,DK); }   /* the electrics' resistances and switchgear */
     else { B(-0.12,0.108,0,0.34,0.08,0.3,BLK); both(s=>{ for(let q=0;q<5;q++) LZ(-0.24+q*0.06,0.11,s*0.1505,0.04,0.05,s,GRY); });
       B(0.2,0.115,0,0.18,0.07,0.32,DK); both(s=>{ for(const x of [0.14,0.26]) LZ(x,0.115,s*0.1605,0.006,0.07,s,UF); }); }
     both(s=>G.cyl(0,0.12,s*0.172,0.022,0.1,'x',DK,8));
-    return {eng:G, ...heroBoBo(sp)};
+    /* the tube trains: squash the whole car (above the floor line) to their small size, the normals with it */
+    if(O.sq){ const [sy,sz]=O.sq, p=G.p, n=G.n; for(let i=0;i<p.length;i+=3){ if(p[i+1]>0.17) p[i+1]=0.17+(p[i+1]-0.17)*sy; p[i+2]*=sz;
+      const nx=n[i], ny=n[i+1]/sy, nz=n[i+2]/sz, l=Math.hypot(nx,ny,nz)||1; n[i]=nx/l; n[i+1]=ny/l; n[i+2]=nz/l; } }
+    const BB=heroBoBo(sp); if(O.shoe) heroShoes(BB.bog,sp);
+    return {eng:G, ...BB};
   }
   /* ---- Class 158 express diesel unit (1989; sold on its own as trainmasters.engine.c158): one car of the two-car unit in two
      carriage places on two four-wheeled bogies (the other car is the same, turned round: pcR / pcF). The front (+x): a
@@ -26836,14 +27196,16 @@ void main(){ gl_FragColor=texture2D(map,vUv);
      Smooth aluminium sides, a row of large windows, the cab door and two plug doors, a gold line under the windows with
      a fine white one below, both sweeping down along the nose; a single-arm pantograph on the roof; a skirt over the
      underfloor diesel power pack and fuel tank. Dark green, no logo, no numbers. ---- */
-  function heroC800(L,sp){
+  function heroC800(L,sp,k){ const J=k==='c395';   /* (30 Nov 2026, pack Electric & tube trains: J, the Class 395 Javelin of 2009, its Hitachi cousin: a longer, more pointed nose, more and smaller windows, no diesel engine, third-rail shoes on the bogies) */
     const C=h=>new THREE.Color(h), GN=C(L.body), GLD=C(L.stripe||'#c9a14a'), WHT=C(L.band||'#e8e6dc'), YEL=C(L.ends||'#f2c230'), ROOF=C(L.roof||'#2a2d2f'),
       BLK=C('#121212'), DK=C('#262829'), UF=C('#1c1d1e'), STEEL=C('#aab0b5'), WIN=C('#1a242c'), RUB=C('#0b0b0b'), LENS=C('#fff6dc'), RLENS=C('#c0392b'),
       SEAM=GN.clone().multiplyScalar(0.7), GRY=C('#3a3d40'), PAN=C('#a9adb1'), CER=C('#5a4a3a');
     const G=new Geo(), {B,LZ,LX,rod3,discX}=heroKit(G), both=f=>{ f(1); f(-1); };
     const XB=-0.8, W=0.205, YC=0.585, yw0=0.425, yw1=0.556, yy=0.35;
     /* the nose's profile, bottom to top: [y, front x, half width, corner radius in plan] */
-    const P=[[0.17,0.86,W,0.13],[0.2,0.888,W,0.14],[0.24,0.9,W,0.145],[0.28,0.895,W,0.145],[0.32,0.872,W,0.142],[yy,0.845,W,0.14],[0.39,0.79,W-0.001,0.136],
+    const P=J?[[0.17,0.88,W,0.17],[0.2,0.905,W,0.18],[0.24,0.915,W,0.185],[0.28,0.908,W,0.185],[0.32,0.882,W,0.18],[yy,0.852,W,0.176],[0.39,0.79,W-0.001,0.17],
+      [yw0,0.728,W-0.002,0.162],[0.46,0.656,W-0.003,0.15],[0.5,0.58,W-0.004,0.138],[0.53,0.524,W-0.005,0.125],[yw1,0.474,W-0.007,0.11],[YC,0.414,W-0.012,0.095],
+      [0.603,0.356,0.178,0.075],[0.616,0.288,0.13,0.05],[0.623,0.22,0.08,0.03]]:[[0.17,0.86,W,0.13],[0.2,0.888,W,0.14],[0.24,0.9,W,0.145],[0.28,0.895,W,0.145],[0.32,0.872,W,0.142],[yy,0.845,W,0.14],[0.39,0.79,W-0.001,0.136],
       [yw0,0.735,W-0.002,0.132],[0.46,0.67,W-0.003,0.126],[0.5,0.595,W-0.004,0.118],[0.53,0.54,W-0.005,0.11],[yw1,0.49,W-0.007,0.1],[YC,0.43,W-0.012,0.09],
       [0.603,0.37,0.178,0.075],[0.616,0.3,0.13,0.05],[0.623,0.23,0.08,0.03]];
     const S=P.map(([y,f,w,r])=>({y,f,b:y<=YC?XB:y<0.61?XB+0.006:XB+0.016,w,r}));
@@ -26877,7 +27239,8 @@ void main(){ gl_FragColor=texture2D(map,vUv);
       const door=x=>{ for(const d of [-0.03,0.03]) LZ(x+d,0.37,z,0.003,0.32,s,SEAM); LZ(x,0.531,z,0.063,0.003,s,SEAM); LZ(x,0.47,z2,0.028,0.07,s,WIN); };
       door(0.38); door(0.27); door(-0.72);
       LZ(0.38,0.472,s*(W+0.003),0.036,0.06,s,WIN);
-      for(let i=0;i<7;i++){ const x=0.17-i*0.125; LZ(x,0.475,z,0.1,0.075,s,RUB); LZ(x,0.475,z2,0.092,0.067,s,WIN); }
+      if(J) for(let i=0;i<8;i++){ const x=0.16-i*0.108; LZ(x,0.475,z,0.082,0.07,s,RUB); LZ(x,0.475,z2,0.074,0.062,s,WIN); }
+      else for(let i=0;i<7;i++){ const x=0.17-i*0.125; LZ(x,0.475,z,0.1,0.075,s,RUB); LZ(x,0.475,z2,0.092,0.067,s,WIN); }
       for(const x of [-0.78,0.325]) LZ(x,0.39,z,0.003,0.33,s,SEAM);
       rod3([0.345,0.3,s*(W+0.008)],[0.345,0.47,s*(W+0.008)],0.004,STEEL);
     });
@@ -26898,10 +27261,11 @@ void main(){ gl_FragColor=texture2D(map,vUv);
     B(-0.05,yt+0.006,0,0.3,0.012,0.15,ROOF.clone().multiplyScalar(0.8));
     /* underframe: the skirt between the bogies over the diesel power pack, its fuel tank and the radiator grille */
     B(-0.02,0.165,0,1.5,0.026,0.4,UF);
-    both(s=>{ B(-0.02,0.15,s*0.199,0.42,0.06,0.008,GRY); for(const x of [-0.2,-0.06,0.08]) LZ(x,0.15,s*0.2032,0.004,0.06,s,DK); LZ(0.15,0.15,s*0.2032,0.06,0.04,s,BLK); });
+    both(s=>{ B(-0.02,0.15,s*0.199,0.42,0.06,0.008,GRY); for(const x of [-0.2,-0.06,0.08]) LZ(x,0.15,s*0.2032,0.004,0.06,s,DK); if(!J) LZ(0.15,0.15,s*0.2032,0.06,0.04,s,BLK); });   /* (the Javelin: no radiator grille) */
     B(-0.02,0.115,0,0.42,0.07,0.34,BLK);
     G.hexa([[0.72,0.06,-0.19],[0.86,0.08,-0.09],[0.86,0.08,0.09],[0.72,0.06,0.19],[0.72,0.17,-0.2],[0.88,0.17,-0.09],[0.88,0.17,0.09],[0.72,0.17,0.2]],DK);   /* the spoiler under the nose */
-    return {eng:G, ...heroBoBo(sp)};
+    const BB=heroBoBo(sp); if(J) heroShoes(BB.bog,sp);
+    return {eng:G, ...BB};
   }
   /* ---- Class 390 tilting train (2002; sold on its own as trainmasters.engine.c390): its driving car in two carriage places
      on two four-wheeled bogies. The front (+x): a sharply raked, pointed nose rising in one long sweep from the low coupler
@@ -28314,6 +28678,13 @@ const SHED_HISTORY={
   re44:'From 1964 Switzerland built 277 of these neat, strong engines, and they became the backbone of the national railway: they hauled expresses, local trains and heavy goods trains alike, under the Gotthard and through the Alps. More than sixty years on many are still at work, often in pairs, and their cheerful two-tone horn is one of the best-known sounds in Switzerland.',
   ob1020:'When the war ended in 1945, more than forty of the big E 94 goods electrics were left in Austria, and the Austrian railway kept them as its Class 1020. For half a century they worked the steep mountain lines over the Arlberg and through the Tauern, hauling heavy goods trains and helping passenger trains up the passes. The last were retired in the 1990s, and several are kept by museums.',
   bb9200:'In 1957 France ordered ninety-two of these smart electric engines for its newly electrified main lines. A few were tuned to run at 124 mph and, from 1967, hauled the first regular French train to run that fast every day, an express from Paris to Toulouse. The rest worked expresses and goods trains for half a century, and the last were retired in the 2010s.',
+  etr300:'Three of these luxury trains were built in Italy in 1952 for a new express between Rome and Milan. At each end passengers sat in a glass-fronted lounge with the line rushing towards them, because the driver sat up above them in a little cab on the roof. The name Settebello, the "beautiful seven", comes from an Italian card game and from the seven cars of each train. They ran the route for more than thirty years, and one has been restored.',
+  gr685:'Italy built nearly four hundred of these 2-6-2s from 1912 for its fast passenger trains. Their four cylinders used the steam twice, first in two small ones and then in two big ones, which saved coal, and they were loved for their good looks and steady running. Many were later rebuilt with new valve gear, and they worked expresses up and down Italy for half a century. Several are still kept in working order today.',
+  ns1600:'In 1981 the Dutch railways bought fifty-eight electric engines from France, close cousins of a French class with the same "broken nose", and each was named after a Dutch town or city. They hauled intercity and international trains across the flat Dutch countryside, between the polders and the rivers, for decades, and became one of the best-known sights on the railways of the Netherlands.',
+  type12:'In 1939 Belgium built six streamlined Atlantics to haul light, fast expresses between Brussels and Ostend on the coast. Big driving wheels and a smooth casing let them reach over 100 mph on test, and they kept to fast timetables with trains of a few coaches. The war soon interrupted their work, but they ran on into the 1950s, and one of them is kept in the Belgian railway museum in Brussels.',
+  p36:'The P36 was built from 1950 to 1956 to haul the most important expresses in the Soviet Union, such as the overnight Red Arrow between Moscow and Leningrad. With its big boiler, smooth casing and roomy, warm cab it was a fine engine to work on, and 251 were built. They were the last new express steam engines of their country, and several have been restored to steam again for special trains.',
+  ol49:'Poland built 116 of these sturdy engines from 1951 to 1954 for passenger trains on its country lines. Simple and strong, they were cheap to run and easy to care for, and they worked all over Poland for forty years. At Wolsztyn, in the west of the country, they kept hauling ordinary passenger trains long after steam had gone almost everywhere else in Europe.',
+  cz498:'Czechoslovakia built fifty-five of these big three-cylinder engines in two batches, the first in 1946 and the second in 1954, for its fastest expresses across Bohemia and Moravia. Their long-legged look and sweeping smoke deflectors earned them the nickname "Albatross". In 1964 one of them reached about 100 mph on a test run, a record for steam in Czechoslovakia, and two are kept in working order today.',
   c121:'In 1960 a factory better known for making car bodies built sixteen single diesel railcars, each with a cab at both ends so that one driver could run it up and down a quiet branch line all day without ever turning round. People called them bubble cars. They shuttled to little country towns and along short city branches for more than forty years, some later worked as route-learning and parcels cars, and the last carried passengers until 2017. Several are kept on heritage railways today.',
   c150:'In the early 1980s British Rail needed to replace hundreds of tired old diesel units without spending much, and in 1984 the first Sprinters arrived from York, built on the body of the new electric trains. They were quicker, quieter and far more reliable than the old units, and more than a hundred and thirty sets followed. They are still busy today on local lines from Cornwall to the North, carrying shoppers, students and children to school.',
   c156:'From 1987 a Birmingham works built 114 of these two-car units to take over longer country and cross-country routes. Their doors are only near the ends of each car, so the seats between are quiet and comfortable for long journeys. They soon became the backbone of trains across the North and Scotland, and more than thirty-five years later almost all of them are still at work, many on the scenic lines through the hills.',
@@ -28337,6 +28708,11 @@ const SHED_HISTORY={
   es44:'GE\'s Evolution engines of the 2000s did the work of the old sixteen-cylinder diesels with only twelve cylinders, burning less fuel and making far less smoke. Thousands have been built since 2003, and today they are one of the commonest sights on American railroads, often three or four together at the head of a train of containers more than a mile long.',
   u25b:'General Electric had long made the electrical parts for other builders\' engines, and in 1959 it built a whole road diesel of its own. The U25B, nicknamed the "U-boat", was more powerful than anything its rivals sold, with a pressurised engine room that kept out the dust, and railroads bought nearly five hundred. It was the start of GE\'s rise to become America\'s leading diesel builder.',
   sw1500:'Every American railroad needs engines to sort wagons in its yards and fetch them from factories, and from 1966 the SW1500 was one of the favourites. About eight hundred were built, with the cab at one end so the crew could see the couplings, and they were so tough and simple that many still shunt in yards, ports and steelworks today.',
+  c395:'In 2009 Britain got its first high-speed trains for everyday journeys: twenty-nine six-car units built in Japan, cousins of the famous bullet trains. They race out of London on the high-speed line at 140 mph, then carry on along ordinary lines using the third rail, so seaside towns in Kent suddenly came much closer to the city. During the 2012 Olympic Games they shuttled visitors to the Olympic Park, and they were nicknamed the Javelins.',
+  c455:'Between 1982 and 1985 more than five hundred cars of these units were built in York for the busy suburban lines south of London, where the electricity comes from a third rail beside the track. They carried millions of commuters a year into the city, and in the 2000s most were given new motors and electronics that made them quieter and more reliable. Forty years on many are still at work.',
+  cep:'From 1956 the Southern Region built these four-car express units for the newly electrified lines to the Kent coast, and later for the line to Bournemouth. Slam doors lined their sides so that crowds of holiday-makers could get on and off quickly, and gangways ran right through the train. They worked for nearly fifty years, until 2005, and several are kept on heritage railways today.',
+  c483:'The railway on the Isle of Wight runs through a tunnel at Ryde that is too low for ordinary trains, so when its steam engines retired in 1966 old London tube trains were shipped across the water to take over. In 1989 the island got some newer ones, built in 1938 and rebuilt as Class 483. They rattled up and down the line from Ryde Pier to Shanklin for more than thirty years, the oldest trains carrying passengers in Britain, until they retired in 2021.',
+  tube38:'In 1938 London introduced a new tube train that set the pattern for decades: by hiding all the motors and switchgear under the floor, the whole of every car could carry passengers. Smooth, rounded and handsome, more than a thousand cars ran under the city for almost fifty years, and some later found a second home by the seaside on the Isle of Wight.',
   c800:'Built from 2014, many of them in a new factory in the north-east of England to a Japanese design, these trains took over the fast services from London to the West Country, Wales, Yorkshire and Scotland from 2017. Each one can run from the overhead wires or, where there are none, from diesel engines under its floors, changing over on the move. Hundreds of their cars now run on Britain\'s main lines.',
   saint:'In 1902 the Great Western built a bold new express engine with two big outside cylinders, a tapered boiler and long-travel valves, ideas gathered from America and France. Over seventy followed, many named after saints, ladies of legend and the heroes of famous novels. They ran the fastest expresses to the West Country and South Wales, and in 1924 one was rebuilt with smaller wheels to become the very first Hall.',
   nohab:'In 1954 a Swedish engine works began building diesels under licence from America, with the same rounded "bulldog" nose as the famous streamliners but on six-wheeled bogies for lighter European track. Denmark, Norway, Belgium, Luxembourg and Hungary bought them too. They were so well built that many ran for fifty years, and they are still loved across Scandinavia.',
