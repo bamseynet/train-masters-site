@@ -1373,7 +1373,7 @@ let autoRun=null;
 let modal=null;
 let shakeAt=-1; const combo={n:0,t:0};
 
-function newRail(N){ return {bits:new Uint8Array(N), kind:new Uint8Array(N), cost:new Float32Array(N), clear:new Uint8Array(N), money:START_FUNDS, stations:[], nextStation:1, signals:{}, decor:[], wear:new Float32Array(N), works:new Uint8Array(N), depots:[], nextDepot:1, autoRepair:true}; }
+function newRail(N){ return {bits:new Uint8Array(N), kind:new Uint8Array(N), cost:new Float32Array(N), clear:new Uint8Array(N), money:START_FUNDS, stations:[], nextStation:1, signals:{}, held:{}, decor:[], wear:new Float32Array(N), works:new Uint8Array(N), depots:[], nextDepot:1, autoRepair:true}; }
 const cIdx=(x,y)=>y*world.W+x;
 const cX=c=>c%world.W, cY=c=>(c/world.W)|0;
 function dirBit(a,b){ const W=world.W, d=b-a; if(d===-W)return 1; if(d===1&&cY(a)===cY(b))return 2; if(d===W)return 4; if(d===-1&&cY(a)===cY(b))return 8; return 0; }
@@ -1636,7 +1636,7 @@ function scheduleSave(){ clearTimeout(saveTimer); saveTimer=setTimeout(saveNow,5
 function saveNow(){ if(!rail||!world||Editor.active||(typeof Replay!=='undefined'&&Replay.active))return; clearTimeout(saveTimer); saveNowStore(gameData()); }
 function gameData(){
   const t=[]; for(let i=0;i<world.N;i++) if(rail.bits[i]) t.push([i,rail.bits[i],rail.kind[i],Math.round(rail.cost[i]),rail.clear[i]]);
-  const data={money:rail.money,t,signals:rail.signals,stations:rail.stations,nextStation:rail.nextStation,time:sim.time,nextTrain,
+  const data={money:rail.money,t,signals:rail.signals,held:rail.held||{},stations:rail.stations,nextStation:rail.nextStation,time:sim.time,nextTrain,
     trains:trains.map(x=>({id:x.id,type:x.type,name:x.name,color:x.color,stops:x.stops,pattern:x.pattern,dwell:x.dwell,hold:x.hold,at:Math.max(0,x.stops.indexOf(x.lastStation)),dir:x.dir,load:x.load,loadFrom:x.loadFrom,livery:x.livery,tt:x.tt||null,fullLoad:!!x.fullLoad})),
     flyVer:1, playedAt:Date.now(), ind:rail.ind.map(o=>({s:o.stock,m:Math.round(o.made),v:Math.round(o.moved),r:Math.round(o.recv)})),delivered:rail.delivered,contracts:rail.contracts,offers:rail.offers||[],goalsDone:rail.goalsDone,stats:rail.stats,nextContract:rail.nextContract,nextOffer:rail.nextOffer,linked:rail.linked,wx:rail.wx,company:rail.company,rival:RV?(()=>{ const t=[]; for(let i=0;i<world.N;i++) if(RV.bits[i]) t.push(i,RV.bits[i],RV.kind[i]); const {bits,kind,clear,ver,...o}=RV; return {...o,t,lines:RV.lines.map(({P,...l})=>l),building:RV.building?(({P,...b})=>b)(RV.building):null}; })():null,
     seed:state.seed,size:state.size,coast:state.coast,region:world.regionName,mode:state.mode,mapId:state.mapId,scnId:state.scnId,scenario:rail.scenario||null,sandbox:!!rail.sandbox,wxOff:!!rail.wxOff,rivalOff:!!rail.rivalOff,
@@ -1654,7 +1654,7 @@ function loadRail(){
     const d=pendingLoad || JSON.parse(localStorage.getItem(saveKey())||'null'); pendingLoad=null;
     if(d&&Array.isArray(d.t)){
       rail.money=d.money; for(const [i,b,k,c,cl] of d.t){ if(i<world.N){rail.bits[i]=b;rail.kind[i]=k;rail.cost[i]=c;rail.clear[i]=cl;} }
-      rail.signals=d.signals||{}; rail.stations=d.stations||[]; rail.nextStation=d.nextStation||(rail.stations.length+1);
+      rail.signals=d.signals||{}; rail.held=d.held||{}; rail.stations=d.stations||[]; rail.nextStation=d.nextStation||(rail.stations.length+1);
       if(d.time) sim.time=d.time; nextTrain=d.nextTrain||1;
       if(Array.isArray(d.wear)) for(let k=0;k+1<d.wear.length;k+=2) if(d.wear[k]<world.N) rail.wear[d.wear[k]]=d.wear[k+1]/1000;
       rail.sandbox=!!d.sandbox; rail.wxOff=!!d.wxOff; rail.rivalOff=!!d.rivalOff; rail.wearOn=!!d.wearOn; rail.wearWarned=!!d.wearWarned; rail.wearNag=d.wearNag||null;
@@ -3092,6 +3092,7 @@ function openSettings(idx=0){
     {label:`Display mode when idle: ${settings.displayIdle?settings.displayIdle+' min':'Off'} ${isPro()?'':PRO_TAG}`,detail:'Starts by itself when nobody has pressed a button for a while',fn:proGate(()=>{ const o=[0,5,10,20]; settings.displayIdle=o[(o.indexOf(settings.displayIdle||0)+1)%o.length]; saveSettings(); openSettings(17); }),cost:'Change'},
     {label:`End-of-day postcard: ${settings.postcard?'On':'Off'}`,detail:'A cheerful card at the end of each game day: passengers, goods and a favourite moment',fn:()=>{ settings.postcard=!settings.postcard; again(18)(); },cost:'Change'},
     {label:`Text size: ${TEXT_SIZES[settings.textSize||0][0]}`,detail:'Bigger writing on cards, menus and messages',fn:()=>{ settings.textSize=((settings.textSize||0)+1)%TEXT_SIZES.length; applyTextSize(); again(19)(); },cost:'Change'},
+    ...(EDITION!=='pro'&&EDITION!=='web'?[{label:'Restore purchases',detail:'Brings back Pro and engines bought on this store account',fn:()=>ProStore.restore(),cost:'Restore'}]:[]),   /* GE4 */
     {label:'Sound credits',detail:'The real steam recordings in the game',fn:()=>openModal({title:'Sound credits',text:'Steam exhaust beats: GWR 2800-class no. 2807 leaving Toddington, recorded by David J. Pitt (radio aporee, public domain).<br><br>Drain-cock steam: locomotive 06-018, Work With Sounds / Technical Museum of Slovenia, recorded by Boštjan Troha (CC BY 4.0).',items:[{label:'Back',fn:()=>openSettings()}],onCancel:()=>openSettings()})},
     {label:'How to play',fn:openHowTo},
     {label:'Done',fn:()=>{}},
@@ -4157,11 +4158,17 @@ function stationFarms(st){
 
 /* --- signals --- */
 const sigAt=c=>rail.signals[c]|0;
+/* MC1 hand signals (Pro; Peter, 30 Nov 2026: "manual control of signals"). rail.held[c]: the signal's directions (bits) the player
+   holds at danger. A train reaching a held signal waits there, calmly (no stuck-train card: it has no train to blame) and, unless
+   settings.heldGoRound (off: to try both ways, Peter: "we'll need to test the pros and cons"), it does not go another way round. */
+const heldAt=(c,bit)=>!!(rail.held&&((rail.held[c]|0)&bit));
+function setHeld(c,bit,on){ if(!rail.held) rail.held={}; const m=on?(rail.held[c]|0)|bit:(rail.held[c]|0)&~bit; if(m) rail.held[c]=m; else delete rail.held[c]; Sound.signal(); dirty=true; }
 function setSignal(c,mask,quiet){
   if(mask&&isFlyover(c)){ if(!quiet){ Sound.blocked(); toast("Signals can't go on a flyover — put it on the track either side",true); } return; }   // never reserved, so it would always show red
   const before=rail.signals[c]|0;
   undoStack.push({group:++groupSeq,tiles:[],money:rail.money,signal:{c,before}});
   if(mask) rail.signals[c]=mask; else delete rail.signals[c];
+  if(rail.held&&rail.held[c]){ const h=rail.held[c]&mask; if(h) rail.held[c]=h; else delete rail.held[c]; }   /* a hand hold goes with its signal */
   if(!quiet){ Sound.signal(); }
   afterChange();
 }
@@ -4186,6 +4193,9 @@ function signalMenu(c){
     {label:`Signal for ${dirName(b)} trains ${arrow(b)}`,detail:'Trains going this way stop here if the line ahead is taken',fn:()=>setSignal(c,b),cost:cur===b?'current':''},
     {label:'Two-way signal',detail:'Trains in either direction can wait here',fn:()=>setSignal(c,a|b),cost:cur===(a|b)?'current':''},
   ];
+  for(const bit of [a,b]) if(cur&bit){ const h=heldAt(c,bit), lk=isPro()?'':' '+PRO_TAG;   /* MC1 */
+    items.push(h?{label:`Clear the ${dirName(bit)} signal ${arrow(bit)}: let it work by itself`,detail:'You are holding it at red by hand · trains carry on when the line ahead is clear',fn:proGate(()=>{ setHeld(c,bit,false); toast('Signal cleared: it works by itself again'); })}
+                :{label:`Hold the ${dirName(bit)} signal at red ${arrow(bit)}${lk}`,detail:'By hand: trains wait here until you clear it',fn:proGate(()=>{ setHeld(c,bit,true); toast('Signal held at red: trains will wait here'); })}); }
   if(cur) items.push({label:'Remove the signal',fn:()=>setSignal(c,0)});
   const lp=loopPlan(c,loopLenFor(longestTrain()));
   items.push(lp.ok ? {label:'Build a passing loop here',detail:money()&&lp.cost>rail.money?`Not enough money — it costs ${fmt(lp.cost)} and you have ${fmt(rail.money)}`:`A ${lp.main.length}-tile second track beside this line, with signals, so trains can pass (fits your longest train)`,cost:price(lp.cost),disabled:money()&&lp.cost>rail.money,fn:()=>buildLoop(lp)}
@@ -5150,6 +5160,7 @@ function tryExtend(t){
     for(const c of xs){ resv[c]=t.id; t.res.add(c); }
     t.resEnd=t.secEnd; t.secEnd=-1; t.blocker=0; t.want=null; return true;
   }
+  { const hc=P.tiles[t.resEnd]; if(t.resEnd<n-1&&heldAt(hc,dirBit(hc,P.tiles[t.resEnd+1]))){ t.heldBy=hc; t.blocker=0; t.want=null; t.yielded=false; return false; } t.heldBy=null; }   /* MC1: a signal held at red by hand */
   let j=t.resEnd+1; const add=[];
   while(j<n){ add.push(P.tiles[j]); if(isSafe(P,j)) break; j++; }
   if(!add.length) return false;
@@ -5424,6 +5435,7 @@ function trainStatus(t){
     case 'held': return `Held at ${cur?cur.name:'?'}`;
     case 'waitline': return `${t.stuck?'Stuck':'Waiting'} at ${cur?cur.name:'?'} — the line to ${nx?nx.name:'?'} is in use${b?' by '+b.name:''}`;
     case 'moving': { const to=stationById(t.nextStationId);
+      if(t.waiting&&t.heldBy!=null) return `Held at the signal by you · then on to ${to?to.name:'?'}`;   /* MC1 */
       if(t.waiting){ const sg=stationAt(t.path.tiles[t.resEnd]); return `${t.stuck?'Stuck':'Waiting'} at ${sg?sg.name:'a signal'}${b?' for '+b.name:''} · then on to ${to?to.name:'?'}`; }
       return `Running to ${to?to.name:'?'}${t.eta?' · due '+clockTxt(t.eta):''}`; }
     case 'noroute': return `No track route to ${t.blockedName||'next stop'} — check the line`;
@@ -5477,8 +5489,9 @@ function simUpdate(rdt){
     t.waiting = t.resEnd<last && rem<TS*0.25 && t.v<TS*0.2;
     if(t.waiting){
       t.waitT+=gdt;
-      const toSt=stationById(t.nextStationId), goal=P.tiles[last];
-      if(t.waitT>1.5 && sim.time>=(t.nextAlt||0) && altOf(toSt) && ((resv[goal]&&resv[goal]!==t.id)||trains.some(u=>u!==t&&u.state==='moving'&&u.path&&u.path.tiles[u.path.tiles.length-1]===goal))){   /* 22 Nov 2026: its platform is taken: switch to the free one */
+      const toSt=stationById(t.nextStationId), goal=P.tiles[last], byHand=t.heldBy!=null&&!settings.heldGoRound;   /* MC1: held by hand: wait, don't go round */
+      if(byHand){}
+      else if(t.waitT>1.5 && sim.time>=(t.nextAlt||0) && altOf(toSt) && ((resv[goal]&&resv[goal]!==t.id)||trains.some(u=>u!==t&&u.state==='moving'&&u.path&&u.path.tiles[u.path.tiles.length-1]===goal))){   /* 22 Nov 2026: its platform is taken: switch to the free one */
         t.nextAlt=sim.time+1;
         const here=P.tiles[t.resEnd], entry=t.resEnd>0?dirBit(here,P.tiles[t.resEnd-1]):0, b=pickPlatform(t,toSt,here,entry);
         if(b&&b.g!==goal&&b.score<500){ const NP=buildPath(b.r), keepTrail=t.trail; startPath(t,NP,0); t.trail=keepTrail; continue; }
@@ -5540,7 +5553,7 @@ function openTrains(idx){
   for(const t of trains) items.push({pre:`<span class="dot" style="background:${t.color}"></span>`,label:t.name+(stars.includes(t)?' <span class="star" title="One of the best earners today">★</span>':''),detail:`${trainStatus(t)}<br>${t.stops.map(id=>(stationById(id)||{}).name).filter(Boolean).join(t.pattern==='loop'?' → ':' ⇄ ')}`,fn:()=>trainMenu(t)});
   items.push({label:`Replay ${isPro()?'':PRO_TAG}`,detail:(()=>{ const S=Recorder.span(); return S?`Rewind and watch the last ${Math.round((S.t1-S.t0)/60*10)/10} game hours again`:'Recording starts when your trains run'; })(),fn:proGate(()=>{ const S=Recorder.span(); Replay.start({from:S?S.t0:0,at:S?Math.max(S.t0,S.t1-60):0}); })});
   items.push({label:`Your company: ${rail.company.name}`,detail:'Rename it and choose company colours for your trains',fn:()=>openCompany()});
-  if(rivalOn()) items.push({label:`Rival: ${RV.name}`,detail:`${RV.lines.length} line${RV.lines.length===1?'':'s'} · league table`,fn:()=>openRival()});
+  if(rivalOn()) items.push({label:`Rival: ${RV.name}`,detail:`${RV.lines.length} line${RV.lines.length===1?'':'s'} · how your two railways are getting on`,fn:()=>openRival()});
   items.push({label:'Industries & cargo',detail:`${world.industries.length} industries · which station serves what`,fn:()=>openIndustries()});
   if(rail.stations.length) items.push({label:'Station departure boards',detail:`${rail.stations.length} station${rail.stations.length===1?'':'s'}`,fn:()=>openBoards()});
   const back=()=>{ const f=trainsShed; trainsShed=null; if(f) f(); };
@@ -5554,8 +5567,11 @@ function openTrains(idx){
    departure boards), whose Back returns to the shed (trainsShed). Where the shed cannot open, or List view was chosen this visit:
    Trains & timetables, as before. */
 var trainsShed=null;   /* set while Trains & timetables was opened from the shed: how to get back there */
+/* GE2 / GE6 (sales research, Peter 30 Nov 2026: "Do ge2-ge6"): until the player has a train, Trains opens on "Your engines" (the
+   guide's "buy a train" step is about game money, not the shop), with the gift engine on the turntable when there is one */
 function trainsButton(){ trainsShed=null; if(modal) closeModal();
-  if(!trainListOnce&&Shed.can()){ trainFind.q=''; trainFind.chip='all'; if(Shed.open(null,null,{tab:1})&&Shed.active) return; }
+  if(!trainListOnce&&Shed.can()){ trainFind.q=''; trainFind.chip='all'; const first=!trains.length, g=first&&Gift.type()&&!typeLocked(Gift.type())?Gift.type():null;
+    if(Shed.open(g,null,{tab:first?0:1})&&Shed.active) return; }
   if(!modal) openTrains(); }
 let trainTab=0;   /* the last tab of "Choose a train", remembered for this session */
 function buyTrain(idx,tab){
@@ -5617,7 +5633,8 @@ function trainItems(tab,card){
     if(!P.length) items.push({heading:true,disabled:true,label:'Engine packs are on the way.'});
     return items; }
   if(tab===0){
-    for(const g of GROUPS){ const list=shown(g).filter(([k])=>!typeLocked(k)); if(!list.length) continue; sec(g);
+    const gift=tabbed&&Gift.type()&&TRAIN_TYPES[Gift.type()]&&!typeLocked(Gift.type())?Gift.type():null;   /* GE6: the gift engine first, in its own section */
+    for(const g of (gift?['gift',...GROUPS]:GROUPS)){ const list=g==='gift'?[[gift,TRAIN_TYPES[gift]]]:shown(g).filter(([k])=>!typeLocked(k)&&k!==gift); if(!list.length) continue; sec(g==='gift'?'Your gift engine':g);
       for(const [k,ty] of list){ const n=ty.consist.length-ty.consist.filter(NOT_PAY).length;
         items.push({type:k,label:ty.name,cost:price(ty.cost),disabled:money()&&ty.cost>rail.money,fn:()=>pickStops({type:k},[]),
           detail:`${ty.era} · ${tabbed&&ENGINE_SKUS[k]?(Gift.owns(k)?'🎁 A gift to you · ':'Bought in the store · '):''}${ty.heritage?'Heritage Collection · ':''}${ty.desc} · ${ty.unit||`${n} ${ty.goods?'wagons':'coaches'}`} · ${Math.round(ty.speed*20)} mph${money()?` · ${fmt(ty.run)}/hr to run`:''}`}); } }
@@ -5630,12 +5647,14 @@ function trainItems(tab,card){
       else if((ty.pro||ty.heritage)&&!heritageOwned()) her.push(row(k,ty,g,HERITAGE_SKUS[k]||HERITAGE_SKU,!heritageLocked(k),(m,j)=>openHeritageCard(k,j))); }
     const fresh=newestFirst(famous.filter(r=>isNewItem(ENGINE_SKUS[r.type])),r=>ENGINE_SKUS[r.type],r=>r.type), rest=famous.filter(r=>!fresh.includes(r));
     for(const r of fresh) r.label+=NEW_TAG;
+    if(!isPro()){ sec('Train Masters Pro');   /* GE3: Pro near the top (it was the last of ~160 rows) */
+      items.push({label:'Train Masters Pro',detail:'The Heritage Collection plus sandbox, scenarios, driving, replays and more',real:true,cost:cost(PRO_SKU),find:'pro upgrade',tags:[],fn:(m,j)=>openUpsell(()=>buyTrain(j))}); }
     if(fresh.length){ sec('New engines'); items.push(...fresh); }
     if(rest.length){ sec('Famous engines, one at a time'); items.push(...rest); }
     if(!heritageOwned()){ sec('Heritage Collection');
       items.push({label:'The whole Heritage Collection',detail:`Seven famous engines in one purchase: ${HERITAGE_NAMES}`,real:true,cost:cost(HERITAGE_SKU),find:'heritage pack',tags:['heritage'],fn:(m,j)=>openHeritageCard(null,j)},...her); }
-    if(!isPro()){ sec('Train Masters Pro');
-      items.push({label:'Train Masters Pro',detail:'The Heritage Collection plus sandbox, scenarios, driving, replays and more',real:true,cost:cost(PRO_SKU),find:'pro upgrade',tags:[],fn:(m,j)=>openUpsell(()=>buyTrain(j))}); }
+    if(!web){ sec('Already bought?');   /* GE4: restoring is no longer only inside the Pro card */
+      items.push({label:'Restore purchases',detail:'Brings back Pro and engines bought on this store account (a new device, or after reinstalling)',find:'restore purchases',tags:[],cost:'Restore',fn:()=>ProStore.restore()}); }
     if(!items.some(i=>i.real)) items.unshift({heading:true,disabled:true,label:'You have every engine in the shop. More are on the way.'});
   }
   return items;
@@ -10282,8 +10301,8 @@ window.tmCanExit=()=>!Shed.active&&!Offers.peeking&&!trackEdit&&!AutoNet.plannin
 function proGate(fn){ return (...a)=>{ if(isPro()) return fn(...a); openUpsell(); }; }
 function openUpsell(back){   /* back: where Not now and Back go (the shop tab); left out, the card just closes */
   if(EDITION==='web'){ openGetIt(undefined,back); return; }
-  const pp=EngineStore.price(PRO_SKU);
-  openModal({title:`Train Masters ${PRO_TAG}`,text:`Upgrade once to unlock:<br>🏡 <b>Countryside life</b> — villages, traffic, boats and canals<br>🖼️ <b>Display mode</b> — your railway as a living picture<br>🚂 <b>Drive it yourself</b> — take the controls in the cab<br>🏛️ <b>Heritage Collection</b> included — famous engines in fine detail: ${HERITAGE_NAMES}${EngineStore.owns(HERITAGE_SKU)?' (already yours)':''}<br>🏗️ <b>Sandbox</b> — unlimited money, instant building<br>🗺️ <b>Map editor</b> — paint your own landscape<br>🎯 <b>Scenarios</b> — challenges with star ratings<br>⏯️ Replays · 📷 Photo mode · 🕰️ Exact timetables${realLine()}`,
+  const pp=EngineStore.price(PRO_SKU), pk=Object.keys(HERITAGE_SKUS).find(k=>TRAIN_TYPES[k]), pic=pk?EnginePic.get(pk):'';   /* GE3: a picture on its card (a Heritage engine) */
+  openModal({title:`Train Masters ${PRO_TAG}`,text:`${pic?`<img class="engpic" src="${pic}" alt="">`:''}Upgrade once to unlock:<br>🏡 <b>Countryside life</b> — villages, traffic, boats and canals<br>🖼️ <b>Display mode</b> — your railway as a living picture<br>🚂 <b>Drive it yourself</b> — take the controls in the cab<br>🏛️ <b>Heritage Collection</b> included — famous engines in fine detail: ${HERITAGE_NAMES}${EngineStore.owns(HERITAGE_SKU)?' (already yours)':''}<br>🏗️ <b>Sandbox</b> — unlimited money, instant building<br>🗺️ <b>Map editor</b> — paint your own landscape<br>🎯 <b>Scenarios</b> — challenges with star ratings<br>⏯️ Replays · 📷 Photo mode · 🕰️ Exact timetables${realLine()}`,
     items:[{pre:REAL_PRE,real:true,label:realBuy('Upgrade to Pro',pp),detail:'One-off purchase · keeps all your railways',fn:()=>ProStore.buy()},{label:'Restore a previous purchase',fn:()=>ProStore.restore()},{label:'Not now',fn:back||(()=>{})}],onCancel:back||(()=>{})});
 }
 /* The free web demo (backlog S1, 21 Nov 2026): no buying at all. Where the store edition would sell Pro or an engine,
@@ -10369,7 +10388,7 @@ const Guide={ active:false, step:0, since:0, tv:-1, tc:0, seen3d:false,
   STEPS:[
     {t:'Join two villages with track', s:'Pick <b>Lay track</b> and draw from one village to another, or let <b>Auto lay</b> find the route for you.', btn:['[data-tool="lay"]','[data-tool="auto"]'], done:()=>Guide.trackCount()>=6},
     {t:'Put a station at each village', s:'Pick <b>Station</b>, then a piece of your track next to the houses.', btn:['[data-tool="station"]'], done:()=>rail.stations.length>=2},
-    {t:'Buy a train', s:'Open <b>Trains</b>, buy one and choose its two stops.', btn:['#btnTrains'], done:()=>trains.length>=1},
+    {t:'Buy a train', get s(){ const g=Gift.type()&&TRAIN_TYPES[Gift.type()]; return g?`Open <b>Trains</b>: your gift, the <b>${g.name}</b>, is first. Choose it and its two stops.`:'Open <b>Trains</b>, buy one and choose its two stops.'; }, btn:['#btnTrains'], done:()=>trains.length>=1},
     {t:'Watch it run', s:'Passengers pay a fare at every stop. Try the <b>3D view</b> to ride along.', btn:['#btn3d'], done:()=>Guide.seen3d||performance.now()-Guide.since>90e3},
   ],
   trackCount(){ if(this.tv!==railVersion){ this.tv=railVersion; let n=0; const B=rail.bits; for(let i=0;i<B.length;i++) if(B[i]) n++; this.tc=n; } return this.tc; },
