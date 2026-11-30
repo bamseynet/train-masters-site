@@ -1487,6 +1487,7 @@ function placePiece(a,b,o={}){
     if(settings.chimes){ const p=centrePt(b); if(combo.n>=3) floaters.push({x:p.x,y:p.y-TS*0.4,text:'×'+combo.n,t0:now+200,combo:true,big:combo.n%10===0}); anims[anims.length-1].spark=combo.n; }
   }
   if(!o.batch) afterChange();   // batch: the caller refreshes once per frame (auto-build: per-piece refreshes force layout on the Fire TV)
+  if(!o.silent&&!settings.diagHint&&R===rail&&[a,b,...I_BIT.map(x=>nb(a,x)),...I_BIT.map(x=>nb(b,x))].some(c=>{ if(c<0||c>=world.N) return false; const S=diagShape(c,rail); return S&&S.la&&S.lb; })){ settings.diagHint=true; saveSettings(); toast('Zig-zag track runs as a straight diagonal: trains ride it straight'); }   /* RP1c: once, the first diagonal */
   return {ok:true,cost,kind:kb,newB,demolish:newB&&w.vid[b]>=0&&!w.roadOn[b]};
 }
 // Removing track can leave a flyover that is no longer a four-way crossing: it becomes plain track again.
@@ -3138,7 +3139,12 @@ function findPath(s,t,forbid,planned=null,o=null){ const it=findPathIter(s,t,for
    o.thruS/o.thruT: a shared station may also be run straight through (flat both ways).
    o.dryEnd (20 Nov 2026): river and lake tiles within this many tiles of s or t cost much more (no bridge by a platform). */
 function* findPathIter(s,t,forbid,planned=null,o=null){
-  const w=world, W=w.W, H=w.H, N=w.N, RM=4, S=4*(RM+1);
+  /* RP1d diagonals (Peter, 30 Nov 2026): with zig on, a turn straight after a turn the other way is allowed (a staircase, which
+     the game draws and runs as a 45° diagonal), at no turn cost, and staircase tiles cost 0.72 (a diagonal is shorter than the
+     square way round). Two more run states remember the last turn's way: RM+1 just turned left, RM+2 just turned right.
+     On for the player's tools (no o); o.diag for planners that ask for it. */
+  const zig=DIAG.off?false:o?!!o.diag:DIAG.autolay;
+  const w=world, W=w.W, H=w.H, N=w.N, RM=4, S=4*(RM+3);
   const g=new Float32Array(N*S).fill(Infinity), came=new Int32Array(N*S).fill(-1), closed=new Uint8Array(N*S);
   const DX=[0,1,0,-1], DY=[-1,0,1,0], BD=[1,2,4,8];
   const tx=cX(t), ty=cY(t), hp=new Heap(N*S), rv=rivalMask();
@@ -3166,18 +3172,19 @@ function* findPathIter(s,t,forbid,planned=null,o=null){
     if(dryE&&(k==='river'||k==='lake')&&Math.min(Math.max(Math.abs(cX(b)-cX(s)),Math.abs(cY(b)-cY(s))),Math.max(Math.abs(cX(b)-tx),Math.abs(cY(b)-ty)))<=dryE) c+=40;   /* o.dryEnd: cross water further from the stations */
     return c+extra;
   };
-  const sid=(c,d,r)=>c*S+d*(RM+1)+r;
+  const sid=(c,d,r)=>c*S+d*(RM+3)+r;
   for(let d=0;d<4;d++){ const id=sid(s,d,RM); g[id]=0; hp.push(0,id); }
   let goal=-1, steps=0;
   while(hp.n){
     if((++steps&1023)===0) yield;
     const id=hp.pop(); if(closed[id])continue; closed[id]=1;
-    const c=(id/S)|0, rem=id%S, d=(rem/(RM+1))|0, r=rem%(RM+1);
+    const c=(id/S)|0, rem=id%S, d=(rem/(RM+3))|0, r0=rem%(RM+3), r=r0>RM?1:r0;   /* (r: the straight run; r0 > RM: just turned, on a staircase) */
     if(c===t){ goal=id; break; }
     const x=c%W, y=(c/W)|0;
     const m=planned?planned[c]:0, onR=c!==s&&rides(c), along=onR&&!!(m&OPP[BD[d]]);   /* on a shared line: came along it, or joined it here */
     for(const nd of [d,(d+1)&3,(d+3)&3]){
-      const turning=nd!==d, bit=BD[nd]; let rideOn=false;
+      const turning=nd!==d, bit=BD[nd], left=nd===((d+3)&3); let rideOn=false;
+      const zigOK=zig&&turning&&r0>RM&&(left?r0===RM+2:r0===RM+1);   /* the next step of a staircase: the turn the other way */
       if(c===s&&o){
         if(m){ if(m&bit) rideOn=true; else if(!o.thruS||bitCount(m)!==1||((m|bit)!==5&&(m|bit)!==10)) continue; }   /* a shared station: along its track, or straight out of its free end */
         else if(!axOK(o.axS,bit)) continue;
@@ -3185,15 +3192,16 @@ function* findPathIter(s,t,forbid,planned=null,o=null){
         if(m&bit){ if(bitCount(m)===4&&turning) continue; rideOn=true; if(!along&&turning&&r<MIN_STRAIGHT) continue; }
         else if(!along||!jOK(c)||(o.join&&o.join[c])) continue;       /* leaves the line at a junction (only lines out of the start station), never straight across */
       } else if(turning){
-        if(r<MIN_STRAIGHT) continue;                                  // no S-bends / zig-zags
+        if(r<MIN_STRAIGHT&&!zigOK) continue;                          // no S-bends / zig-zags (but staircases: diagonals)
         if(c!==s && ((!rail.bits[c] && catOf(c)) || (planned&&planned[c]))) continue;   // no curves on structures, crossings or planned lines
       }
       const nx=x+DX[nd], ny=y+DY[nd]; if(nx<0||ny<0||nx>=W||ny>=H) continue;
       const n=ny*W+nx; let cost=step(c,n,bit); if(!isFinite(cost)) continue;
       if(n===t&&o&&!(planned&&planned[t])&&!axOK(o.axT,OPP[bit])) continue;
-      if(turning&&!(rideOn&&(along||c===s))) cost+=2.2;
-      const nr=rideOn&&rides(n)?RM:turning?1:Math.min(RM,r+1);
-      if(n===t && nr<2) cost+=3;                                       // run straight into the station
+      if(zigOK) cost*=0.72;
+      else if(turning&&!(rideOn&&(along||c===s))) cost+=2.2;
+      const nr=rideOn&&rides(n)?RM:turning?(zig&&!rideOn?(left?RM+1:RM+2):1):Math.min(RM,r+1);
+      if(n===t && (nr<2||nr>RM)) cost+=3;                              // run straight into the station
       if(stationAt(n)&&turning) cost+=4;
       const nid=sid(n,nd,nr); if(closed[nid]) continue;
       const ng=g[id]+cost; if(ng<g[nid]){ g[nid]=ng; came[nid]=id; hp.push(ng+(Math.abs(nx-tx)+Math.abs(ny-ty))*0.7,nid); }
@@ -4090,7 +4098,7 @@ const centrePt=c=>({x:(cX(c)+0.5)*TS,y:(cY(c)+0.5)*TS});
    "linked" on that side. Linked on both sides: a straight chord between its two edge middles. On one side only: an eased
    bend (a cubic) from the square end to 45°. Every shape stays inside its own tile, so booking, signals and stations are
    unchanged. R: the track grids ({bits, kind}); the rival passes its own. DIAG.off: square corners everywhere (tests). */
-const DIAG={off:false, K:0.28};
+const DIAG={off:false, K:0.28, autolay:true};
 const VEC={1:[0,-1],2:[1,0],4:[0,1],8:[-1,0]};
 function diagLinked(c,a,b,R){   /* corner c (arms a, b): is the tile across b the next step of a staircase (arms OPP[b], OPP[a])? */
   const n=nb(c,b); if(n<0||n>=world.N||(b===2||b===8)&&cY(n)!==cY(c)) return false;
@@ -4101,12 +4109,29 @@ function diagShape(c,R){   /* 0 square / {a,b,la,lb}: a corner tile's two arms a
   const [a,b]=I_BIT.filter(x=>m&x), la=diagLinked(c,b,a,R), lb=diagLinked(c,a,b,R);
   return la||lb?{a,b,la,lb}:0; }
 /* the points of a corner tile's shape from arm i to arm o, excluding the start (like tileCurve), N of them; 0 if square */
-function diagPts(c,i,o,R,N){ const S=diagShape(c,R); if(!S) return 0;
-  const C=centrePt(c), h=TS/2, E=bit=>({x:C.x+VEC[bit][0]*h, y:C.y+VEC[bit][1]*h}), li=i===S.a?S.la:S.lb, lo=o===S.a?S.la:S.lb, A=E(i), B=E(o), out=[];
-  if(li&&lo){ for(let k=1;k<=N;k++){ const t=k/N; out.push({x:A.x+(B.x-A.x)*t, y:A.y+(B.y-A.y)*t}); } return out; }
-  const k=DIAG.K*TS, d=[(VEC[o][0]-VEC[i][0])/Math.SQRT2,(VEC[o][1]-VEC[i][1])/Math.SQRT2];   /* the 45° direction, from arm i towards arm o */
-  const P1=li?{x:A.x+d[0]*k, y:A.y+d[1]*k}:{x:A.x-VEC[i][0]*k, y:A.y-VEC[i][1]*k},
-        P2=lo?{x:B.x-d[0]*k, y:B.y-d[1]*k}:{x:B.x-VEC[o][0]*k, y:B.y-VEC[o][1]*k};
+/* the points of a tile's track shape from arm i to arm o (excluding the start, like tileCurve), N of them; 0: the plain square
+   shape. Each end has a direction out of the tile (T) and a handle length (f, a share of the end-to-end distance): a chord
+   end runs along the diagonal; a diagonal's last (eased) tile turns into it; and (Peter, 30 Nov 2026: "Do we need gentler
+   bends at the end or start of the diagonals") the plain straight tile before it takes a share of the turn ("lead"): the
+   two ends meet at 26° and the tightest radius is about 0.74 of a tile, against 0.26 with the turn squeezed into one tile
+   (a plain corner: 0.5). No lead on a station tile, a structure, or a straight between two diagonal ends. */
+function easedEnd(c,u,R){ if(c<0||c>=world.N) return false; const S=diagShape(c,R); if(!S||(S.la&&S.lb)) return false; return (S.la?S.b:S.a)===u; }
+function leadOK(c,x,R){ const m=R.bits[c]; if((m!==5&&m!==10)||!(m&x)||R.kind[c]!==GROUND||DIAG.noLead) return false; if(R===rail&&stationAt(c)) return false;
+  return easedEnd(nb(c,x),OPP[x],R)&&!easedEnd(nb(c,OPP[x]),x,R); }
+const LEAD_A=26*Math.PI/180;
+function diagEnd(c,x,R){   /* {T:[x,y] out of c through arm x, f} or null (a plain square end) */
+  const m=R.bits[c];
+  if(m===5||m===10){ if(leadOK(c,x,R)){ const E=diagEnd(nb(c,x),OPP[x],R); return {T:[-E.T[0],-E.T[1]],f:0.4}; }
+    if(leadOK(c,OPP[x],R)) return {T:VEC[x],f:0.3}; return null; }
+  const S=diagShape(c,R); if(!S) return null; const y=x===S.a?S.b:S.a, lx=x===S.a?S.la:S.lb;
+  if(lx) return {T:[(VEC[x][0]-VEC[y][0])/Math.SQRT2,(VEC[x][1]-VEC[y][1])/Math.SQRT2],f:S.la&&S.lb?1/3:0.35};
+  if(leadOK(nb(c,x),OPP[x],R)) return {T:[VEC[x][0]*Math.cos(LEAD_A)-VEC[y][0]*Math.sin(LEAD_A), VEC[x][1]*Math.cos(LEAD_A)-VEC[y][1]*Math.sin(LEAD_A)],f:0.45};
+  return {T:VEC[x],f:0.4}; }
+function diagPts(c,i,o,R,N){ if(DIAG.off||!R) return 0; const m=R.bits[c]; if(bitCount(m)!==2||!(m&i)||!(m&o)) return 0;
+  const Ei=diagEnd(c,i,R), Eo=diagEnd(c,o,R); if(!Ei&&!Eo) return 0;
+  const C=centrePt(c), h=TS/2, A={x:C.x+VEC[i][0]*h, y:C.y+VEC[i][1]*h}, B={x:C.x+VEC[o][0]*h, y:C.y+VEC[o][1]*h}, L=Math.hypot(B.x-A.x,B.y-A.y), out=[];
+  const ti=Ei?Ei.T:VEC[i], fi=(Ei?Ei.f:0.4)*L, to=Eo?Eo.T:VEC[o], fo=(Eo?Eo.f:0.4)*L;
+  const P1={x:A.x-ti[0]*fi, y:A.y-ti[1]*fi}, P2={x:B.x-to[0]*fo, y:B.y-to[1]*fo};
   for(let s=1;s<=N;s++){ const t=s/N, u=1-t; out.push({x:u*u*u*A.x+3*u*u*t*P1.x+3*u*t*t*P2.x+t*t*t*B.x, y:u*u*u*A.y+3*u*u*t*P1.y+3*u*t*t*P2.y+t*t*t*B.y}); }
   return out; }
 function tileCurve(c,inBit,outBit,out,R){
@@ -12291,7 +12316,7 @@ const V3=(()=>{
     const m=rail.bits[c], C={x:cX(c)+0.5,z:cY(c)+0.5}, out=[];
     const bits=I_BIT.filter(b=>m&b);
     const sample=(A,B,ctrl,n)=>{ const r=[]; for(let i=0;i<=n;i++){ const t=i/n, u=1-t; r.push(ctrl?{x:u*u*A.x+2*u*t*ctrl.x+t*t*B.x, z:u*u*A.z+2*u*t*ctrl.z+t*t*B.z}:{x:A.x+(B.x-A.x)*t,z:A.z+(B.z-A.z)*t}); } return r; };
-    const S2=bits.length===2&&diagShape(c,rail), D=S2?diagPts(c,bits[0],bits[1],rail,S2.la&&S2.lb?4:8):0;   /* diagonal track: a chord or an eased bend (RP1) */
+    const S2=bits.length===2&&diagShape(c,rail), D=bits.length===2?diagPts(c,bits[0],bits[1],rail,S2&&S2.la&&S2.lb?4:8):0;   /* diagonal track: a chord, an eased bend or a lead-in (RP1) */
     if(D){ const A=edgeU(c,bits[0]), r=[{x:A.x,z:A.z}]; for(const p of D) r.push({x:p.x/TS,z:p.y/TS}); out.push(r); }
     else if(bits.length===2){ const A=edgeU(c,bits[0]), B=edgeU(c,bits[1]); const straight=(bits[0]|bits[1])===5||(bits[0]|bits[1])===10; out.push(sample(A,B,straight?null:C,straight?4:8)); }
     else for(const b of bits) out.push(sample(C,edgeU(c,b),null,3));
