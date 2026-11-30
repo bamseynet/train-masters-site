@@ -4759,8 +4759,43 @@ const AutoNet={
   END_DRY:4,     /* a new station keeps river and lake crossings on its line at least this many tiles away (see plan: wetEnd) */
   FAR_END:9,     // ...and more than this many tiles (a long train and a bit) from the shared line's other end
   noDiag:true,   /* RP1e (30 Nov 2026): diagonal networks measured worse (fewer passing loops and second platforms, ~6% fewer trips an hour on the study maps: autonet_reach, autonet_build), so off until AutoNet keeps room for them; tests/diag_autonet.py turns it on */
+  POST:true,   /* RP1e-1: diagonals by the post-pass (straighten) rather than in the search */
   LOOP_ROOM_MIN:28,   // RP1e: a diagonal route this long (tiles) must keep a straight stretch with room for a passing loop (loopRoom)
   loopRoom(p){ const need=loopLenFor(5)+2; let run=1; for(let i=5;i<p.length-5;i++){ run=dirBit(p[i-1],p[i])===dirBit(p[i],p[i+1])?run+1:1; if(run>=need) return true; } return false; },
+  /* RP1e-1 (30 Nov 2026): diagonals as a post-pass. A route planned the square way keeps all AutoNet's tuned choices
+     (loop sites, platforms, junctions, crossings); then each corner between two straight arms is cut into a 45° staircase
+     (same number of tiles, ~30% shorter to ride) where the ground is as easy, the tiles are free, no water is beside it,
+     it is ZIG_END tiles clear of the line's stations, and the longest straight (the passing loop's site) keeps loop room */
+  straighten(p,forbid,planned){
+    const need=loopLenFor(5)+2, W=world.W, A=p[0], Z=p[p.length-1], far=(c,e)=>Math.max(Math.abs(cX(c)-cX(e)),Math.abs(cY(c)-cY(e)));
+    const wet=c=>{ for(const d of [1,2,4,8]){ const n=nb(c,d); if(n>=0&&n<world.N&&(world.river[n]||world.lake[n]||world.sea[n])) return true; } return false; };
+    const cost=(a,b)=>{ const dh=Math.abs(world.hl[a]-world.hl[b]); return 1+dh*55+(dh>0.03?(dh-0.03)*700:0)+(world.type[b]===HILLS?0.5:0)+(world.forest[b]?0.25:0)+(catOf(b)==='road'?0.6:0); };
+    const free=c=>c>=0&&c<world.N&&!world.sea[c]&&!rail.bits[c]&&!(planned&&planned[c])&&!(forbid&&forbid[c])&&!catOf(c)&&world.indAt[c]<0&&!decorAt(c)&&!(rail.depots.length&&depotAt(c))&&!wet(c);
+    for(let pass=0;pass<40;pass++){
+      const dir=[]; for(let i=0;i+1<p.length;i++) dir.push(p[i+1]-p[i]);
+      let best=0, bs=-1, be=-1; for(let i=0;i<dir.length;){ let j=i; while(j+1<dir.length&&dir[j+1]===dir[i]) j++; if(j-i+1>best){ best=j-i+1; bs=i; be=j; } i=j+1; }
+      const keep=best>=need?[bs,be]:null;   /* the loop site: the longest straight, steps bs..be */
+      let done=false;
+      for(let k=1;k<dir.length&&!done;k++){ if(dir[k]===dir[k-1]) continue;
+        let a=k-1; while(a>0&&dir[a-1]===dir[k-1]) a--; let b=k; while(b+1<dir.length&&dir[b+1]===dir[k]) b++;
+        if(a>0&&dir[a-1]===dir[k]) continue; if(b+1<dir.length&&dir[b+1]===dir[k-1]) continue;   /* (already part of a staircase) */
+        let La=k-a, Lb=b-k+1;   /* the straight arms before and after corner tile p[k] */
+        if(keep&&keep[0]===a) La-=need; if(keep&&keep[1]===b) Lb-=need;
+        for(let d=Math.min(La,Lb)-1;d>=3;d--){
+          const i=k-d, j=k+d; if(far(p[i],A)<=this.ZIG_END||far(p[i],Z)<=this.ZIG_END||far(p[j],A)<=this.ZIG_END||far(p[j],Z)<=this.ZIG_END) continue;
+          const u=dir[k-1], v=dir[k], q=[]; let c=p[i], ok=true;
+          for(let m=0;m<d&&ok;m++){ for(const st of [u,v]){ c+=st; q.push(c); } }
+          q.pop();   /* (the last tile is p[j]) */
+          const old=new Set(p.slice(i+1,j)); for(const x of q) if(!old.has(x)&&!free(x)){ ok=false; break; }
+          if(!ok) continue;
+          if(q.some(x=>p.indexOf(x)>=0&&!old.has(x))) continue;
+          let cOld=0, cNew=0; for(let m=i;m<j;m++) cOld+=cost(p[m],p[m+1]); const qq=[p[i],...q,p[j]]; for(let m=0;m+1<qq.length;m++) cNew+=cost(qq[m],qq[m+1]);
+          if(cNew>cOld*1.08+0.5) continue;
+          p=[...p.slice(0,i+1),...q,...p.slice(j)]; done=true; break; }
+      }
+      if(!done) break;
+    }
+    return p; },
   ZIG_END:8,     // RP1e: no diagonal staircase within this many tiles of a line's stations: straight track out of them, with room for a second platform
   THROAT:10,     // lines into a shared station join within this many tiles of it (a short shared stretch: no long single-track bottleneck)
   SITE_LINES:2,  // most lines one station serves (one platform). 22 Nov 2026: 2, was 3 (queue study: waiting 52% -> 31%, trips an hour +51%)
@@ -4876,7 +4911,8 @@ const AutoNet={
         for(let i=0;i<p.length;i++){ const c=p[i]; if(Math.max(Math.abs(cX(c)-cX(e)),Math.abs(cY(c)-cY(e)))>R||p.length-1-i<=this.FAR_END||planned[c]===15||useBy[c].some(M=>M.a.anchor!==e&&M.b.anchor!==e)) break; ride[c]=1; if(e===b) join[c]=1; } }   /* only track every user of which goes to e */
       const fa=this.flatAxes(a)&(relA?this.sideAxes(a,planned):31), fb=this.flatAxes(b)&(relB?this.sideAxes(b,planned):31), thru=(c,f)=>!!(f&((planned[c]&10)?16:32));
       const po={ride,join,nojunc,nocross:nc,crossCost:this.CROSS,diag:!this.noDiag,zigEnd:this.ZIG_END,axS:A?0:fa&15,axT:B?0:fb&15,thruS:!!A&&thru(a,fa),thruT:!!B&&thru(b,fb),dryEnd:this.END_DRY};
-      let p=await this.findPathA(gen,a,b,forbid,planned,po);
+      let p=await this.findPathA(gen,a,b,forbid,planned,this.POST?{...po,diag:false}:po);
+      if(p&&po.diag&&this.POST) p=this.straighten(p,forbid,planned);
       /* RP1e (30 Nov 2026, tests/autonet_build.py): diagonals use up straight track, and a line needs a straight stretch for a
          passing loop or it gets one train; a long line with no such stretch is planned the square way instead */
       if(p&&po.diag&&p.length>=this.LOOP_ROOM_MIN&&!this.loopRoom(p)) p=await this.findPathA(gen,a,b,forbid,planned,{...po,diag:false});
@@ -14893,8 +14929,8 @@ void main(){ gl_FragColor=texture2D(map,vUv);
      rotation, as before. V3.batchOff builds the old separate meshes instead (tests/smooth3d.py compares pictures). */
   function carMesh(t,kind,i){
     const tints=S.batch?wagonTints(t,kind,i):null;
-    const variant = (tints ? 'tint' : (kind==='open'||kind==='tankw'||kind==='flat') ? (t.id*7+i)%15 : 0)+(kind==='coach'&&i===t.cars-1&&liveryOf(t).autoCab?'cab':'')+(kind==='coach'&&i===t.cars-1&&liveryOf(t).obsEnd?'obs':'');   /* (and the streamliner's observation end, 28 Nov 2026) */   /* (an auto-coach's driving end) */
-    const key=`${t.type}|${kind}|${variant}|${liveryKey(t)}`;
+    const vt=tints?null:wagonTints(t,kind,i), variant = (tints ? 'tint' : vt ? vt.join('/') : 0)+(kind==='coach'&&i===t.cars-1&&liveryOf(t).autoCab?'cab':'')+(kind==='coach'&&i===t.cars-1&&liveryOf(t).obsEnd?'obs':'');   /* (and the streamliner's observation end, 28 Nov 2026) */   /* (an auto-coach's driving end) */
+    const key=`${t.type}|${kind}|${variant}|${liveryKey(t)}`;   /* (unbatched wagons keyed by their own colours: the old (t.id*7+i)%15 key gave two differently coloured wagons one cached model, 30 Nov 2026) */
     if(!carGeoCache.has(key)){
       const G=new Geo(); G.sep=true; G.tint=!!tints; buildCarGeo(G,t,kind,i);
       for(let q=0;q<G.p.length;q++) G.p[q]*=TRAIN_K;   /* built at the old size, shrunk evenly (round wheels stay round) */
