@@ -5896,7 +5896,7 @@ function simUpdate(rdt){
     const h=pathPoint(P,t.s), lp=t.trail[t.trail.length-1]; t.head={x:h.x,y:h.y};
     if(Math.hypot(h.x-lp.x,h.y-lp.y)>0.8){ t.heading={x:h.x-lp.x,y:h.y-lp.y}; const l=Math.hypot(t.heading.x,t.heading.y); t.heading.x/=l; t.heading.y/=l; t.trail.push({x:h.x,y:h.y}); trimTrail(t); }
     const remP=P.total-t.s, avg=remP>TS*2?vmax*0.84:Math.max(t.v,vmax*0.5); t.eta=sim.time+remP/avg+(t.v<vmax*0.5&&remP>TS*2?(vmax-t.v)/acc*0.5:0);
-    if(ty.steam && t.v>TS*0.3){ t.smokeT-=rdt*(0.6+t.v/vmax); if(t.smokeT<=0){ t.smokeT=0.16; const lp2=locoPos(t); smoke.push({x:lp2.x,y:lp2.y,t0:performance.now(),dx:(Math.random()-0.5)*4,dy:-2-Math.random()*3}); if(smoke.length>400)smoke.shift(); } }
+    if(ty.steam && t.v>TS*0.3){ t.smokeT-=rdt*(0.6+t.v/vmax); if(t.smokeT<=0){ t.smokeT=0.16; const lp2=locoPos(t); { const R=Math.random, q=trailPoint(t,TS*(((TRAIN_TYPES[t.type]||{}).smokeAt||0.12)+0.3)), hx=lp2.x-q.x, hy=lp2.y-q.y, hl=Math.hypot(hx,hy)||1; smoke.push({x:lp2.x+(R()-0.5)*TS*0.08,y:lp2.y+(R()-0.5)*TS*0.08,t0:performance.now(),life:1250+R()*900,dx:(R()-0.5)*4,dy:-1.6-R()*2.6,hx:hx/hl,hy:hy/hl,sp:Math.min(1,t.v/(TS*3))}); }   /* (1 Dec 2026: each puff its own life 1.25-2.15 s and a little scatter at the chimney; hx/hy the way the engine was heading and sp its speed (0-1), so puffs left behind at speed stream back into a trail) */ if(smoke.length>400)smoke.shift(); } }
     releaseBehind(t);
     if(t.resEnd>=last && t.s>=P.total-0.5){ t.s=P.total; if(t.driven) Drive.arrived(t,t.v); arrive(t); }
   }
@@ -9225,6 +9225,15 @@ function puffSprite(rgb,rpx){   /* a disc picture a little bigger than needed (s
   if(!cv){ cv=document.createElement('canvas'); cv.width=cv.height=R*2+2; const g=cv.getContext('2d'); g.fillStyle=`rgb(${rgb})`; g.beginPath(); g.arc(R+1,R+1,R,0,Math.PI*2); g.fill(); cv._R=R; C2D.puff[key]=cv; }
   return cv;
 }
+/* steam puff looks (1 Dec 2026), fixed for each puff's life from its own random numbers (nothing flickers), shared by 2D and 3D:
+   k size, ax/ay/az squash and stretch, a turn and tilt, its own rise and drift, a shade of white or pale grey, and 0-2 smaller
+   blobs beside it (most puffs are a little cluster) */
+const PUFF_SHADES=[[0.96,0.96,0.94],[0.92,0.92,0.91],[0.86,0.87,0.88],[1,0.99,0.97]];
+function puffLook(p){ if(p.L) return p.L; const R=Math.random, sh=PUFF_SHADES[(R()*PUFF_SHADES.length)|0], n=R()<0.62?0:R()<0.74?1:2, blobs=[];
+  for(let i=0;i<n;i++) blobs.push({o:0.4+0.3*R(),a:R()*6.28,k:0.45+0.3*R(),y:(R()-0.3)*0.6});
+  return p.L={k:0.48+0.67*R()*R()+0.1*R(), ax:0.8+0.4*R(), ay:0.7+0.32*R(), az:0.8+0.4*R(), rot:R()*6.28, tilt:(R()-0.5)*0.9, rise:0.6+0.42*R(), dr:0.6+0.4*R(),
+    sh, rgb:sh.map(v=>Math.round(v*250)).join(','), blobs}; }
+function puffFade(u){ return Math.min(1,u/0.06)*Math.pow(Math.max(0,1-u),0.85); }   /* in quickly, then thinning out to nothing (no pop) */
 function stampPuff(rgb,x,y,r,a){   /* looks like fillStyle rgba(rgb,a) + arc(x,y,r) + fill, in the current transform */
   if(!(a>0.003)||!(r>0)) return;
   if(C2D.off){ ctx.fillStyle=`rgba(${rgb},${a})`; ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill(); return; }
@@ -9334,9 +9343,14 @@ function drawRail(now){
     for(const t of trains){ const p=trainHeadPt(t), m=bodyLen(t)+T; if(p.x<va.x-m||p.x>vb.x+m||p.y<va.y-m||p.y>vb.y+m) continue; drawTrain(t); } }
   drawOverbridges(list);
   // steam
-  const nowp=performance.now(); smoke=smoke.filter(p=>nowp-p.t0<1700);
+  const nowp=performance.now(); smoke=smoke.filter(p=>nowp-p.t0<(p.life||1700));
   { const va=s2w(0,0), vb=s2w(view.w,view.h), m=T*0.6;
-    for(const p of smoke){ const u=(nowp-p.t0)/1700, X=p.x+p.dx*u*3, Y=p.y+p.dy*u*3; if(X<va.x-m||X>vb.x+m||Y<va.y-m||Y>vb.y+m) continue; stampPuff('240,240,236',X,Y,T*(0.12+0.32*u),0.55*(1-u)); } }
+    for(const p of smoke){ const u=(nowp-p.t0)/(p.life||1700), L=puffLook(p), X=p.x+p.dx*u*3*L.dr, Y=p.y+p.dy*u*3*L.dr; if(X<va.x-m||X>vb.x+m||Y<va.y-m||Y>vb.y+m) continue;
+      /* 1 Dec 2026 (Peter: "way too uniform ... round steam clouds, not random enough"): each puff its own size, shade and fade, and
+         most are a small cluster of two or three blobs, so the trail reads as billowing steam rather than a row of discs */
+      const r=T*(0.1+0.38*Math.pow(u,0.7))*L.k, a=puffFade(u)*0.62;
+      stampPuff(L.rgb,X,Y,r,a); if(p.hx!=null&&p.sp>0.3){ const st=r*1.2*p.sp*(0.35+0.65*u); stampPuff(L.rgb,X-p.hx*st,Y-p.hy*st,r*0.85,a*0.8); }   /* (streamed back at speed) */
+      for(const b of L.blobs) stampPuff(L.rgb,X+Math.cos(b.a)*r*b.o*1.5,Y+Math.sin(b.a)*r*b.o*1.5,r*b.k,a*0.9); } }
   if(Advisor.current&&Advisor.current.path){ const p=Advisor.current.path; ctx.beginPath(); p.forEach((c,i)=>{ const X=(cX(c)+0.5)*T, Y=(cY(c)+0.5)*T; if(i) ctx.lineTo(X,Y); else ctx.moveTo(X,Y); });
     ctx.lineCap='round'; ctx.lineWidth=T*0.12; ctx.strokeStyle='rgba(140,210,255,0.85)'; ctx.setLineDash([T*0.12,T*0.22]); ctx.stroke(); ctx.setLineDash([]); }
   if(trackEdit&&trackEdit.preview){ const p=trackEdit.preview; ctx.beginPath(); p.forEach((c,i)=>{ const X=(cX(c)+0.5)*T, Y=(cY(c)+0.5)*T; if(i) ctx.lineTo(X,Y); else ctx.moveTo(X,Y); });
@@ -12746,6 +12760,9 @@ const V3=(()=>{
     if(rail) for(const st of rail.stations){ const pl=platformTiles(st); if(!pl.ax) continue;
       const run=[...pl.neg,st.c,...pl.pos], side=pl.ax==='h'?w.W:1, y=run.reduce((a,c)=>a+TH[c],0)/run.length;
       for(const c of run) for(const k of [-1,0,1]){ const t=c+k*side; if(t>=0&&t<N&&!w.water[t]&&!w.river[t]) TH[t]=y; } }
+    /* 1 Dec 2026: level the ground inside each industry's square at its lowest corner (its yard is built at that height), so
+       sidings, wagons and sheds on a hillside are not buried in the slope */
+    for(const ind of w.industries||[]){ const ts=indTiles(ind); if(ts.some(c=>w.water[c]||w.river[c]||(rail&&rail.bits[c]))) continue; const y=Math.min(...ts.map(c=>TH[c])); for(const c of ts) TH[c]=y; }
   }
   function terrainH(x,z){
     const W=world.W,H=world.H, fx=clamp(x-0.5,0,W-1), fz=clamp(z-0.5,0,H-1);
@@ -13341,7 +13358,7 @@ const V3=(()=>{
   /* 0..1, the same every rebuild, and independent for each k (bdHash's values for one tile hardly change with k) */
   const bdRnd=(c,k)=>{ let h=Math.imul(c+1,0x9E3779B1)^Math.imul(k+1,0x85EBCA6B); h^=h>>>16; h=Math.imul(h,0x7FEB352D); h^=h>>>15; h=Math.imul(h,0x846CA68B); h^=h>>>16; return (h>>>0)/4294967296; };
   /* a local frame at x,y,z turned by yaw like Geo.box: u along the box's x, w along its z, h up */
-  function bdFrame(D,x,y,z,yaw){ const co=Math.cos(yaw), si=Math.sin(yaw), P=(u,h,w)=>[x+u*co+w*si, y+h, z-u*si+w*co], N=(u,w)=>[u*co+w*si,0,-u*si+w*co], W=()=>winG||D;
+  function bdFrame(D,x,y,z,yaw,ou=0,ow=0){ const co=Math.cos(yaw), si=Math.sin(yaw), P=(u,h,w)=>[x+(u+ou)*co+(w+ow)*si, y+h, z-(u+ou)*si+(w+ow)*co], N=(u,w)=>[u*co+w*si,0,-u*si+w*co], W=()=>winG||D;   /* ou, ow: shift the frame's origin (the industries turn about their centre) */
     const F={P,N,
       box:(u,h,w,su,sh,sw,k)=>{ const p=P(u,h,w); D.box(p[0],p[1],p[2],su,sh,sw,yaw,k); },   /* h is the centre */
       fu:(u,s,w0,w1,h0,h1,k,g)=>(g||D).quad(P(u,h0,w0),P(u,h0,w1),P(u,h1,w1),P(u,h1,w0),k,N(s,0)),   /* upright panel across u, facing s */
@@ -13744,92 +13761,227 @@ void main(){ gl_FragColor=texture2D(map,vUv);
     if(!G&&D.p.length) g.add(D.mesh());
     S.done(); return g;   /* the group stays: the crew vans go in it */
   }
-  /* industry detail (20 Nov 2026): a few characteristic parts each, in the industry's 2x2 tiles (u, w from its corner; h above its pad) */
+  /* industry detail (20 Nov 2026; more real, 1 Dec 2026, Peter: "make them look more realistic"): characteristic parts for each
+     kind, in the industry's 2x2 tiles (u, w from its corner; h above its pad, whose top is at h 0.06). Every kind gets roofs with
+     overhangs, ridges and gutters, brick or board bands, framed windows (in the window batch: they glow at night), doors, a
+     siding with wagons. The three most seen kinds are modelled whole (their plain blocks are left out, see buildIndustries3D):
+     the colliery (and the iron mine) with a winding-engine house, a lattice headframe with two sheave wheels, coal screens over
+     the siding, a pit heap with a tub incline; the flour mill (a brick mill with a lucam, loading doors, banded silos and a
+     chimney); the power station (two flared cooling towers, a turbine hall, a boiler house, a banded chimney, a coal tippler
+     and conveyor, a pylon). All in the merged mesh: no draw calls of their own. 600-1,500 triangles each. */
+  let ICOL=null; const indCol=()=>ICOL||(ICOL={brick:col('#9a5a42'), brickD:col('#7e4634'), trim:col('#e3d8be'), ballast:col('#8f887c'), corr:col('#7f8f80'), corrD:col('#5f6d60'),
+    board:col('#e9dfc6'), conc:col('#d3cec2'), concD:col('#b8b2a5'), legs:col('#8a857a'), ridge:col('#3b4148'), gut:col('#34302d'),
+    heap:col('#4a4440'), flat:col('#6b6862'), oreHeap:col('#8f5f44'), ore:col('#8a4a2c'), van:col('#8b5e3c'), vanRoof:col('#9aa0a4'), plank:col('#d9b380'), glow:col('#ffb35a'), sack:col('#e6dcc0'),
+    tractor:col('#c0392b'), tyre:col('#262422'), plate:col('#7d8792'), wheel:col('#8a3a2a'), web:col('#b9b4aa'), steel:col('#3d4247'), sawdust:col('#e2c48e')});
   function indDetail(D,ind,base,S){
-    const put=S.put, K=bdCol(), F=bdFrame(D,ind.x,base,ind.y,0), hs=bdHash(ind.x*977+ind.y,3);
-    const wagon=(u,w,load)=>{ F.box(u,0.06,w,0.26,0.05,0.15,K.black); F.box(u,0.13,w,0.28,0.1,0.16,K.wagon); F.top(u-0.12,u+0.12,w-0.065,w+0.065,0.181,load); bdPart('wagons'); };
+    const put=S.put, K=bdCol(), C=indCol(), hs=bdHash(ind.x*977+ind.y,3);
+    /* the colliery, iron mine, power station and flour mill turn (in quarter turns about their centre) to put their siding, built
+       along local w 0.2, on the lowest side of the yard; the other kinds keep their plain parts' layout */
+    let yaw=0; if(['coalmine','oremine','power','mill'].includes(ind.type)){ let lo=1e9; for(let k=0;k<4;k++){ const a=k*Math.PI/2, h=terrainH(ind.x+1-Math.sin(a)*0.9,ind.y+1-Math.cos(a)*0.9); if(h<lo-1e-4){ lo=h; yaw=a; } } }
+    const F=bdFrame(D,ind.x+1,base,ind.y+1,yaw,-1,-1), RN=(a,b,c)=>{ const q=F.N(a,c); return [q[0],b,q[2]]; }, AX=a=>Math.abs(Math.sin(yaw))>0.5?(a==='x'?'z':'x'):a;   /* RN: a local normal [u,h,w] in the world; AX: a local axis */
+    const cylL=(u,h,w,r,len,a,k,seg)=>{ const p=F.P(u,h,w); D.cyl(p[0],p[1],p[2],r,len,AX(a),k,seg); };
     const fenceW=(w,u0,u1,h,k)=>{ F.slat(w,u0,h*0.45,u1,h*0.45,0.014,k); F.slat(w,u0,h*0.85,u1,h*0.85,0.014,k); for(let u=u0;u<=u1+1e-6;u+=(u1-u0)/4) F.slat(w,u-0.008,0,u+0.008,0,h,k); bdPart('fence'); };
+    /* a square bar from a to b ([u,h,w]), half-width r: four sides, no ends (girders, struts, ropes, legs) */
+    const beam=(a,b,r,k)=>{ const d=[b[0]-a[0],b[1]-a[1],b[2]-a[2]], L=Math.hypot(d[0],d[1],d[2])||1; for(let i=0;i<3;i++) d[i]/=L;
+      const cr=(x,y)=>[x[1]*y[2]-x[2]*y[1],x[2]*y[0]-x[0]*y[2],x[0]*y[1]-x[1]*y[0]], ref=Math.abs(d[1])>0.9?[1,0,0]:[0,1,0];
+      let p=cr(d,ref); const lp=Math.hypot(p[0],p[1],p[2])||1; p=p.map(v=>v/lp); const q=cr(d,p);
+      const V=(o,s,t)=>F.P(o[0]+(p[0]*s+q[0]*t)*r, o[1]+(p[1]*s+q[1]*t)*r, o[2]+(p[2]*s+q[2]*t)*r), S4=[[1,1],[-1,1],[-1,-1],[1,-1]];
+      for(let i=0;i<4;i++){ const s=S4[i], t=S4[(i+1)%4], n=[0,1,2].map(j=>p[j]*(s[0]+t[0])+q[j]*(s[1]+t[1])); D.quad(V(a,s[0],s[1]),V(a,t[0],t[1]),V(b,t[0],t[1]),V(b,s[0],s[1]),k,RN(n[0],n[1],n[2])); } };
+    /* a round shape turned on a lathe: pr = [[r,h,colour of the band above], ...] bottom to top, smooth normals */
+    const lathe=(u,w,pr,seg,k)=>{ const nr=i=>{ const A=pr[Math.max(0,i-1)], B=pr[Math.min(pr.length-1,i+1)], dr=B[0]-A[0], dh=B[1]-A[1], l=Math.hypot(dr,dh)||1; return [dh/l,-dr/l]; };
+      for(let j=0;j<pr.length-1;j++){ const [r0,h0]=pr[j], [r1,h1]=pr[j+1], kk=pr[j][2]||k, n0=nr(j), n1=nr(j+1);
+        for(let i=0;i<seg;i++){ const a0=i/seg*6.2832, a1=(i+1)/seg*6.2832, c0=Math.cos(a0), s0=Math.sin(a0), c1=Math.cos(a1), s1=Math.sin(a1), am=(a0+a1)/2;
+          D.quad(F.P(u+c0*r0,h0,w+s0*r0),F.P(u+c1*r0,h0,w+s1*r0),F.P(u+c1*r1,h1,w+s1*r1),F.P(u+c0*r1,h1,w+s0*r1),kk,RN(Math.cos(am),(n0[1]+n1[1])/2,Math.sin(am)),
+            [RN(c0*n0[0],n0[1],s0*n0[0]),RN(c1*n0[0],n0[1],s1*n0[0]),RN(c1*n1[0],n1[1],s1*n1[0]),RN(c0*n1[0],n1[1],s0*n1[0])]); } } };
+    /* a building: walls, a roof with overhang, ridge and gutters (ridge along u, or along w), or a flat roof with a coping */
+    const bld=(u,w,su,sw,h,wk,rk,rh,alongW)=>{ F.box(u,h/2,w,su,h,sw,wk); const ov=0.03, eu=su/2+ov, ew=sw/2+ov;
+      if(!rk){ F.box(u,h+0.012,w,su+0.02,0.024,sw+0.02,C.flat); bands(u,w,su+0.02,sw+0.02,[h],C.trim,0.024); bdPart('roof'); return; }
+      if(alongW){ F.roofW(u,h,w,su+2*ov,sw+2*ov,rh,rk); F.box(u,h+rh,w,0.025,0.02,sw+2*ov-0.01,C.ridge); for(const s of [-1,1]) F.box(u+s*eu,h-0.008,w,0.018,0.018,sw+2*ov-0.01,C.gut); }
+      else { F.roof(u,h,w,su+2*ov,sw+2*ov,rh,rk); F.box(u,h+rh,w,su+2*ov-0.01,0.02,0.025,C.ridge); for(const s of [-1,1]) F.box(u,h-0.008,w+s*ew,su+2*ov-0.01,0.018,0.018,C.gut); }
+      bdPart('roof'); };
+    /* thin bands round a building (string courses, weatherboards): just proud of the walls */
+    const bands=(u,w,su,sw,hs0,k,t,faces)=>{ for(const h of hs0) for(const s of [-1,1]){ if(!faces||faces.includes('w')) F.fw(w+s*(sw/2+0.002),s,u-su/2,u+su/2,h,h+(t||0.02),k);
+      if(!faces||faces.includes('u')) F.fu(u+s*(su/2+0.002),s,w-sw/2,w+sw/2,h,h+(t||0.02),k); } bdPart('bands'); };
+    /* framed windows (the glass glows at night), on a wall across w or across u; arch: a pointed stone head */
+    const winWF=(w,s,u,h,ww,wh,fk,arch)=>{ F.fw(w+s*0.0035,s,u-ww/2-0.012,u+ww/2+0.012,h-0.012,h+wh+0.012,fk||C.trim); F.winW(w,s,u,h,ww,wh);
+      if(arch) D.tri(F.P(u-ww/2-0.012,h+wh+0.012,w+s*0.0035),F.P(u+ww/2+0.012,h+wh+0.012,w+s*0.0035),F.P(u,h+wh+0.045,w+s*0.0035),fk||C.trim,F.N(0,s)); bdPart('windows'); };
+    const winUF=(u,s,w,h,ww,wh,fk,arch)=>{ F.fu(u+s*0.0035,s,w-ww/2-0.012,w+ww/2+0.012,h-0.012,h+wh+0.012,fk||C.trim); F.winU(u,s,w,h,ww,wh);
+      if(arch) D.tri(F.P(u+s*0.0035,h+wh+0.012,w-ww/2-0.012),F.P(u+s*0.0035,h+wh+0.012,w+ww/2+0.012),F.P(u+s*0.0035,h+wh+0.045,w),fk||C.trim,F.N(s,0)); bdPart('windows'); };
+    /* a siding along u at w: ballast, sleepers, two rails, buffer stops */
+    const siding=(u0,u1,w)=>{ F.top(u0,u1,w-0.1,w+0.1,0.064,C.ballast); for(let u=u0+0.05;u<u1-0.02;u+=0.1) F.top(u-0.02,u+0.02,w-0.085,w+0.085,0.068,K.sleeper);
+      for(const s of [-1,1]) F.box((u0+u1)/2,0.076,w+s*0.05,u1-u0,0.012,0.012,K.rail); for(const u of [u0+0.02,u1-0.02]) F.box(u,0.102,w,0.03,0.06,0.16,K.red); bdPart('siding'); };
+    /* a wagon on a siding: wheels, frame, body; load: a heap on an open wagon; van: a covered van's roof; flat: a low deck only */
+    const wag=(u,w,body,o)=>{ o=o||{}; const L=o.len||0.34;
+      for(const s of [-1,1]) F.box(u+s*L*0.27,0.11,w,0.075,0.05,0.13,K.black); F.box(u,0.146,w,L,0.022,0.15,K.black);
+      if(o.flat){ F.box(u,0.172,w,L-0.01,0.03,0.15,body); bdPart('wagons'); return 0.187; }
+      F.box(u,0.204,w,L-0.02,0.094,0.16,body); for(const s of [-1,1]) F.fw(w+s*0.082,s,u-L/2+0.012,u+L/2-0.012,0.195,0.203,K.black);
+      if(o.van) F.roof(u,0.251,w,L+0.005,0.18,0.035,C.vanRoof); else if(o.load) F.roof(u,0.251,w,L-0.06,0.13,0.035,o.load);
+      bdPart('wagons'); return 0.251; };
     switch(ind.type){
       case 'coalmine': case 'oremine': {
-        /* engine house (0.5,1.3; 0.7 x 0.8 x 0.45): slate roof, arched windows, a door, a tall square chimney */
-        F.roofW(0.5,0.45,1.3,0.76,0.86,0.16,K.slate); bdPart('roof');
-        for(const s of [-1,1]) for(const w of [1.08,1.52]) F.winU(0.5+s*0.35,s,w,0.17,0.09,0.16); bdPart('windows');
-        F.fw(0.9-0.005,-1,0.42,0.58,0,0.27,K.door); bdPart('door');
-        F.box(0.24,0.55,1.62,0.1,1.1,0.1,col(0x7b3b2a)); F.box(0.24,1.12,1.62,0.13,0.04,0.13,K.soot); bdPart('chimney');
-        /* the pit-head: an upright winding wheel on the frame, a cross-beam, the rope down to the engine house */
-        D.cyl(ind.x+0.6,base+1.2,ind.y+0.5,0.15,0.03,'x',K.metal,10); F.box(0.6,1.03,0.5,0.46,0.04,0.05,K.black); F.box(0.6,0.62,0.5,0.34,0.035,0.04,K.black); bdPart('wheel');
-        F.slatU(0.6,0.5,1.12,0.92,0.44,0.012,K.black);
-        /* a loading chute over a siding with two wagons */
-        F.box(1.5,0.5,0.4,0.36,0.16,0.3,K.timber); F.box(1.5,0.4,0.4,0.16,0.06,0.12,K.dark); for(const s of [-1,1]) F.box(1.5+s*0.17,0.21,0.4,0.03,0.42,0.3,K.timber); bdPart('chute');
-        for(const u of [1.08,1.5]) wagon(u,0.4,ind.type==='coalmine'?K.coal:col(0x8a4a2c));
+        const ore=ind.type==='oremine', BR=C.brick;
+        siding(0.08,1.92,0.2);
+        /* the winding-engine house: brick, slate roof, tall arched windows, the rope openings in the gable facing the headframe */
+        bld(1.57,1.0,0.56,0.5,0.5,BR,K.slate,0.16,false); bands(1.57,1.0,0.56,0.5,[0.07,0.44],C.trim);
+        for(const s of [-1,1]) for(const u of [1.42,1.57,1.72]) winWF(1.0+s*0.25,s,u,0.12,0.07,0.27,C.trim,true);
+        for(const w of [0.92,1.08]) F.fu(1.29-0.004,-1,w-0.025,w+0.025,0.35,0.42,K.soot); F.fu(1.29-0.004,-1,0.94,1.06,0,0.25,K.door); bdPart('door');
+        F.box(1.8,0.65,1.34,0.1,1.3,0.1,C.brickD); F.box(1.8,1.29,1.34,0.13,0.05,0.13,C.trim); F.top(1.745,1.855,1.285,1.395,1.316,K.soot); bdPart('chimney');
+        /* the pit bank round the shaft, and the lattice headframe over it: four legs, girts, braces, two back-stays, two sheave wheels */
+        bld(0.66,1.0,0.42,0.42,0.22,C.corr,C.corrD,0.08,true); F.fu(0.45-0.004,-1,0.92,1.08,0,0.17,K.dark); bdPart('pit bank');
+        { const HB=0.06, HT=1.2, B=[[0.54,0.84],[0.86,0.84],[0.86,1.16],[0.54,1.16]], T=[[0.63,0.9],[0.77,0.9],[0.77,1.1],[0.63,1.1]];
+          const at=(i,h)=>{ const t=(h-HB)/(HT-HB); return [B[i][0]+(T[i][0]-B[i][0])*t,h,B[i][1]+(T[i][1]-B[i][1])*t]; }, LV=[0.22,0.55,0.88,HT];
+          for(let i=0;i<4;i++) beam(at(i,HB),at(i,HT+0.01),0.016,K.black);
+          for(const h of LV.slice(1)) for(let i=0;i<4;i++) beam(at(i,h),at((i+1)%4,h),0.008,K.black);
+          for(let j=0;j<LV.length-1;j++) for(let i=0;i<4;i++){ const a=(j%2)?i:(i+1)%4, b=(j%2)?(i+1)%4:i; beam(at(a,LV[j]),at(b,LV[j+1]),0.006,K.black); }
+          for(const w of [0.92,1.08]) beam([0.77,HT,w],[1.2,HB,w],0.014,K.black); beam([0.98,0.66,0.92],[0.98,0.66,1.08],0.008,K.black);
+          F.box(0.7,1.215,1.0,0.2,0.03,0.26,K.dark); bdPart('headframe');
+          for(const w of [0.94,1.06]){ cylL(0.7,1.34,w,0.11,0.016,'z',C.wheel,12); cylL(0.7,1.34,w,0.088,0.022,'z',C.web,12); cylL(0.7,1.34,w,0.022,0.04,'z',K.dark,6);
+            for(const s of [-1,1]) F.box(0.7+s*0.05,1.27,w,0.025,0.1,0.03,K.dark);
+            beam([0.73,1.448,w],[1.29,0.385,w],0.004,K.dark); beam([0.59,1.34,w],[0.59,0.26,w],0.004,K.dark); }
+          bdPart('wheels'); }
+        /* coal screens on legs over the siding, a chute down to the wagon under them, a conveyor up from the pit bank */
+        F.box(1.2,0.46,0.2,0.5,0.26,0.3,C.corr); F.roof(1.2,0.59,0.2,0.56,0.36,0.1,C.corrD); F.box(1.2,0.69,0.2,0.55,0.02,0.025,C.ridge);
+        for(let u=0.99;u<1.43;u+=0.055) F.fw(0.05-0.002,-1,u-0.007,u+0.007,0.33,0.59,C.corrD);
+        for(const u of [1.07,1.2,1.33]) F.winW(0.35,1,u,0.46,0.06,0.06);
+        for(const u of [0.97,1.43]) for(const w of [0.07,0.33]) F.box(u,0.2,w,0.03,0.28,0.03,K.timber);
+        F.box(1.2,0.31,0.2,0.14,0.04,0.1,K.dark); bdPart('screens');
+        beam([0.75,0.27,0.84],[1.1,0.5,0.35],0.03,C.corr); beam([0.925,0.06,0.6],[0.925,0.37,0.6],0.012,K.black); bdPart('conveyor');
+        for(const u of [0.42,1.2,1.64]) wag(u,0.2,K.wagon,{load:ore?C.ore:K.coal});
+        /* the pit heap, with a tub incline up its side */
+        { const hx=0.42, hw=1.58; lathe(hx,hw,[[0.36,0.05],[0.2,0.27],[0.06,0.4],[0,0.41]],11,ore?C.oreHeap:C.heap);
+          const R=[[0.98,0.074],[0.78,0.074],[0.62,0.284],[0.48,0.414]];
+          for(const s of [-1,1]) for(let i=0;i<3;i++) beam([R[i][0],R[i][1],hw+s*0.035],[R[i+1][0],R[i+1][1],hw+s*0.035],0.006,K.rail);
+          F.box(0.5,0.43,hw,0.08,0.05,0.07,K.rust); F.box(0.92,0.11,hw,0.08,0.05,0.07,K.rust); bdPart('heap'); }
+        /* the pit office (lamp room) */
+        bld(1.62,1.72,0.42,0.26,0.2,BR,K.slate,0.1,false);
+        for(const u of [1.5,1.74]){ winWF(1.59,-1,u,0.08,0.07,0.07); winWF(1.85,1,u,0.08,0.07,0.07); } F.fw(1.59-0.005,-1,1.585,1.655,0,0.15,K.doorG); bdPart('office');
         break; }
       case 'farm': {
-        /* barn (0.6,0.55; 0.95 x 0.7): a pitched roof on the old flat one, big doors with a white frame and cross, end windows */
-        F.roof(0.6,0.53,0.55,1.0,0.75,0.2,col(0x6e1f17)); bdPart('roof');
+        /* barn (0.6,0.55; 0.95 x 0.7): a pitched roof on the old flat one, big doors with a white frame and cross, end windows, board lines, a ridge */
+        F.roof(0.6,0.53,0.55,1.0,0.75,0.2,col(0x6e1f17)); F.box(0.6,0.73,0.55,0.99,0.02,0.025,col(0x4e140f)); bdPart('roof');
         { const w=0.9+0.004; F.fw(w,1,0.42,0.78,0,0.36,col(0x5a1a12)); bdPart('door');
           for(const [a,b,c2,d2] of [[0.42,0.44,0,0.36],[0.76,0.78,0,0.36],[0.42,0.78,0.34,0.36],[0.59,0.61,0,0.36]]) F.fw(w+0.002,1,a,b,c2,d2,K.white);
           D.quad(F.P(0.44,0,w+0.003),F.P(0.47,0,w+0.003),F.P(0.76,0.34,w+0.003),F.P(0.73,0.34,w+0.003),K.white,[0,0,1]); }
-        for(const s of [-1,1]) F.winU(0.6+s*0.475,s,0.55,0.22,0.1,0.1); bdPart('windows');
-        /* silos: domed tops and a band */
-        for(const [u,w] of [[1.4,0.45],[1.72,0.65]]){ F.cone(u,w,0.185,0.9,0.14,10,col(0x9aa0a4)); F.ring(u,w,0.195,0.55,0.59,10,col(0x9aa0a4)); } bdPart('silos');
-        /* a little farmhouse with a chimney and a lit window, a fence along the yard */
-        F.box(1.6,0.12,1.08,0.36,0.24,0.24,K.cream); F.roof(1.6,0.24,1.08,0.4,0.28,0.13,col(0x8c3b2b)); F.box(1.72,0.33,1.04,0.04,0.12,0.04,col(0x7a4a3a));
-        F.fw(1.2+0.005,1,1.55,1.63,0,0.15,K.doorG); F.winW(1.2,1,1.72,0.1,0.07,0.07); F.winW(0.96,-1,1.5,0.1,0.07,0.07); F.winW(0.96,-1,1.7,0.1,0.07,0.07); bdPart('farmhouse');
+        for(const h of [0.12,0.24,0.36]) F.fw(0.2-0.002,-1,0.125,1.075,h,h+0.012,col(0x7a2219)); bdPart('bands');
+        for(const s of [-1,1]) winUF(0.6+s*0.475,s,0.55,0.22,0.1,0.1,K.white);
+        /* silos: domed tops, two bands, a ladder */
+        for(const [u,w] of [[1.4,0.45],[1.72,0.65]]){ F.cone(u,w,0.185,0.9,0.14,10,col(0x9aa0a4)); for(const h of [0.25,0.55]) F.ring(u,w,0.195,h,h+0.04,10,col(0x9aa0a4));
+          for(const d of [-0.025,0.025]) F.fu(u-0.2,-1,w+d-0.004,w+d+0.004,0.06,0.9,K.metal); } bdPart('silos');
+        /* the farmhouse, with a ridge and gutters, a chimney and lit windows; a fence along the yard */
+        F.box(1.6,0.12,1.08,0.36,0.24,0.24,K.cream); F.roof(1.6,0.24,1.08,0.42,0.3,0.13,col(0x8c3b2b)); F.box(1.6,0.37,1.08,0.41,0.018,0.022,col(0x6a2a1e));
+        for(const s of [-1,1]) F.box(1.6,0.232,1.08+s*0.15,0.41,0.016,0.016,C.gut); F.box(1.72,0.33,1.04,0.04,0.12,0.04,col(0x7a4a3a));
+        F.fw(1.2+0.005,1,1.55,1.63,0,0.15,K.doorG); winWF(1.2,1,1.72,0.1,0.07,0.07,K.white); winWF(0.96,-1,1.5,0.1,0.07,0.07,K.white); winWF(0.96,-1,1.7,0.1,0.07,0.07,K.white); bdPart('farmhouse');
         fenceW(1.9,0.12,1.88,0.12,K.fence);
+        /* rows of grain on the little fields */
+        for(let k=0;k<4;k++) for(const d of [-0.11,0,0.11]) F.top(0.4+k*0.42+d-0.018,0.4+k*0.42+d+0.018,1.24,1.76,0.121,col(0xc9a83e)); bdPart('crop rows');
+        /* round hay bales and a little red tractor in the yard */
+        for(const u of [0.2,0.36,0.52]) cylL(u,0.125,1.06,0.065,0.1,'z',K.hay,8); bdPart('bales');
+        { const u=0.95, w=1.07; F.box(u,0.16,w,0.17,0.07,0.08,C.tractor); F.box(u+0.1,0.15,w,0.06,0.05,0.07,C.tractor); F.box(u-0.04,0.24,w,0.08,0.008,0.09,K.dark);
+          for(const s of [-1,1]){ F.box(u-0.08,0.2,w+s*0.035,0.008,0.08,0.008,K.dark); F.box(u-0.005,0.2,w+s*0.035,0.008,0.08,0.008,K.dark);
+            cylL(u-0.05,0.13,w+s*0.06,0.07,0.035,'z',C.tyre,8); cylL(u+0.1,0.1,w+s*0.05,0.04,0.025,'z',C.tyre,8); }
+          F.box(u+0.12,0.2,w,0.012,0.06,0.012,K.dark); bdPart('tractor'); }
         break; }
       case 'forest': {
-        /* the shed (1.45,0.5): a roof, door, window and stove pipe; more logs; a timber crane */
-        F.roof(1.45,0.35,0.5,0.76,0.62,0.16,col(0x4a3826)); F.fw(0.775+0.005,1,1.38,1.52,0,0.24,K.door); F.winU(1.1,-1,0.5,0.17,0.1,0.08); F.box(1.65,0.55,0.4,0.04,0.2,0.04,K.dark); bdPart('roof');
+        /* the shed (1.45,0.5): a roof with ridge and gutters, board lines, door, window and stove pipe; more logs; a timber crane */
+        F.roof(1.45,0.35,0.5,0.76,0.62,0.16,col(0x4a3826)); F.box(1.45,0.51,0.5,0.75,0.018,0.022,C.ridge); for(const s of [-1,1]) F.box(1.45,0.342,0.5+s*0.31,0.75,0.016,0.016,C.gut);
+        F.fw(0.775+0.005,1,1.38,1.52,0,0.24,K.door); winUF(1.1,-1,0.5,0.17,0.1,0.08,C.board); F.box(1.65,0.55,0.4,0.04,0.2,0.04,K.dark); bdPart('roof');
+        for(const h of [0.1,0.18,0.26]) F.fw(0.225-0.002,-1,1.1,1.8,h,h+0.01,col(0x4e3a26)); bdPart('bands');
         for(const [w,h] of [[1.4,0.07],[1.5,0.3]]) put(S.cyl(0.075,0.075,1.05,7),0x7d5634,ind.x+0.75,base+h,ind.y+w,0,Math.PI/2);
         for(const s of [-1,1]) for(const [w,h,r] of [[1.2,0.1,0.08],[1.4,0.22,0.08],[1.6,0.1,0.08],[1.4,0.07,0.075],[1.5,0.3,0.075]]) F.fu(0.75+s*(0.553-(r<0.08?0.025:0)),s,w-r*0.75,w+r*0.75,h-r*0.75,h+r*0.75,K.logEnd);
         bdPart('logs');
         for(let k=0;k<3;k++) put(S.cyl(0.06,0.06,0.7,6),0x6b4a2e,ind.x+0.32+k*0.13-(k===2?0.195:0),base+0.07+(k===2?0.11:0),ind.y+0.55,Math.PI/2,Math.PI/2);
         F.box(0.85,0.5,0.25,0.05,1.0,0.05,K.timber); put(S.box(0.035,0.75,0.035),0x5a4632,ind.x+0.62,base+0.78,ind.y+0.25,0,0.95); F.slat(0.25,0.33,0.62,0.335,0.92,0.008,K.black); bdPart('crane');
+        /* a siding along the back with two bolster wagons of logs */
+        siding(0.1,1.9,1.84);
+        for(const u of [0.6,1.3]){ const y=wag(u,1.84,K.wagon,{flat:true,len:0.38});
+          for(const s of [-1,1]){ F.box(u+s*0.1,y+0.005,1.84,0.03,0.01,0.16,K.timber); for(const d of [-1,1]) F.box(u+s*0.1,y+0.06,1.84+d*0.075,0.012,0.11,0.012,K.timber); }
+          for(const [dw,dh] of [[-0.035,0.04],[0.035,0.04],[0,0.1]]) cylL(u,y+dh,1.84+dw,0.034,0.36,'x',K.log,6); }
+        bdPart('log wagons');
         break; }
       case 'power': {
-        /* the turbine hall (0.65,1.4; 1.1 x 0.8 x 0.6): a shallow roof, tall windows both sides, a door */
-        F.roof(0.65,0.6,1.4,1.14,0.84,0.12,K.slate); bdPart('roof');
-        for(const s of [-1,1]) for(const u of [0.27,0.52,0.77,1.02]) F.winW(1.4+s*0.4,s,u,0.14,0.11,0.32); bdPart('windows');
-        F.fu(0.1-0.005,-1,1.3,1.5,0,0.3,K.door); bdPart('door');
-        /* cooling towers: a darker rim and the dark opening; chimney: two white bands and a dark top */
-        for(const w of [0.55,1.45]){ F.ring(1.45,w,0.278,1.04,1.11,14,col(0x9c998f)); F.disc(1.45,w,0.255,1.112,10,K.soot); } bdPart('towers');
-        for(const h of [1.22,1.4]) F.ring(0.55,0.5,0.085,h,h+0.06,8,K.white); F.ring(0.55,0.5,0.082,1.52,1.6,8,K.soot); bdPart('chimney');
-        /* a transformer and a pylon, a fence along the front */
-        F.box(0.22,0.09,0.3,0.16,0.18,0.12,K.grey); F.box(0.22,0.2,0.3,0.1,0.04,0.06,K.metal);
-        F.box(0.2,0.42,0.75,0.04,0.84,0.04,K.metal); F.box(0.2,0.78,0.75,0.04,0.03,0.3,K.metal); F.box(0.2,0.66,0.75,0.04,0.03,0.22,K.metal); bdPart('pylon');
-        fenceW(0.06,0.1,1.9,0.16,K.metal);
+        siding(0.08,1.92,0.16);
+        /* two cooling towers: flared concrete shells on a ring of dark raking legs, a darker band at the top, the dark inside */
+        for(const w of [0.66,1.52]){ lathe(1.5,w,[[0.385,0.05,C.legs],[0.372,0.13,C.conc],[0.31,0.42],[0.258,0.78],[0.252,0.95,C.concD],[0.262,1.1],[0.272,1.13]],14,C.conc);
+          F.disc(1.5,w,0.268,1.118,14,K.soot); } bdPart('towers');
+        /* the boiler house: tall, brick, a stone coping, tall windows; the turbine hall in front: brick, a shallow slate roof, tall framed windows */
+        bld(0.5,0.84,0.76,0.5,0.84,C.brick,null); bands(0.5,0.84,0.76,0.5,[0.07,0.3],C.trim);
+        for(const u of [0.22,0.36,0.64,0.78]) winWF(0.59,-1,u,0.42,0.07,0.3); for(const s of [-1,1]) for(const w of [0.72,0.96]) winUF(0.5+s*0.38,s,w,0.42,0.07,0.3);
+        bdPart('boiler house');
+        bld(0.52,1.47,0.84,0.74,0.5,C.brick,K.slate,0.1,false); bands(0.52,1.47,0.84,0.74,[0.07],C.trim);
+        for(const u of [0.2,0.36,0.52,0.68,0.84]) winWF(1.84,1,u,0.1,0.08,0.3,C.trim,true); for(const w of [1.3,1.64]) winUF(0.1,-1,w,0.12,0.08,0.26,C.trim,true);
+        F.fu(0.94+0.004,1,1.37,1.57,0,0.3,K.dark); bdPart('door'); bdPart('turbine hall');
+        /* the chimney: tapering brick, two white bands and a dark top */
+        lathe(0.22,0.4,[[0.08,0.05,C.brick],[0.066,1.55,K.white],[0.065,1.6,C.brick],[0.063,1.72,K.white],[0.0625,1.77,C.brick],[0.061,1.86,K.soot],[0.06,1.93]],10,C.brick);
+        F.disc(0.22,0.4,0.06,1.925,10,K.soot); bdPart('chimney');
+        /* the coal: a tippler shed over the siding, a conveyor up into the boiler house, a coal heap, coal wagons */
+        bld(0.75,0.16,0.3,0.22,0.32,C.corr,C.corrD,0.08,false); for(const s of [-1,1]) F.fu(0.75+s*0.154,s,0.08,0.24,0.064,0.27,K.soot);
+        beam([0.75,0.35,0.24],[0.5,0.66,0.59],0.03,C.corr); beam([0.62,0.06,0.42],[0.62,0.5,0.42],0.012,K.black); bdPart('conveyor');
+        lathe(1.02,0.4,[[0.14,0.05],[0.08,0.13],[0,0.16]],8,K.coal); for(const u of [0.3,1.2,1.6]) wag(u,0.16,K.wagon,{load:K.coal});
+        /* a transformer and a pylon between the towers and the hall */
+        F.box(1.03,0.12,0.9,0.12,0.12,0.12,K.grey); for(const d of [-0.03,0.03]) F.box(1.03+d,0.21,0.9,0.015,0.06,0.015,K.white);
+        { const u=1.03, w=1.13; for(const [a,b] of [[-1,-1],[1,-1],[1,1],[-1,1]]) beam([u+a*0.055,0.06,w+b*0.055],[u+a*0.014,1.0,w+b*0.014],0.006,K.metal);
+          for(const s of [-1,1]) beam([u+s*0.045,0.25,w-0.04],[u+s*0.025,0.6,w+0.03],0.004,K.metal);
+          F.box(u,0.82,w,0.02,0.02,0.34,K.metal); F.box(u,0.95,w,0.02,0.02,0.24,K.metal); bdPart('pylon'); }
         break; }
       case 'steel': {
-        /* the works shed (1,1.3; 1.8 x 0.9 x 0.7): a north-light saw-tooth roof with glowing glass, furnace windows, a big door */
+        /* the works shed (1,1.3; 1.8 x 0.9 x 0.7): a north-light saw-tooth roof with glowing glass, furnace windows, a big door, corrugated sides */
         for(let i=0;i<4;i++){ const u0=0.1+i*0.45, u1=u0+0.45, h0=0.7, h1=0.86, w0=0.85, w1=1.75;
           D.quad(F.P(u0,h0,w0),F.P(u0,h0,w1),F.P(u1,h1,w1),F.P(u1,h1,w0),col(0x3a3d42),[-0.6,1,0]);
           F.fu(u1,1,w0,w1,h0,h1,WIN_WHITE,winG||D);
           for(const [w,s] of [[w0,-1],[w1,1]]) D.tri(F.P(u0,h0,w),F.P(u1,h0,w),F.P(u1,h1,w),col(0x3a3d42),[0,0,s]); } bdPart('roof');
         for(let i=0;i<6;i++) F.winW(0.85,-1,0.25+i*0.3,0.18,0.12,0.22); bdPart('windows');
         F.fu(1.9+0.005,1,1.12,1.48,0,0.42,K.dark); bdPart('door');
+        for(let u=0.16;u<1.86;u+=0.09) F.fw(1.75+0.002,1,u-0.012,u+0.012,0.06,0.66,C.steel); for(let w=0.92;w<1.7;w+=0.09) F.fu(0.1-0.002,-1,w-0.012,w+0.012,0.06,0.66,C.steel);
+        for(const [w,s] of [[0.85,-1],[1.75,1]]) F.fw(w+s*0.0025,s,0.1,1.9,0.64,0.7,K.rust); for(const w of [0.84,1.76]) F.box(1,0.7,w,1.8,0.016,0.016,C.gut); bdPart('bands');
         for(const u of [0.38,0.83]) F.ring(u,0.5,0.082,1.36,1.5,8,K.soot); bdPart('chimneys');
-        /* the blast furnace: bands, a top, a downcomer; a hot-blast stove beside it */
+        /* the blast furnace: bands, a top, a downcomer, the glow of the tap hole; a hot-blast stove beside it */
         for(const h of [0.3,0.62]) F.ring(1.5,0.45,0.285,h,h+0.05,10,K.rust); F.cone(1.5,0.45,0.25,0.9,0.18,10,K.metal);
+        F.fw(0.45-0.29,-1,1.43,1.57,0.06,0.16,C.glow);
         put(S.box(0.06,0.7,0.06),0x5d6166,ind.x+1.72,base+0.62,ind.y+0.3,0,-0.6); bdPart('furnace');
         put(S.cyl(0.1,0.1,0.72,10),0x7a7e84,ind.x+1.08,base+0.36,ind.y+0.28); F.cone(1.08,0.28,0.1,0.72,0.08,10,K.metal); bdPart('stove');
+        /* a siding along the back: steel plates on flat wagons, an ore wagon */
+        siding(0.1,1.9,1.86);
+        for(const u of [0.45,0.85]){ const y=wag(u,1.86,K.wagon,{flat:true}); F.box(u,y+0.02,1.86,0.28,0.04,0.12,C.plate); F.box(u,y+0.05,1.86,0.24,0.02,0.1,C.plate); }
+        wag(1.3,1.86,K.rust,{load:C.ore});
         break; }
       case 'mill': {
-        /* the mill (0.65,1.2; 0.8 x 0.9 x 0.9): a roof, a hub and white sail cloths, windows on two floors, a door */
-        F.roofW(0.65,0.9,1.2,0.86,0.96,0.3,col(0x6b5a48)); bdPart('roof');
-        F.box(0.65,0.9,0.67,0.1,0.1,0.1,K.dark); bdPart('hub');
-        for(const [u0,u1,h0,h1] of [[0.68,0.8,0.97,1.48],[0.5,0.62,0.32,0.83],[0.14,0.58,0.93,1.05],[0.72,1.16,0.75,0.87]]) F.fw(0.635,-1,u0,u1,h0,h1,K.white); bdPart('sails');
-        for(const s of [-1,1]) for(const w of [0.98,1.42]) for(const h of [0.2,0.55]) F.winU(0.65+s*0.4,s,w,h,0.09,0.12); bdPart('windows');
-        F.fw(1.65+0.005,1,0.56,0.74,0,0.28,K.door); bdPart('door');
-        for(const w of [0.45,0.9,1.35]) F.cone(1.5,w,0.135,0.6,0.1,8,col(0xb8ab8c)); bdPart('bins');
-        F.box(1.12,0.04,0.3,0.12,0.08,0.08,col(0xe6dcc0)); F.box(1.12,0.12,0.3,0.1,0.07,0.07,col(0xe6dcc0)); bdPart('sacks');
+        /* the mill: four storeys of brick with stone string courses, rows of windows, a slate roof; a timber lucam (sack hoist) high on
+           the front with loading doors under it; banded grain silos joined to the top floor; a boiler house and chimney at the back */
+        siding(0.08,1.92,0.18);
+        bld(0.6,1.22,0.9,0.72,0.96,C.brick,K.slate,0.22,false); bands(0.6,1.22,0.9,0.72,[0.06,0.25,0.49,0.73],C.trim);
+        const FL=[0.09,0.33,0.57,0.79];
+        for(const h of FL) for(const u of [0.27,0.42,0.78,0.93]) winWF(0.86,-1,u,h,0.07,0.11);
+        for(const h of FL){ for(const u of [0.27,0.42,0.6,0.78,0.93]) F.winW(1.58,1,u,h,0.07,0.11); for(const s of [-1,1]) for(const w of [1.0,1.44]) F.winU(0.6+s*0.45,s,w,h,0.07,0.11); }
+        F.box(0.6,0.88,0.79,0.2,0.32,0.14,C.board); F.roofW(0.6,1.04,0.785,0.24,0.18,0.08,K.slate); F.fw(0.72-0.004,-1,0.54,0.66,0.76,0.96,K.doorG);
+        F.box(0.6,1.0,0.68,0.03,0.03,0.1,K.timber); beam([0.6,0.99,0.645],[0.6,0.5,0.645],0.004,K.dark); F.box(0.6,0.47,0.645,0.05,0.06,0.04,C.sack); bdPart('lucam');
+        for(const h of [0.33,0.57]){ F.fw(0.86-0.0035,-1,0.53,0.67,h-0.012,h+0.152,K.white); F.fw(0.86-0.005,-1,0.545,0.655,h,h+0.14,K.doorG); }
+        F.fw(0.86-0.0035,-1,0.52,0.68,0,0.232,K.white); F.fw(0.86-0.005,-1,0.535,0.665,0,0.22,K.doorG); bdPart('loading doors'); bdPart('door');
+        /* silos: three, with bands and conical tops, a gantry along their tops and a bridge into the mill */
+        for(const w of [0.72,1.1,1.48]){ lathe(1.55,w,[[0.16,0.06,C.conc],[0.16,0.3,C.concD],[0.16,0.34,C.conc],[0.16,0.6,C.concD],[0.16,0.64,C.conc],[0.16,0.8]],9,C.conc); F.cone(1.55,w,0.165,0.8,0.08,9,C.concD); }
+        F.box(1.55,0.91,1.1,0.09,0.07,0.9,C.corr); F.roofW(1.55,0.945,1.1,0.11,0.92,0.03,C.corrD); F.box(1.27,0.9,1.22,0.44,0.06,0.07,C.corr); bdPart('silos');
+        /* the boiler house and chimney */
+        bld(0.45,1.8,0.5,0.22,0.24,C.brickD,K.slate,0.08,false); F.fw(1.69-0.004,-1,0.4,0.5,0,0.17,K.door);
+        F.box(0.85,0.7,1.8,0.1,1.4,0.1,C.brick); F.box(0.85,1.39,1.8,0.13,0.04,0.13,C.trim); F.top(0.795,0.905,1.745,1.855,1.411,K.soot); bdPart('chimney');
+        /* wagons: two vans and an open wagon of sacks; sacks by the door */
+        wag(0.5,0.18,C.van,{van:true}); wag(0.92,0.18,C.van,{van:true}); wag(1.4,0.18,K.wagon,{load:C.sack});
+        for(const [u,h] of [[0.36,0.09],[0.44,0.09],[0.4,0.15]]) F.box(u,h,0.72,0.07,0.06,0.06,C.sack); bdPart('sacks');
         break; }
       case 'sawmill': {
-        /* the shed (0.7,0.5; 1.2 x 0.7 x 0.5): a roof, windows, a big open door, a stove pipe; a log pile; a gantry crane over the planks */
-        F.roof(0.7,0.5,0.5,1.26,0.76,0.18,col(0x4f4a44)); bdPart('roof');
-        for(const u of [0.35,0.7,1.05]) F.winW(0.85,1,u,0.22,0.12,0.1); bdPart('windows');
+        /* the shed (0.7,0.5; 1.2 x 0.7 x 0.5): a roof with a ridge, gutters and a louvred vent, board lines, windows, a big open door, a stove pipe */
+        F.roof(0.7,0.5,0.5,1.26,0.76,0.18,col(0x4f4a44)); F.box(0.7,0.68,0.5,1.25,0.018,0.022,C.ridge); for(const s of [-1,1]) F.box(0.7,0.492,0.5+s*0.38,1.25,0.016,0.016,C.gut);
+        F.box(0.95,0.7,0.5,0.14,0.07,0.1,K.dark); F.roof(0.95,0.735,0.5,0.18,0.14,0.04,col(0x4f4a44)); bdPart('roof');
+        for(const h of [0.1,0.2,0.3,0.4]) F.fw(0.15-0.002,-1,0.1,1.3,h,h+0.01,col(0x5e4a36)); bdPart('bands');
+        for(const u of [0.35,0.7,1.05]) winWF(0.85,1,u,0.22,0.12,0.1,C.board);
         F.fu(1.3+0.005,1,0.3,0.7,0,0.36,K.dark); F.box(0.3,0.66,0.35,0.05,0.25,0.05,K.dark); bdPart('door');
         for(const [u,h] of [[1.52,0.07],[1.66,0.07],[1.8,0.07],[1.59,0.19],[1.73,0.19]]) put(S.cyl(0.065,0.065,0.7,6),0x7d5634,ind.x+u,base+h,ind.y+0.5,Math.PI/2,Math.PI/2); bdPart('logs');
         for(const u of [0.1,1.9]) F.box(u,0.36,1.4,0.04,0.72,0.04,K.yel); F.box(1,0.74,1.4,1.84,0.05,0.06,K.yel); F.box(0.8+hs*0.4,0.66,1.4,0.08,0.1,0.08,K.dark); bdPart('crane');
+        lathe(1.82,0.95,[[0.1,0.05],[0.055,0.1],[0,0.12]],8,C.sawdust); bdPart('sawdust');
+        /* the yard office: boarded, a roof, lit windows, a door */
+        bld(0.28,0.97,0.32,0.16,0.2,C.board,col(0x4f4a44),0.08,false); for(const s of [-1,1]) winUF(0.28+s*0.16,s,0.97,0.08,0.06,0.07,K.white);
+        winWF(1.05,1,0.2,0.08,0.07,0.07,K.white); F.fw(1.05+0.005,1,0.32,0.39,0,0.15,K.doorG); bdPart('office');
+        /* a siding along the back with two flat wagons of planks */
+        siding(0.1,1.9,1.85);
+        for(const u of [0.55,1.0]){ const y=wag(u,1.85,K.wagon,{flat:true}); F.box(u,y+0.03,1.85,0.3,0.06,0.13,C.plank); F.top(u-0.15,u+0.15,1.85-0.002,1.85+0.002,y+0.061,K.timber); }
         break; }
     }
   }
@@ -13841,7 +13993,7 @@ void main(){ gl_FragColor=texture2D(map,vUv);
       const ox=ind.x, oz=ind.y, base=Math.min(...indTiles(ind).map(t=>terrainH(cX(t)+0.5,cY(t)+0.5)));
       put(S.box(1.9,0.08,1.9),ind.type==='farm'?0xc9b27a:ind.type==='forest'?0x7d6a48:0xa7a197,ox+1,base+0.02,oz+1);
       const P=(u,v)=>[ox+u,oz+v];
-      switch(ind.type){
+      if(!(BD_ON&&['coalmine','oremine','power','mill'].includes(ind.type))) switch(ind.type){   /* (the colliery, iron mine, power station and flour mill are modelled whole by indDetail) */
         case 'coalmine': case 'oremine': { const [a,b]=P(0.5,1.3); box(a,b,0.7,0.45,0.8,0x7b3b2a,0,base);
           const [c,d]=P(0.6,0.5); for(const s of [-1,1]) put(S.box(0.05,1.2,0.05),0x2b2b2b,c+s*0.18,base+0.6,d,0,s*0.25);
           cyl(c,d,0.14,0.14,0.05,0x555555,base+1.15); const [e,f]=P(1.4,1.3); put(S.cone(0.5,0.45,9),ind.type==='coalmine'?0x1f1d1b:0x8a4a2c,e,base+0.25,f); break; }
@@ -29019,20 +29171,20 @@ void main(){ gl_FragColor=texture2D(map,vUv);
     if(carShadows){ carShadows.count=nsh; carShadows.visible=nsh>0; carShadows.instanceMatrix.needsUpdate=true; }
   }
   function updateSmoke(){
-    const now=performance.now(), dummy=new THREE.Object3D(), shapes=window.__puffShapes?[]:null; let n=0;
-    for(const p of smoke){ if(n>=400)break; const u=(now-p.t0)/1700; if(u>=1)continue;
-      /* 22 Nov 2026 (backlog 2d): size, rise and drift at the trains' scale (TRAIN_K); they were nearly full size, a ball three times
-         the engine's width rising 1.4 tiles, and hid the train in the chase view */
-      /* 27 Nov 2026 (backlog SP1, Peter: "much more uniform than just round globes ... more randomized in size and shape"): each
-         puff gets its own look for its whole life (its own random numbers, so nothing flickers): size x0.6-1.35 (mostly a little smaller, the odd big one), squashed or
-         stretched per axis (mostly wider than tall), a random turn, its own rise and drift, and about one in three has a smaller
-         second blob beside it. Same instanced sphere, no extra draw calls. */
-      if(p.k==null){ const R=Math.random; p.k=0.6+0.65*R()*R()+0.1*R(); p.ax=0.8+0.45*R(); p.ay=0.65+0.35*R(); p.az=0.8+0.45*R(); p.rot=R()*6.28; p.tilt=(R()-0.5)*0.8;
-        p.rise=0.7+0.4*R(); p.dr=0.65+0.35*R(); p.twin=R()<0.35?{o:0.45+0.35*R(),a:R()*6.28,k:0.5+0.25*R(),y:(R()-0.3)*0.5}:null; }
-      const x=(p.x+p.dx*u*3*TRAIN_K*p.dr)/TS, z=(p.y+p.dy*u*3*TRAIN_K*p.dr)/TS, y=railY(p.x/TS,p.y/TS)+0.7*TRAIN_K+u*1.1*TRAIN_K*p.rise, s=(0.07+0.24*u)*TRAIN_K*p.k;
-      dummy.position.set(x,y,z); dummy.rotation.set(p.tilt,p.rot+u*0.6,0); dummy.scale.set(s*p.ax,s*p.ay,s*p.az); dummy.updateMatrix(); smokeMesh.setMatrixAt(n++,dummy.matrix);
-      if(shapes) shapes.push({u,sx:s*p.ax,sy:s*p.ay,sz:s*p.az,k:p.k});
-      const w=p.twin; if(w&&n<400){ const d=s*w.o*1.6, ts=s*w.k; dummy.position.set(x+Math.cos(w.a)*d,y+w.y*s,z+Math.sin(w.a)*d); dummy.scale.set(ts*p.az,ts*p.ay*1.1,ts*p.ax); dummy.updateMatrix(); smokeMesh.setMatrixAt(n++,dummy.matrix); } }
+    const now=performance.now(), dummy=new THREE.Object3D(), shapes=window.__puffShapes?[]:null, FA=smokeMesh.geometry.attributes.aFade, col=new THREE.Color(); let n=0;
+    /* 22 Nov 2026 (backlog 2d): size, rise and drift at the trains' scale (TRAIN_K). 27 Nov 2026 (SP1): each puff its own size and
+       shape. 1 Dec 2026 (Peter: "way too uniform ... round steam clouds, not random enough"): each puff (puffLook) also has its
+       own life, shade of white or grey, fades in fast and thins out as it rises and spreads (per-blob see-through amount, aFade,
+       in the shader) instead of staying solid and popping, and most are a cluster of two or three blobs. Same instanced mesh. */
+    const put=(x,y,z,sx,sy,sz,rx,ry,f,sh,dk)=>{ dummy.position.set(x,y,z); dummy.rotation.set(rx,ry,0); dummy.scale.set(sx,sy,sz); dummy.updateMatrix(); smokeMesh.setMatrixAt(n,dummy.matrix);
+      col.setRGB(sh[0]*dk,sh[1]*dk,sh[2]*dk); smokeMesh.setColorAt(n,col); FA.array[n]=f; n++; };
+    for(const p of smoke){ if(n>=400)break; const u=(now-p.t0)/(p.life||1700); if(u>=1||u<0)continue; const L=puffLook(p), f=puffFade(u), dk=1-0.08*u;
+      const x=(p.x+p.dx*u*3*TRAIN_K*L.dr)/TS, z=(p.y+p.dy*u*3*TRAIN_K*L.dr)/TS, y=railY(p.x/TS,p.y/TS)+0.7*TRAIN_K+u*1.1*TRAIN_K*L.rise, s=(0.075+0.26*Math.pow(u,0.7))*TRAIN_K*L.k;   /* (grows more as it thins, so neighbouring puffs overlap into one trail) */
+      const st=p.hx!=null?1+1.8*(p.sp||0)*(0.35+0.65*u):1, yaw=p.hx!=null?-Math.atan2(p.hy,p.hx)+(L.rot-3.14)*0.08:L.rot+u*0.6;   /* (streamed back along the line at speed: longer, not taller or wider) */
+      put(x,y,z,s*L.ax*st,s*L.ay,s*L.az,p.hx!=null?L.tilt*0.3:L.tilt,yaw,f,L.sh,dk);
+      if(shapes) shapes.push({u,sx:s*L.ax*st,sy:s*L.ay,sz:s*L.az,k:L.k});
+      for(const b of L.blobs){ if(n>=400) break; const d=s*b.o*1.25, ts=s*b.k; put(x+Math.cos(b.a)*d,y+b.y*s,z+Math.sin(b.a)*d,ts*L.az,ts*L.ay*1.1,ts*L.ax,0,b.a,f*0.9,L.sh,dk); } }
+    if(n){ FA.needsUpdate=true; if(smokeMesh.instanceColor) smokeMesh.instanceColor.needsUpdate=true; }
     /* 20 Nov 2026: draw only the live puffs (it drew all 400, most shrunk to nothing), and none at all when there are none */
     smokeMesh.count=n; smokeMesh.visible=n>0; if(n) smokeMesh.instanceMatrix.needsUpdate=true;
     if(shapes) window.__puffShapes=shapes;   /* (tests: each live puff's size and shape this frame) */
@@ -29402,7 +29554,11 @@ void main(){ gl_FragColor=texture2D(map,vUv);
     pinSprites=[];
     if(!rail.sandbox) for(const k of rail.contracts||[]) for(const p of contractSpots(k)){ const sp=pinSprite(), z=p.ind?p.y+1:p.y+0.5; sp.position.set(p.x,terrainH(p.x,z)+(p.ind?2.2:2.75),z); sp.userData.contract=k.id; scene.add(out(sp)); pinSprites.push(sp); }
     carMat=new THREE.MeshLambertMaterial({vertexColors:true}); if(S.batch){ carMat.onBeforeCompile=tintPatch; ghostMat.onBeforeCompile=tintPatch; }
-    smokeMesh=new THREE.InstancedMesh(new THREE.SphereGeometry(1,7,5),new THREE.MeshLambertMaterial({color:0xf4f4f0,transparent:true,opacity:0.55,depthWrite:false}),400);
+    { const g=new THREE.SphereGeometry(1,7,5), mt=new THREE.MeshLambertMaterial({color:0xffffff,transparent:true,opacity:0.78,depthWrite:false});
+      g.setAttribute('aFade',new THREE.InstancedBufferAttribute(new Float32Array(400),1));   /* each blob's own see-through amount (1 Dec 2026) */
+      mt.onBeforeCompile=sh=>{ sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute float aFade; varying float vFade;').replace('#include <begin_vertex>','#include <begin_vertex>\nvFade=aFade;');
+        sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying float vFade;').replace('#include <dithering_fragment>','gl_FragColor.a*=vFade;\n#include <dithering_fragment>'); };
+      smokeMesh=new THREE.InstancedMesh(g,mt,400); smokeMesh.setColorAt(0,new THREE.Color(1,1,1)); }
     smokeMesh.frustumCulled=false; smokeMesh.count=0;   /* (its bounds are one puff at the map's corner: puffs vanished when that corner was out of view) */
     scene.add(smokeMesh);
     { const cv=document.createElement('canvas'); cv.width=cv.height=64; const x=cv.getContext('2d'), gr=x.createRadialGradient(32,32,6,32,32,32);
@@ -30061,7 +30217,7 @@ shedLook:(o)=>{ if(o){ if(o.hero!=null) SHED.noHero=!o.hero; if(o.nearK!=null) S
     shedTurn:(dx)=>{ SHED.yaw+=dx; SHED.hold=3; }, shedYaw:(y)=>{ if(y!=null){ SHED.yaw=y; SHED.hold=1e9; } return SHED.yaw; },   /* (tests: hold the camera at one angle) */ shedZoom:(f)=>{ SHED.zoom=clamp(SHED.zoom*f,0.6,1.6); return SHED.zoom; }, shedCam:()=>shedCamInfo(), shedArea, status:()=>{ if(S.active) status3(); }, camDist:(x,z)=>camera?Math.hypot(camera.position.x-x,camera.position.z-z):999, cabTrain:()=>S.mode!=='orbit'?camTrain:null, wheelBeat, enter, exit, frame, key, initPointers, dropTrain, snap:(fmt)=>{ try{ if(SHED.on){ renderer.render(SHED.scene,SHED.cam); return fmt==='png'?canvas3.toDataURL('image/png'):canvas3.toDataURL('image/jpeg',0.92); } lodFrame(true); renderer.render(scene,camera); return canvas3.toDataURL('image/jpeg',0.92); }catch(e){ return null; } }, lightInfo:()=>({hemi:hemiL.color.toArray().map(v=>+v.toFixed(3)), hemiI:+hemiL.intensity.toFixed(3), sky:scene.background.toArray().map(v=>+v.toFixed(3)), win:winMat?winMat.color.toArray().map(v=>+v.toFixed(3)):null}), get mode(){return S.mode;}, get watching(){return !!S.watch;}, watchNext:()=>watchNext(), startWatch:()=>startWatch(), batchOff:false, wheelLog:false, wheelLift:WHEEL_LIFT,   /* (how far carriages ride above railY: rail heads) */ _boardAt:(x,y)=>{ const st=boardHit(new THREE.Vector2(x,y)); return st?st.id:null; },
     _boardScreen:id=>{ const it=labelItems.find(i=>i.st&&i.st.id===id); if(!it) return null; camera.updateMatrixWorld(); const v=new THREE.Vector3(it.x,it.y,it.z).project(camera); return [v.x,v.y,v.z]; },   /* tests: tapping a departure board */ _cam:()=>camera?camera.position.toArray():null, _batch:()=>({batch:!!S.batch, pools:carPool.size, drawn:[...carPool].filter(([k,P])=>P.n).map(([k,P])=>k+' x'+P.n), labels:labelItems.length, pages:labelMeshes.length}), tunnelView:()=>!!tunnelOn, stats:()=>renderer?{calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,pr:renderer.getPixelRatio(),geometries:renderer.info.memory.geometries,buildMs:Math.round(S.buildMs||0),bldTris:S.bldTris}:null, mergeOff:false, _vilHouses:()=>vilLog.map(h=>h.join(',')), noDraw:v=>{ S.noDraw=!!v; }, /* far detail, live (the TV: no restart): */ lod:v=>{ LOD.on=v!==false; lodNow(); return lodInfo(); }, chunks:v=>{ LOD.cull=v!==false; if(camera&&fog) lodFar(); lodNow(); return lodInfo(); },
     farDist:v=>{ LOD.farLow=Math.max(0,+v||0); return lodInfo(); }, lodDist:(a,b,c)=>{ LOD.d=[+a||LOD.d[0],+b||LOD.d[1],+c||LOD.d[2]]; lodNow(); return lodInfo(); },
-    chunkSize:v=>{ LOD.cs=Math.max(2,Math.round(+v)||8); rebuild3(); return lodInfo(); }, rebuild:()=>{ rebuild3(); return lodInfo(); }, lodInfo:()=>lodInfo(), _lodLvl:()=>Array.from(LOD.lvl), _lodMissing:()=>{ let n=0; for(let c=0;c<LOD.n;c++) if(LOD.vis0[c]) for(const u of LOD.units) if(u.has[c]&&!u.built[c]) n++; return n; },   /* tests */ _parts:()=>{ const o=[]; scene.traverse(m=>{ if(!m.geometry||!(m.isMesh||m.isPoints||m.isLine)) return; const q=m.geometry, t=(q.index?q.index.count:q.attributes.position.count)/3*(m.isInstancedMesh?m.count:1); let v=true; for(let p=m;p;p=p.parent) if(!p.visible) v=false; o.push({name:m.name||(m.parent&&m.parent.name)||m.material.type, tris:Math.round(t), vis:v, cull:m.frustumCulled}); }); return o; }, _det:()=>{ const o={}; for(const k in DET){ const e=DET[k]; o[k]={n:e.n,tris:e.tris,win:e.win,max:e.max,parts:e.parts,geo:V3.detKeep?e.geo:undefined}; } return o; }, detailOff:false, detKeep:false, _bdSpots:()=>bdSpots, _vilHash:()=>{ let h=0; for(const k in chim3d) for(const p of chim3d[k]) h=(h*31+Math.round(p[0]*1000)+Math.round(p[2]*1000)*7)|0; return h; }, _sigCols:()=>signalObjs.map(s=>[s.lm?s.lm.color.getHex():(()=>{ const k=new THREE.Color(); sigLamps.getColorAt(s.i,k); return k.getHex(); })(), signalAspect(s.c,s.bit)?0x37e05a:0xff2a1a]),   /* tests: each lamp's colour and what it should show */ setPR:v=>{ if(renderer){ PR_OVERRIDE=v; resize3(); } }, railY:(x,z,c,ns)=>railY(x,z,c,ns), rivalY:(x,z)=>rvY(x,z), _lifeGeo:k=>{ const ms=k==='crowd'?[bodyMesh,headMesh]:k==='crate'?[crateMesh]:[lifeMeshes[k]]; if(ms.some(m=>!m)) return null; const b=new THREE.Box3(); let tris=0, cols=new Set();
+    chunkSize:v=>{ LOD.cs=Math.max(2,Math.round(+v)||8); rebuild3(); return lodInfo(); }, rebuild:()=>{ rebuild3(); return lodInfo(); }, lodInfo:()=>lodInfo(), _lodLvl:()=>Array.from(LOD.lvl), _lodMissing:()=>{ let n=0; for(let c=0;c<LOD.n;c++) if(LOD.vis0[c]) for(const u of LOD.units) if(u.has[c]&&!u.built[c]) n++; return n; },   /* tests */ _parts:()=>{ const o=[]; scene.traverse(m=>{ if(!m.geometry||!(m.isMesh||m.isPoints||m.isLine)) return; const q=m.geometry, t=(q.index?q.index.count:q.attributes.position.count)/3*(m.isInstancedMesh?m.count:1); let v=true; for(let p=m;p;p=p.parent) if(!p.visible) v=false; o.push({name:m.name||(m.parent&&m.parent.name)||m.material.type, tris:Math.round(t), vis:v, cull:m.frustumCulled}); }); return o; }, _det:()=>{ const o={}; for(const k in DET){ const e=DET[k]; o[k]={n:e.n,tris:e.tris,win:e.win,max:e.max,parts:e.parts,geo:V3.detKeep?e.geo:undefined}; } return o; }, detailOff:false, detKeep:false, _bdSpots:()=>bdSpots, _TH:c=>TH?TH[c]:null, _vilHash:()=>{ let h=0; for(const k in chim3d) for(const p of chim3d[k]) h=(h*31+Math.round(p[0]*1000)+Math.round(p[2]*1000)*7)|0; return h; }, _sigCols:()=>signalObjs.map(s=>[s.lm?s.lm.color.getHex():(()=>{ const k=new THREE.Color(); sigLamps.getColorAt(s.i,k); return k.getHex(); })(), signalAspect(s.c,s.bit)?0x37e05a:0xff2a1a]),   /* tests: each lamp's colour and what it should show */ setPR:v=>{ if(renderer){ PR_OVERRIDE=v; resize3(); } }, railY:(x,z,c,ns)=>railY(x,z,c,ns), rivalY:(x,z)=>rvY(x,z), _lifeGeo:k=>{ const ms=k==='crowd'?[bodyMesh,headMesh]:k==='crate'?[crateMesh]:[lifeMeshes[k]]; if(ms.some(m=>!m)) return null; const b=new THREE.Box3(); let tris=0, cols=new Set();
       for(const m of ms){ const g=m.geometry; g.computeBoundingBox(); b.union(g.boundingBox); tris+=(g.index?g.index.count:g.attributes.position.count)/3; const c=g.attributes.color; if(c) for(let i=0;i<c.count;i++) cols.add([c.getX(i),c.getY(i),c.getZ(i)].map(v=>v.toFixed(2)).join()); }
       return {x0:b.min.x,x1:b.max.x,y0:b.min.y,y1:b.max.y,z0:b.min.z,z1:b.max.z,tris,cols:cols.size,count:ms.reduce((a,m)=>a+m.count,0)}; },   /* tests: the size of a countryside-life or platform figure (22 Nov 2026) */ _bloomClump:()=>{ const G=new Geo(); const k=BLOOM_COLS.map(col); bloomClump(G,0,0,0,0,k[0],k[1]); let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9,z0=1e9,z1=-1e9; for(let i=0;i<G.p.length;i+=3){ x0=Math.min(x0,G.p[i]); x1=Math.max(x1,G.p[i]); y0=Math.min(y0,G.p[i+1]); y1=Math.max(y1,G.p[i+1]); z0=Math.min(z0,G.p[i+2]); z1=Math.max(z1,G.p[i+2]); } return {x0,x1,y0,y1,z0,z1,tris:G.p.length/9}; },   /* tests: one flower bed */ _carMeshes:t=>{ const o=trainObjs.get(t); return o?o.cars.map(m=>({x:m.position.x,y:m.position.y,z:m.position.z,ry:m.rotation.y})):null; },   /* tests: the 3D carriages as last posed (22 Nov 2026) */ trainCars:t=>carPts(t).map(([p,a,b])=>{ const ax=a.x/TS, az=a.y/TS, bx=b.x/TS, bz=b.y/TS, ns=Math.abs(bz-az)>Math.abs(bx-ax); return {x:p.x/TS,y:(railY(ax,az,null,ns)+railY(bx,bz,null,ns))/2+WHEEL_LIFT,z:p.y/TS,ns}; }),   /* tests: where each carriage rides, worked out as updateTrains does (20 Nov: carriages out of view are no longer posed, so do not read the meshes) */ groundY:(x,z)=>TH?terrainH(x,z):null, tubeTop:()=>TUBE_TOP, cabEye:()=>CAB_EYE, scaleInfo:()=>({wheelZ:0.17*TRAIN_K, railZ:0.19*TRACK_K, carHalfW:0.42/2*TRAIN_K, carFloor:0.2*TRAIN_K, platInner:SC3.platInner, platTop:SC3.platTop, cabEye:CAB_EYE}), camY:()=>camera?camera.position.y:null, flyClear:()=>FLY_H-0.22, rivalTrack:()=>rvTrack, rivalCars:()=>rvTrains.filter(m=>m.visible).map(m=>({x:+m.position.x.toFixed(2),y:+m.position.y.toFixed(3),z:+m.position.z.toFixed(2),verts:m.geometry.attributes.position.count})) };
 })();
