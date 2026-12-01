@@ -5896,7 +5896,7 @@ function simUpdate(rdt){
     const h=pathPoint(P,t.s), lp=t.trail[t.trail.length-1]; t.head={x:h.x,y:h.y};
     if(Math.hypot(h.x-lp.x,h.y-lp.y)>0.8){ t.heading={x:h.x-lp.x,y:h.y-lp.y}; const l=Math.hypot(t.heading.x,t.heading.y); t.heading.x/=l; t.heading.y/=l; t.trail.push({x:h.x,y:h.y}); trimTrail(t); }
     const remP=P.total-t.s, avg=remP>TS*2?vmax*0.84:Math.max(t.v,vmax*0.5); t.eta=sim.time+remP/avg+(t.v<vmax*0.5&&remP>TS*2?(vmax-t.v)/acc*0.5:0);
-    if(ty.steam && t.v>TS*0.3){ t.smokeT-=rdt*(0.6+t.v/vmax); if(t.smokeT<=0){ t.smokeT=0.16; const lp2=locoPos(t); { const R=Math.random, q=trailPoint(t,TS*(((TRAIN_TYPES[t.type]||{}).smokeAt||0.12)+0.3)), hx=lp2.x-q.x, hy=lp2.y-q.y, hl=Math.hypot(hx,hy)||1; smoke.push({x:lp2.x+(R()-0.5)*TS*0.08,y:lp2.y+(R()-0.5)*TS*0.08,t0:performance.now(),life:1250+R()*900,dx:(R()-0.5)*4,dy:-1.6-R()*2.6,hx:hx/hl,hy:hy/hl,sp:Math.min(1,t.v/(TS*3))}); }   /* (1 Dec 2026: each puff its own life 1.25-2.15 s and a little scatter at the chimney; hx/hy the way the engine was heading and sp its speed (0-1), so puffs left behind at speed stream back into a trail) */ if(smoke.length>400)smoke.shift(); } }
+    if(ty.steam && t.v>TS*0.3){ t.smokeT-=rdt*(0.6+t.v/vmax); if(t.smokeT<=0){ t.smokeT=Math.min(0.16,0.25*TS/t.v*(0.6+t.v/vmax)); const lp2=locoPos(t);   /* (1 Dec 2026, Peter: "The steam puffs are not attached to the trains": at speed a puff every 0.25 tile travelled (each is stretched along the line, so they overlap), not every 0.16 s (0.4 tile apart at express speed), so the plume stays joined to the chimney) */ { const R=Math.random, q=trailPoint(t,TS*(((TRAIN_TYPES[t.type]||{}).smokeAt||0.12)+0.3)), hx=lp2.x-q.x, hy=lp2.y-q.y, hl=Math.hypot(hx,hy)||1; smoke.push({x:lp2.x+(R()-0.5)*TS*0.08,y:lp2.y+(R()-0.5)*TS*0.08,t0:performance.now(),life:1250+R()*900,dx:(R()-0.5)*4,dy:-1.6-R()*2.6,hx:hx/hl,hy:hy/hl,sp:Math.min(1,t.v/(TS*3))}); }   /* (1 Dec 2026: each puff its own life 1.25-2.15 s and a little scatter at the chimney; hx/hy the way the engine was heading and sp its speed (0-1), so puffs left behind at speed stream back into a trail) */ if(smoke.length>400)smoke.shift(); } }
     releaseBehind(t);
     if(t.resEnd>=last && t.s>=P.total-0.5){ t.s=P.total; if(t.driven) Drive.arrived(t,t.v); arrive(t); }
   }
@@ -9233,7 +9233,7 @@ function puffLook(p){ if(p.L) return p.L; const R=Math.random, sh=PUFF_SHADES[(R
   for(let i=0;i<n;i++) blobs.push({o:0.4+0.3*R(),a:R()*6.28,k:0.45+0.3*R(),y:(R()-0.3)*0.6});
   return p.L={k:0.48+0.67*R()*R()+0.1*R(), ax:0.8+0.4*R(), ay:0.7+0.32*R(), az:0.8+0.4*R(), rot:R()*6.28, tilt:(R()-0.5)*0.9, rise:0.6+0.42*R(), dr:0.6+0.4*R(),
     sh, rgb:sh.map(v=>Math.round(v*250)).join(','), blobs}; }
-function puffFade(u){ return Math.min(1,u/0.06)*Math.pow(Math.max(0,1-u),0.85); }   /* in quickly, then thinning out to nothing (no pop) */
+function puffFade(u){ return Math.min(1,0.35+u/0.03)*Math.pow(Math.max(0,1-u),0.85); }   /* (born a third solid and solid within a few frames: thick steam right at the chimney, 1 Dec 2026) */   /* in quickly, then thinning out to nothing (no pop) */
 function stampPuff(rgb,x,y,r,a){   /* looks like fillStyle rgba(rgb,a) + arc(x,y,r) + fill, in the current transform */
   if(!(a>0.003)||!(r>0)) return;
   if(C2D.off){ ctx.fillStyle=`rgba(${rgb},${a})`; ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill(); return; }
@@ -9348,7 +9348,7 @@ function drawRail(now){
     for(const p of smoke){ const u=(nowp-p.t0)/(p.life||1700), L=puffLook(p), X=p.x+p.dx*u*3*L.dr, Y=p.y+p.dy*u*3*L.dr; if(X<va.x-m||X>vb.x+m||Y<va.y-m||Y>vb.y+m) continue;
       /* 1 Dec 2026 (Peter: "way too uniform ... round steam clouds, not random enough"): each puff its own size, shade and fade, and
          most are a small cluster of two or three blobs, so the trail reads as billowing steam rather than a row of discs */
-      const r=T*(0.1+0.38*Math.pow(u,0.7))*L.k, a=puffFade(u)*0.62;
+      const r=T*(0.15+0.33*Math.pow(u,0.7))*L.k, a=puffFade(u)*0.62;
       stampPuff(L.rgb,X,Y,r,a); if(p.hx!=null&&p.sp>0.3){ const st=r*1.2*p.sp*(0.35+0.65*u); stampPuff(L.rgb,X-p.hx*st,Y-p.hy*st,r*0.85,a*0.8); }   /* (streamed back at speed) */
       for(const b of L.blobs) stampPuff(L.rgb,X+Math.cos(b.a)*r*b.o*1.5,Y+Math.sin(b.a)*r*b.o*1.5,r*b.k,a*0.9); } }
   if(Advisor.current&&Advisor.current.path){ const p=Advisor.current.path; ctx.beginPath(); p.forEach((c,i)=>{ const X=(cX(c)+0.5)*T, Y=(cY(c)+0.5)*T; if(i) ctx.lineTo(X,Y); else ctx.moveTo(X,Y); });
@@ -29179,7 +29179,7 @@ void main(){ gl_FragColor=texture2D(map,vUv);
     const put=(x,y,z,sx,sy,sz,rx,ry,f,sh,dk)=>{ dummy.position.set(x,y,z); dummy.rotation.set(rx,ry,0); dummy.scale.set(sx,sy,sz); dummy.updateMatrix(); smokeMesh.setMatrixAt(n,dummy.matrix);
       col.setRGB(sh[0]*dk,sh[1]*dk,sh[2]*dk); smokeMesh.setColorAt(n,col); FA.array[n]=f; n++; };
     for(const p of smoke){ if(n>=400)break; const u=(now-p.t0)/(p.life||1700); if(u>=1||u<0)continue; const L=puffLook(p), f=puffFade(u), dk=1-0.08*u;
-      const x=(p.x+p.dx*u*3*TRAIN_K*L.dr)/TS, z=(p.y+p.dy*u*3*TRAIN_K*L.dr)/TS, y=railY(p.x/TS,p.y/TS)+0.7*TRAIN_K+u*1.1*TRAIN_K*L.rise, s=(0.075+0.26*Math.pow(u,0.7))*TRAIN_K*L.k;   /* (grows more as it thins, so neighbouring puffs overlap into one trail) */
+      const x=(p.x+p.dx*u*3*TRAIN_K*L.dr)/TS, z=(p.y+p.dy*u*3*TRAIN_K*L.dr)/TS, s=(0.17+0.19*Math.pow(u,0.7))*TRAIN_K*L.k, y=railY(p.x/TS,p.y/TS)+0.7*TRAIN_K+u*0.95*TRAIN_K*L.rise+s*L.ay*0.45;   /* (sits on the chimney top, not half inside the boiler) */   /* (grows more as it thins, so neighbouring puffs overlap into one trail) */
       const st=p.hx!=null?1+1.8*(p.sp||0)*(0.35+0.65*u):1, yaw=p.hx!=null?-Math.atan2(p.hy,p.hx)+(L.rot-3.14)*0.08:L.rot+u*0.6;   /* (streamed back along the line at speed: longer, not taller or wider) */
       put(x,y,z,s*L.ax*st,s*L.ay,s*L.az,p.hx!=null?L.tilt*0.3:L.tilt,yaw,f,L.sh,dk);
       if(shapes) shapes.push({u,sx:s*L.ax*st,sy:s*L.ay,sz:s*L.az,k:L.k});
