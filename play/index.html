@@ -62,6 +62,7 @@ header{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;gap:1
 body.pro .protag{display:none}
 .newtag{display:inline-block;font:800 10px Nunito,sans-serif;letter-spacing:.6px;padding:2px 6px;border-radius:6px;background:linear-gradient(135deg,#9be38a,#4caf50);color:#0f2a0a;margin-left:6px;vertical-align:2px;text-transform:uppercase}
 .tv .newtag{font-size:12px;padding:0 5px;vertical-align:0}
+.newtag.freetag{margin-left:0;background:linear-gradient(135deg,#ffe08a,#f0b429);color:#3a2a00}
 #modal .engpic{display:block;width:100%;max-width:340px;height:auto;margin:2px auto 10px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 #modal .opt.rp>span:first-child{display:flow-root;min-width:0;flex:1}   /* Real places rows (V2): a small map picture beside the name */
 #modal .rpthumb{float:left;width:88px;height:55px;margin:1px 12px 1px 0;border-radius:8px;background:#2c4030;box-shadow:0 1px 4px rgba(0,0,0,.35);object-fit:cover;display:flex;align-items:center;justify-content:center;font-size:26px}
@@ -2134,7 +2135,7 @@ const HERITAGE_SOUNDS={
   sdj7f:{kind:'steam',accent:[1,0.83,0.94,0.81],lilt:[1,1.03,0.97,1.02],rate:0.96,pitch:0.86,len:1.12,thump:1.2,crisp:0.33,lp:3900},   /* S&DJR 7F: a heavy, slogging goods beat */
   rdc:{kind:'diesel',pulse:[5.4,8.6],fire:[1,0.8,0.9,0.78,0.94,0.8],thump:64,dec:0.034,tw:0.45,body:1.9,rasp:0.62,rc:1250,rdec:0.04,clat:0.14,jit:0.06,lump:0.11,lp:[2000,3700],tc:0.5,whine:[620,1250],wv:0.035,vol:0.066},   /* Budd RDC (30 Nov 2026, pack Railcars & geared engines): two buzzy two-stroke engines under the floor and the torque converters' whine */
   ge44:{kind:'diesel',pulse:[5.2,8.4],fire:[1,0.7,0.88,0.68,0.92,0.72],thump:60,dec:0.04,tw:0.5,body:1.7,rasp:0.66,rc:1100,rdec:0.05,clat:0.2,jit:0.08,lump:0.17,lp:[1500,3300],whine:[480,860],wv:0.02,vol:0.066},   /* GE 44-tonner: its two small engines chugging a little out of step */
-  goose:{kind:'diesel',pulse:[6.2,9.6],fire:[1,0.9,0.95,0.88],thump:48,dec:0.03,tw:0.35,body:1.4,rasp:0.5,rc:1600,rdec:0.03,clat:0.1,jit:0.05,lump:0.08,lp:[2400,4200],whine:[700,1500],wv:0.05,vol:0.06},   /* Galloping Goose: a petrol lorry engine's quick, smooth hum and its gearbox's whine */
+  goose:{kind:'diesel',pulse:[5.6,8.8],fire:[1,0.9,0.95,0.88],thump:48,dec:0.03,tw:0.35,body:1.4,rasp:0.5,rc:1600,rdec:0.03,clat:0.1,jit:0.05,lump:0.08,lp:[2400,4200],whine:[700,1500],wv:0.05,vol:0.06},   /* Galloping Goose: a petrol lorry engine's quick, smooth hum and its gearbox's whine */
   doodle:{kind:'diesel',pulse:[4.6,7.6],fire:[1,0.62,0.84,0.58,0.88,0.64],thump:70,dec:0.036,tw:0.45,body:2.1,rasp:0.6,rc:1050,rdec:0.04,clat:0.3,jit:0.09,lump:0.24,lp:[1700,3400],tc:0.5,whine:[380,720],wv:0.03,vol:0.066},   /* Doodlebug: a big, slow, lumpy petrol engine turning its generator */
   bilevel:{kind:'electric',hum:60,whine:[170,1250],lp:1600,vol:0.056},   /* bi-level commuter set: the overhead current's faint hum under the motors' rising whine */
   climax:{kind:'steam',accent:[1,0.82,0.92,0.84],lilt:[1,1.03,0.97,1.01],rate:2.3,pitch:1.04,len:0.58,thump:0.74,crisp:0.56,lp:5800},   /* Climax: two cylinders geared fast: a busy, quick beat at a walking pace */
@@ -2185,12 +2186,12 @@ const HERITAGE_SOUNDS={
   gp7:{kind:'diesel',pulse:[4.2,7.2],fire:[1,0.82,0.93,0.79],thump:46,dec:0.058,tw:0.6,body:1.6,rasp:0.74,rc:860,rdec:0.066,clat:0.11,jit:0.06,lump:0.1,lp:[1200,2950],whine:[600,1020],wv:0.025,vol:0.07},   /* GP7 (28 Nov 2026): the smooth EMD drone, a touch rougher than the GP9's */
   sharknose:{kind:'diesel',pulse:[4,6.6],fire:[1,0.72,0.9,0.66],thump:40,dec:0.07,tw:0.6,body:1.7,rasp:0.8,rc:800,rdec:0.075,clat:0.11,jit:0.08,lump:0.17,lp:[1100,2800],whine:[480,860],wv:0.03,vol:0.074},   /* Sharknose (28 Nov 2026): Baldwin's slow, heavy four-stroke, deep and a little lumpy */
   rs3:{kind:'diesel',pulse:[4.4,7.2],fire:[1,0.6,0.88,0.54],thump:53,dec:0.066,tw:0.6,body:1.7,rasp:0.76,rc:940,rdec:0.07,clat:0.13,jit:0.1,lump:0.23,lp:[1300,3200],whine:[1300,2400],wv:0.055,vol:0.072},   /* RS-3 (28 Nov 2026): the Alco chant, lumpy and uneven, with its turbo's whine */
-  fmtm:{kind:'diesel',pulse:[4.6,7.8],fire:[1,0.62,0.96,0.58,1,0.64],thump:44,dec:0.042,tw:0.6,body:1.8,rasp:0.84,rc:820,rdec:0.05,clat:0.22,jit:0.07,lump:0.17,lp:[1150,2900],whine:[700,1250],wv:0.03,vol:0.074},   /* Train Master (28 Nov 2026, pack American freight today): the opposed-piston engine's hard, hammering knock, two pistons meeting in every cylinder */
+  fmtm:{kind:'diesel',pulse:[4.6,7.8],fire:[1,0.72,0.96,0.68,1,0.74],thump:44,dec:0.042,tw:0.6,body:2.2,rasp:0.84,rc:820,rdec:0.05,clat:0.22,jit:0.07,lump:0.14,lp:[1150,2900],whine:[700,1250],wv:0.03,vol:0.074},   /* Train Master (28 Nov 2026, pack American freight today): the opposed-piston engine's hard knock, two pistons meeting in every cylinder (1 Dec 2026: evener beats over more body, so a phone hears a knock, not a hammer) */
   sd402:{kind:'diesel',pulse:[4.2,7.4],fire:[1,0.85,0.95,0.82,0.97,0.84],thump:44,dec:0.058,tw:0.6,body:1.65,rasp:0.74,rc:850,rdec:0.066,clat:0.09,jit:0.05,lump:0.08,lp:[1200,2950],whine:[620,1080],wv:0.025,vol:0.07},   /* SD40-2 (28 Nov 2026): the EMD 645's deep, smooth, steady drone */
   gp382:{kind:'diesel',pulse:[4.4,7.6],fire:[1,0.84,0.94,0.8],thump:47,dec:0.055,tw:0.6,body:1.6,rasp:0.73,rc:880,rdec:0.064,clat:0.1,jit:0.055,lump:0.09,lp:[1230,3000],whine:[560,940],wv:0.015,vol:0.07},   /* GP38-2 (28 Nov 2026): the EMD drone with no turbocharger: smooth, a little lighter */
   sd70:{kind:'diesel',pulse:[4.1,7.2],fire:[1,0.87,0.96,0.84,0.98,0.86],thump:43,dec:0.06,tw:0.6,body:1.65,rasp:0.72,rc:840,rdec:0.066,clat:0.08,jit:0.045,lump:0.07,lp:[1200,3000],whine:[900,1700],wv:0.04,vol:0.07},   /* SD70 (28 Nov 2026): the EMD 710's smooth drone under its turbocharger's whistle */
-  dash9:{kind:'diesel',pulse:[3.8,6.6],fire:[1,0.6,0.88,0.55,0.92,0.62],thump:41,dec:0.072,tw:0.6,body:1.8,rasp:0.82,rc:780,rdec:0.078,clat:0.11,jit:0.09,lump:0.21,lp:[1100,2800],whine:[1100,2100],wv:0.05,vol:0.074},   /* Dash 9 (28 Nov 2026): GE's four-stroke, lumpy and throaty, its turbo whistling over it */
-  es44:{kind:'diesel',pulse:[3.6,6.4],fire:[1,0.64,0.9,0.58],thump:40,dec:0.074,tw:0.6,body:1.85,rasp:0.8,rc:760,rdec:0.08,clat:0.1,jit:0.08,lump:0.19,lp:[1080,2750],whine:[1200,2300],wv:0.05,vol:0.074},   /* ES44 (28 Nov 2026): GE's twelve-cylinder Evolution engine, a deep, throaty, uneven beat */
+  dash9:{kind:'diesel',pulse:[4.2,7.1],fire:[1,0.6,0.88,0.55,0.92,0.62],thump:41,dec:0.072,tw:0.6,body:1.8,rasp:0.82,rc:780,rdec:0.078,clat:0.11,jit:0.09,lump:0.21,lp:[1100,2800],whine:[1100,2100],wv:0.05,vol:0.074},   /* Dash 9 (28 Nov 2026): GE's four-stroke, lumpy and throaty, its turbo whistling over it */
+  es44:{kind:'diesel',pulse:[4.2,7],fire:[1,0.64,0.9,0.58],thump:40,dec:0.074,tw:0.6,body:1.85,rasp:0.8,rc:760,rdec:0.08,clat:0.1,jit:0.08,lump:0.19,lp:[1080,2750],whine:[1200,2300],wv:0.05,vol:0.074},   /* ES44 (28 Nov 2026): GE's twelve-cylinder Evolution engine, a deep, throaty, uneven beat */
   u25b:{kind:'diesel',pulse:[4,6.8],fire:[1,0.58,0.86,0.54],thump:45,dec:0.07,tw:0.6,body:1.75,rasp:0.8,rc:820,rdec:0.075,clat:0.12,jit:0.1,lump:0.22,lp:[1150,2900],whine:[1000,1900],wv:0.05,vol:0.073},   /* U25B (28 Nov 2026): GE's first big four-stroke, a lumpy, rumbling chant */
   sw1500:{kind:'diesel',pulse:[4.8,8],fire:[1,0.82,0.92,0.79,0.96,0.8],thump:52,dec:0.05,tw:0.6,body:1.55,rasp:0.7,rc:950,rdec:0.06,clat:0.12,jit:0.06,lump:0.1,lp:[1350,3200],whine:[520,900],wv:0.015,vol:0.068},   /* SW1500 (28 Nov 2026): a busy little EMD drone, revving up and down in the yard */
   c395:{kind:'electric',hum:104,whine:[260,1600],lp:2000,vol:0.044},   /* Class 395 (30 Nov 2026): a quiet modern hum, its motors' whine smooth and high, like the bullet trains' */
@@ -2226,7 +2227,7 @@ const HERITAGE_SOUNDS={
   c166:{kind:'diesel',pulse:[5.9,9.2],fire:[1,0.82,0.91,0.8,0.94,0.82],thump:84,dec:0.023,tw:0.4,body:2,rasp:0.45,rc:1500,rdec:0.027,clat:0.1,jit:0.05,lump:0.09,lp:[2200,4000],tc:0.5,whine:[950,1900],wv:0.034,vol:0.055},   /* Class 166 (28 Nov 2026): a smooth, busy hum, the hydraulic gearbox's whine rising with speed */
   sa15f:{kind:'steam',accent:[1,0.86,0.96,0.84],lilt:[1,1.02,0.98,1.01],rate:1.02,pitch:0.82,len:1.15,thump:1.25,crisp:0.34,lp:3900},   /* Class 15F (28 Nov 2026, pack Around the world II): two big cylinders, a deep, heavy beat */
   nsw38:{kind:'steam',accent:[1,0.9,0.97,0.88],lilt:[1,1.02,0.99,1],rate:1.06,pitch:0.92,len:1.0,thump:1.0,crisp:0.38,lp:4700},   /* NSW 38 (28 Nov 2026): two cylinders, a brisk express beat */
-  wdm2:{kind:'diesel',pulse:[4.2,7],fire:[1,0.58,0.86,0.5],thump:50,dec:0.068,tw:0.6,body:1.75,rasp:0.78,rc:900,rdec:0.072,clat:0.14,jit:0.11,lump:0.25,lp:[1250,3100],whine:[1200,2300],wv:0.06,vol:0.074},   /* WDM-2 (28 Nov 2026): the Alco's lumpy, uneven chant, deeper than the RS-3's, and its turbo's whine */
+  wdm2:{kind:'diesel',pulse:[4.2,7],fire:[1,0.7,0.9,0.64],thump:50,dec:0.068,tw:0.6,body:2,rasp:0.78,rc:900,rdec:0.072,clat:0.1,jit:0.11,lump:0.24,lp:[1250,3100],whine:[1200,2300],wv:0.06,vol:0.074},   /* WDM-2 (28 Nov 2026): the Alco's lumpy, uneven chant, deeper than the RS-3's, and its turbo's whine (1 Dec 2026: fewer sharp clacks and evener beat levels over more body, so it stays under the hammering limit) */
   yp:{kind:'steam',accent:[1,0.88,0.95,0.86],lilt:[1,1.03,0.98,1],rate:1.12,pitch:1.05,len:0.92,thump:0.85,crisp:0.42,lp:4900},   /* YP (28 Nov 2026): small cylinders, a light, quick bark */
   sy:{kind:'steam',accent:[1,0.84,0.93,0.82],lilt:[1,1.04,0.97,1.01],rate:1.1,pitch:0.98,len:1.0,thump:1.0,crisp:0.4,lp:4300},   /* SY (28 Nov 2026): a sharp, busy beat */
   jf:{kind:'steam',accent:[1,0.85,0.95,0.83],lilt:[1,1.02,0.98,1.02],rate:1.03,pitch:0.86,len:1.1,thump:1.18,crisp:0.35,lp:4000},   /* JF (28 Nov 2026): a strong, deep freight beat */
@@ -10816,7 +10817,7 @@ function realLine(){ return `<span class="realline">🛍️ This is a real purch
 function toStoreSku(s){ return (onPlay()&&PLAY_SKUS[s])||s; }
 function fromStoreSku(s){ if(onPlay()) for(const k in PLAY_SKUS) if(PLAY_SKUS[k]===s) return k; return s; }
 function heritageOwned(){ return isPro()||EngineStore.owns(HERITAGE_SKU); }
-function heritageLocked(k){ const ty=TRAIN_TYPES[k]; return !!ty&&!!(ty.pro||ty.heritage)&&!heritageOwned()&&!(HERITAGE_SKUS[k]&&EngineStore.owns(HERITAGE_SKUS[k])); }
+function heritageLocked(k){ const ty=TRAIN_TYPES[k]; return !!ty&&!!(ty.pro||ty.heritage)&&!heritageOwned()&&!(HERITAGE_SKUS[k]&&EngineStore.owns(HERITAGE_SKUS[k]))&&!placeOwnsHeritage(k); }   /* (or a real place's engine set that holds it: RP8) */
 function allSkus(){ return [PRO_SKU,HERITAGE_SKU,...Object.values(HERITAGE_SKUS),...Object.values(ENGINE_SKUS).filter(e=>!e.soon).map(e=>e.sku),...ENGINE_PACKS.filter(p=>!p.soon).map(packSku),
   ...REAL_PLACES.filter(p=>!p.soon&&!p.free).map(p=>p.sku),...(MAP_ALL.soon?[]:[MAP_ALL.sku]),
   ...PLACE_PACKS.filter(p=>!p.soon&&RealPlaces.get(p.place)&&!RealPlaces.get(p.place).soon).map(packSku),...PLACE_PACKS.filter(placeSetOnSale).map(placeSetSku)]; }   /* place engine sets and place + engines bundles (RP8), when on sale */   /* real places (V2): each place on sale (the free taster has no store item) and the bundle */
@@ -11194,9 +11195,14 @@ const MAP_ALL={sku:'trainmasters.map.all', name:'Every real place', soon:true};
    from steam days to today). The choices and reasons: docs/research/2026-12-01-place-engine-sets.md.
    A set is an engine pack (packSku: trainmasters.pack.place<place id>, its own card, packInfo / packFewLine as for the
    themed packs) kept apart from ENGINE_PACKS, because its engines are also in a themed pack (ENGINE_PACKS holds every store
-   engine exactly once). Only store engines (ENGINE_SKUS): the free, Pro and Heritage engines that also fit are named in
-   the research file. types: steam first, then diesels and units, roughly in the order they worked the line; the real line
-   starts with the first one owned (placeLeadType). The bundle (placeSetSku: trainmasters.map.<place id>.set) owns the
+   engine exactly once). types: its store engines (ENGINE_SKUS). heritage: Heritage Collection engines that worked the line
+   (Peter, 1 Dec 2026: "the Castle, HST and Black Five are missing even though they fit. Fix that"): real members, bought
+   with the set or the bundle (they keep their own sku, and Pro or the Heritage pack still own them; placeOwnsHeritage).
+   free: engines everyone has that fit, shown on the set's card as free with the game; they cost nothing and change
+   neither the price nor the saving. freeLead: the free member the real line starts with when no set engine is owned
+   (left out: the first free one; null: the Pannier, as at St Ives, where the HST only came on summer Saturdays).
+   types: steam first, then diesels and units, roughly in the order they worked the line; the real line
+   starts with the first one owned (placeLeadType; the Heritage members in era order among them: placeMembers). The bundle (placeSetSku: trainmasters.map.<place id>.set) owns the
    place and the set's engines; the free taster has none. soon: the set is off sale (hidden everywhere); setSoon: the
    bundle is. Both stay true with V2 until Peter says ship and the store items exist (tools/amazon/iap/pack-place*.json,
    map-*-set.json; PRODUCTS in tools/google/play_iaps.py). Prices (proposed, for Peter): a set 2.99 GBP like the themed
@@ -11204,26 +11210,26 @@ const MAP_ALL={sku:'trainmasters.map.all', name:'Every real place', soon:true};
    (the next five places) is never shown. */
 const PLACE_PACKS=[
   {id:'placestives', place:'stives', name:'The St Ives branch engines', blurb:'From the little Great Western tank engines to the railcars and Sprinters that run along the bay today',
-    types:['gwr45','c121','pacer','c150'], soon:true, setSoon:true},
+    types:['gwr45','c121','pacer','c150'], free:['hst'], freeLead:null, soon:true, setSoon:true},
   {id:'placeswanage', place:'swanage', name:'The Purbeck branch engines', blurb:'The tank engines and Bulleid Pacifics of the Swanage branch, and the diesel that took over from steam',
     types:['m7','ivatt2t','std4t','wc','c33'], soon:true, setSoon:true},
   {id:'placeribblehead', place:'ribblehead', name:'Ribblehead engines', blurb:'Over the high fells from Midland days: express engines, the Peaks and Class 40s, and the units of today',
-    types:['mrcompound','jub','rscot','c40','peak','c158'], soon:true, setSoon:true},
+    types:['mrcompound','jub','rscot','c40','peak','c158'], heritage:['f9','c47'], free:['black5','a3','f8','c37','c66'], soon:true, setSoon:true},
   {id:'placedawlish', place:'dawlish', name:'The Dawlish sea wall engines', blurb:'The Great Western’s greatest expresses, the diesels that followed and the trains that run beside the waves today',
-    types:['king','hall','c42','c52','c50','c220','c800'], soon:true, setSoon:true},
+    types:['king','hall','c42','c52','c50','c220','c800'], heritage:['c47'], free:['castle','hst','c37'], soon:true, setSoon:true},
   {id:'placeworthvalley', place:'worthvalley', name:'The Worth Valley engines', blurb:'Tank, goods and mixed-traffic engines up the steep valley, with the diesels and railcar that share the line',
-    types:['ivatt2t','fowler4f','wd','std4t','c25','c101'], soon:true, setSoon:true},
+    types:['ivatt2t','fowler4f','wd','std4t','c25','c101'], free:['pannier','black5','f8','c37'], soon:true, setSoon:true},
   /* the next five places (docs/research/2026-11-30-real-places-backlog.md): ready for when each place is made; ids to match */
   {id:'placekingswear', place:'kingswear', name:'The Kingswear line engines', blurb:'Great Western tanks, Halls and Manors to the river, and the hydraulic diesels of the holiday trains',
-    types:['gwr45','prairie','hall','manor','c42','c35','c52'], soon:true, setSoon:true},
+    types:['gwr45','prairie','hall','manor','c42','c35','c52'], free:['castle','pannier'], soon:true, setSoon:true},
   {id:'placesaltash', place:'saltash', name:'The Tamar bridge engines', blurb:'Across Brunel’s bridge into Cornwall: Halls and Granges, the Warships, Westerns and Class 50s, and the trains of today',
-    types:['hall','grange','c42','c52','c50','c150','c800'], soon:true, setSoon:true},
+    types:['hall','grange','c42','c52','c50','c150','c800'], heritage:['c47'], free:['castle','hst','c37'], soon:true, setSoon:true},
   {id:'placeglenfinnan', place:'glenfinnan', name:'The West Highland engines', blurb:'The engines built for the West Highland line, and the diesels and units that followed them to the sea',
-    types:['k4lner','b1','k1','c27','c156'], soon:true, setSoon:true},
+    types:['k4lner','b1','k1','c27','c156'], free:['black5','c37'], soon:true, setSoon:true},
   {id:'placeconwy', place:'conwy', name:'The North Wales coast engines', blurb:'The Irish Mail line by the castle: from the old LNWR 2-4-0s to the Britannias, the Class 40s and today’s units',
-    types:['precedent','rscot','brit','c40','c158','c175'], soon:true, setSoon:true},
+    types:['precedent','rscot','brit','c40','c158','c175'], heritage:['duchess','c47'], free:['black5','c37'], soon:true, setSoon:true},
   {id:'placeminehead', place:'minehead', name:'The Minehead branch engines', blurb:'Great Western Prairies and Manors by the sea, a big Somerset goods engine, and the diesels of the line',
-    types:['gwr45','prairie','manor','sdj7f','c35','c52','c03'], soon:true, setSoon:true},
+    types:['gwr45','prairie','manor','sdj7f','c35','c52','c03'], free:['pannier'], soon:true, setSoon:true},
 ];
 function placePackOf(id){ return PLACE_PACKS.find(p=>p.place===id)||null; }
 /* the bundle's sku, or null (the free taster has no bundle) */
@@ -11234,8 +11240,21 @@ function placeSetForSku(sku){ return PLACE_PACKS.find(p=>placeSetSku(p)===sku)||
 function placePackShown(p){ return !!p&&EDITION!=='pro'&&!!RealPlaces.get(p.place)&&(!p.soon||!!window.__rpShowSoon); }
 /* the bundle, when on sale for this place (not the free taster, not while it or its place is soon) */
 function placeSetOnSale(p){ const P=p&&RealPlaces.get(p.place); return !!P&&!!placeSetSku(p)&&EDITION!=='pro'&&!p.setSoon&&!P.soon; }
-/* the engine to run the real line: the first of the place's set the player owns, else the free Pannier tank */
-function placeLeadType(id){ const p=placePackOf(id); return (p&&p.types.find(k=>TRAIN_TYPES[k]&&!engineLocked(k)))||'pannier'; }
+/* a free engine: everyone has it (not a store, Pro or Heritage engine) */
+function freeType(k){ const ty=TRAIN_TYPES[k]; return !!ty&&!ENGINE_SKUS[k]&&!ty.pro&&!ty.heritage; }
+/* a set's engines to buy: its store engines (not soon) and its Heritage members, each Heritage one placed by its era
+   among them (types is roughly in the order the engines worked the line) */
+function placeMembers(p){ const out=(p.types||[]).filter(k=>TRAIN_TYPES[k]&&ENGINE_SKUS[k]&&!ENGINE_SKUS[k].soon), yr=k=>parseInt(TRAIN_TYPES[k].era)||0;
+  for(const h of p.heritage||[]){ if(!TRAIN_TYPES[h]||!HERITAGE_SKUS[h]||out.includes(h)) continue; const i=out.findIndex(k=>yr(k)>yr(h)); out.splice(i<0?out.length:i,0,h); }
+  return out; }
+/* the set's free members (everyone has them) */
+function placeFree(p){ return ((p&&p.free)||[]).filter(freeType); }
+/* a Heritage engine yours through a place's set or its place + engines bundle */
+function placeOwnsHeritage(k){ try{ return PLACE_PACKS.some(q=>(q.heritage||[]).includes(k)&&(EngineStore.owns(packSku(q))||(!!placeSetSku(q)&&EngineStore.owns(placeSetSku(q))))); }catch(_){ return false; } }   /* (false while the page is still loading) */
+/* the engine to run the real line: the first of the place's set the player owns, else its free one (freeLead, or the
+   first free member), else the free Pannier tank */
+function placeLeadType(id){ const p=placePackOf(id); if(!p) return 'pannier'; const own=placeMembers(p).find(k=>!typeLocked(k)); if(own) return own;
+  const F=placeFree(p), f=p.freeLead===undefined?F[0]:p.freeLead; return f&&freeType(f)?f:'pannier'; }
 /* REALMAPS:BEGIN */
 /* written by tools/realmap/embed.py: do not edit by hand */
 const REAL_MAP_DATA={
@@ -11304,10 +11323,10 @@ const RealPlaces={
     const has=this.hasSave(id,empty);
     const pending=!empty&&!has&&k.start?{...k.start,fresh:true}:null;
     /* RP8 (Peter's default): the real line runs with one of the place's own engines when you have one (its set's first
-       owned), else the free Pannier tank it was laid with (tools/realmap/make_start.py). A copy: the packed start stays. */
+       owned), else its free member, else the free Pannier tank it was laid with (tools/realmap/make_start.py). A copy: the packed start stays. */
     const lead=placeLeadType(id);
-    if(pending&&lead!=='pannier'&&Array.isArray(pending.trains)){ const ty=TRAIN_TYPES[lead];
-      pending.trains=pending.trains.map((t,i)=>t.type==='pannier'?{...t,type:lead,name:`${ty.short} ${i+1}`,livery:undefined}:t); }
+    if(pending&&Array.isArray(pending.trains)){ const ty=TRAIN_TYPES[lead];   /* (any free engine it was laid with: the Castle at Dawlish, the Black Five at Ribblehead) */
+      pending.trains=pending.trains.map((t,i)=>freeType(t.type)&&t.type!==lead?{...t,type:lead,name:`${ty.short} ${i+1}`,livery:undefined}:t); }
     startGame({mode:'normal',mapId:this.mapId(id,empty),seed:k.world.seed||('real-'+id),pending,opts:{rivalOff:true}});
     return true;
   }
@@ -11318,7 +11337,10 @@ function packForSku(sku){ return ENGINE_PACKS.find(p=>packSku(p)===sku)||PLACE_P
 /* the engines a pack holds (Everything: every store engine there is). 27 Nov 2026: not an engine still marked soon (not
    on sale yet: Steam favourites II while it is built), or Everything's card counted and showed it and, with no store price
    for it, lost its saving line */
-function packTypes(p){ return (p.types||Object.keys(ENGINE_SKUS)).filter(k=>TRAIN_TYPES[k]&&ENGINE_SKUS[k]&&!ENGINE_SKUS[k].soon); }
+function packTypes(p){ if(p.place) return placeMembers(p);   /* a place's set: its store and Heritage engines (RP8) */
+  return (p.types||Object.keys(ENGINE_SKUS)).filter(k=>TRAIN_TYPES[k]&&ENGINE_SKUS[k]&&!ENGINE_SKUS[k].soon); }
+/* an engine's own store sku (a store engine, or a Heritage engine sold on its own) */
+function engineSku(k){ return ENGINE_SKUS[k]?ENGINE_SKUS[k].sku:HERITAGE_SKUS[k]||null; }
 /* the themed pack an engine is in (or null) */
 function packOf(k){ return ENGINE_PACKS.find(p=>p.types&&p.types.includes(k))||null; }
 /* the packs on sale here: none in the Pro (browser) edition, none still marked soon */
@@ -11326,7 +11348,7 @@ function packOf(k){ return ENGINE_PACKS.find(p=>p.types&&p.types.includes(k))||n
    with engines"). An engine (ENGINE_SKUS[k].added) or pack (p.added) dated YYYY-MM-DD, the day it goes on sale, is new for
    NEW_DAYS days: a New label on its row and a "New engines" / "New packs" section at the top of its tab (list card and shed).
    Items without a date (everything on sale before 27 Nov 2026) are never new; a date still to come is not new yet. */
-const NEW_DAYS=14, NEW_TAG='<span class="newtag">New</span>';
+const NEW_DAYS=14, NEW_TAG='<span class="newtag">New</span>', FREE_TAG='<span class="newtag freetag">Free</span>';   /* FREE_TAG: a place set's free members (RP8) */
 /* newest first (28 Nov 2026, Peter): a later date first; on the same date the pack further down ENGINE_PACKS (released later)
    first, and an engine by its latest pack. Ties keep their order. */
 function newestFirst(rows,objOf,packOf){ const rank=r=>{ const id=packOf(r); let i=-1; ENGINE_PACKS.forEach((p,j)=>{ if(p.id===id||(p.types&&p.types.includes(id))) i=j; }); return i; };
@@ -11346,14 +11368,22 @@ const StorePrice={
 /* what a pack means for this player: its engines, the ones already yours and the new ones, the price, and (when the store has
    told us every price) what the new ones cost one at a time and the saving. few: only one or two left (or the singles cost no
    more than the pack), so the card gently suggests buying those on their own instead. */
-function packInfo(p){ const types=packTypes(p), own=types.filter(k=>!engineLocked(k)), nw=types.filter(k=>engineLocked(k)), pr=EngineStore.price(packSku(p));
-  const P=StorePrice.parse(pr), S=nw.map(k=>StorePrice.parse(EngineStore.price(ENGINE_SKUS[k].sku)));
+function packInfo(p){ const types=packTypes(p), own=types.filter(k=>!typeLocked(k)), nw=types.filter(k=>typeLocked(k)), pr=EngineStore.price(packSku(p));   /* (typeLocked: a place's set may hold Heritage engines) */
+  const P=StorePrice.parse(pr), S=nw.map(k=>StorePrice.parse(EngineStore.price(engineSku(k))));
+  const free=p.place?placeFree(p):[], her=types.filter(k=>HERITAGE_SKUS[k]);   /* RP8: the set's free members, and its Heritage ones */
   let singles='', save='', sum=null;
   if(P&&nw.length&&S.every(x=>x&&x.pre===P.pre&&x.post===P.post)){ sum=S.reduce((a,x)=>a+x.n,0); singles=StorePrice.fmt(sum,P); if(sum-P.n>0.004) save=StorePrice.fmt(sum-P.n,P); }
   const few=nw.length>0&&own.length>0&&(nw.length<=2||(sum!=null&&sum<=P.n+0.004));
-  return {p, types, own, nw, pr, singles, save, few}; }
+  return {p, types, own, nw, pr, singles, save, few, free, her}; }
+/* ", plus 2 free ones" (a place's set: its free members) */
+function packFreeBit(I){ const n=I.free?I.free.length:0; return n?`, plus ${n===1?'1 free one':`${n} free ones`}`:''; }
 /* the short line about what you have ("You own 2 of these · 4 new for you") */
-function packOwnLine(I){ return !I.nw.length?'You have every engine in this pack':!I.own.length?`${I.types.length} engines, all new for you`:`You own ${I.own.length} of these · ${I.nw.length} new for you`; }
+function packOwnLine(I){ if(I.free&&I.free.length) return !I.nw.length?'You have every engine in this set':!I.own.length?`${I.types.length} engines to add${packFreeBit(I)}`:`You own ${I.own.length} of these · ${I.nw.length} to add${packFreeBit(I)}`;   /* a place's set with free members (RP8) */
+  return !I.nw.length?'You have every engine in this pack':!I.own.length?`${I.types.length} engines, all new for you`:`You own ${I.own.length} of these · ${I.nw.length} new for you`; }
+/* a place's set: its Heritage members you already have ("The Class 47 is already yours, in your Heritage Collection") */
+function packHerLine(I){ const H=(I.her||[]).filter(k=>I.own.includes(k)); if(!H.length) return '';
+  const how=isPro()?'in your Pro':EngineStore.owns(HERITAGE_SKU)?'in your Heritage Collection':'';
+  return `${H.map((k,i)=>`${i?'the':'The'} ${TRAIN_TYPES[k].short||TRAIN_TYPES[k].name}`).join(' and ')} ${H.length===1?'is':'are'} already yours${how?`, ${how}`:''}`; }
 function packSaveLine(I){ return I.save&&!I.few?`Saves ${I.save} on the ${I.nw.length===1?'new one':`${I.nw.length} new ones`} (${I.singles} one at a time)`:''; }
 function packFewLine(I){ return I.few?`You have nearly all of these: the last ${I.nw.length===1?'one':I.nw.length} may cost less on ${I.nw.length===1?'its':'their'} own${I.singles?` (${I.singles} one at a time)`:''}`:''; }
 const EngineStore={
@@ -11372,11 +11402,13 @@ const EngineStore={
   setPrices(m){ if(typeof m==='string'){ try{ m=JSON.parse(m); }catch(_){ return; } } if(!m||typeof m!=='object') return;
     const P=this._prices(); for(const [k,v] of Object.entries(m)) if(v) P[fromStoreSku(k)]=String(v); try{ localStorage.setItem('tm-prices',JSON.stringify(P)); }catch(_){} },
   buy(sku){ const P=packForSku(sku), PS=placeSetForSku(sku), RP=RealPlaces.forSku(sku)||(PS&&RealPlaces.get(PS.place)), all=sku===MAP_ALL.sku;   /* PS: a place + engines bundle (RP8) */
+    if(typeof WhatsNew!=='undefined') WhatsNew.cut();   /* a purchase took over: the What's new card does not come back after it */
     if(EDITION==='web'){ if(RP||all) openPlaceGetIt(RP); else if(P) openGetIt(null,undefined,P); else openGetIt(engineForSku(sku)); return; }
     if(PS&&(this.owns(sku)||(RealPlaces.owns(RP.id)&&!packInfo(PS).nw.length))){ toast(`${RP.name} and its engines are already yours`); return; }
     if(RP&&!PS&&RealPlaces.owns(RP.id)){ toast(`${RP.name} is already yours`); return; }   /* real places (V2) */
     if(all&&(this.owns(sku)||RealPlaces.list().every(p=>RealPlaces.owns(p.id)))){ toast('You already have every real place'); return; }
     if(P&&!packInfo(P).nw.length){ toast('You already have every engine in this pack'); return; }
+    if(sku!==HERITAGE_SKU&&engineForSku(sku)&&HERITAGE_SKUS[engineForSku(sku)]&&!heritageOwned()&&!heritageLocked(engineForSku(sku))){ toast('You already have this engine'); return; }   /* (a Heritage engine yours through a place's set: RP8) */
     if((sku===HERITAGE_SKU||Object.values(HERITAGE_SKUS).includes(sku))&&heritageOwned()){ toast(isPro()?'The Heritage Collection is already in your Pro':'You already have the Heritage Collection'); return; }
     if(this.owns(sku)||(!P&&!PS&&ENGINE_SKUS[engineForSku(sku)]&&!engineLocked(engineForSku(sku)))){ toast(P?(P.place?`You already have ${P.name.replace(/^The /,'the ')}`:`You already have the ${P.name} pack`):'You already have this engine'); return; }   /* (an engine may be yours through a pack) */
     const b=ProStore.bridge();
@@ -11442,13 +11474,14 @@ function packItem(k,ret){ const P=packOf(k); if(!P||P.soon||!packsShown().includ
 function openPackCard(id,back){ const P=packById(id); if(!P) return; back=back||(()=>{});
   if(EDITION==='web'){ openGetIt(null,back,P); return; }
   const I=packInfo(P), sku=packSku(P), ret=()=>openPackCard(id,back);
-  const names=P.types?I.types.map(k=>`${I.own.includes(k)?'✓ ':''}${TRAIN_TYPES[k].name}`).join(' · '):`${I.types.length} engines, from ${I.types.slice(0,3).map(k=>TRAIN_TYPES[k].name).join(', ')} to ${TRAIN_TYPES[I.types[I.types.length-1]].name}, and each new one as it arrives`;
-  const lines=[packOwnLine(I),packSaveLine(I),packFewLine(I)].filter(Boolean).map(l=>`<b>${l}</b>`).join('<br>');
+  const free=I.free&&I.free.length?`<br>${FREE_TAG} with the game, already yours: ${I.free.map(k=>`✓ ${TRAIN_TYPES[k].name}`).join(' · ')}.`:'';   /* RP8: a place's free members (no charge, no change to the price) */
+  const names=P.types?I.types.map(k=>`${I.own.includes(k)?'✓ ':''}${TRAIN_TYPES[k].name}`).join(' · ')+'.'+free:`${I.types.length} engines, from ${I.types.slice(0,3).map(k=>TRAIN_TYPES[k].name).join(', ')} to ${TRAIN_TYPES[I.types[I.types.length-1]].name}, and each new one as it arrives`;
+  const lines=[packOwnLine(I),packHerLine(I),packSaveLine(I),packFewLine(I)].filter(Boolean).map(l=>`<b>${l}</b>`).join('<br>');
   const items=[];
-  if(I.nw.length) items.push({pre:REAL_PRE,real:true,label:realBuy('Add the pack',I.pr),detail:`${I.types.length} engines · a one-off purchase · yours on all your railways`,fn:()=>EngineStore.buy(sku)});
-  if(I.few) for(const k of I.nw){ const pe=EngineStore.price(ENGINE_SKUS[k].sku); items.push({pre:REAL_PRE,real:true,label:`The ${TRAIN_TYPES[k].name} on its own`,detail:`${pe?`${pe} real money · `:''}its own card`,fn:()=>openEngineCard(k,undefined,ret)}); }
+  if(I.nw.length) items.push({pre:REAL_PRE,real:true,label:realBuy(P.place?'Add the set':'Add the pack',I.pr),detail:`${I.types.length} engines${packFreeBit(I)?` (the ${I.free.length} free ${I.free.length===1?'one is':'ones are'} yours already)`:''} · a one-off purchase · yours on all your railways`,fn:()=>EngineStore.buy(sku)});
+  if(I.few) for(const k of I.nw){ const pe=EngineStore.price(engineSku(k)); items.push({pre:REAL_PRE,real:true,label:`The ${TRAIN_TYPES[k].name} on its own`,detail:`${pe?`${pe} real money · `:''}its own card`,fn:()=>HERITAGE_SKUS[k]?openHeritageCard(k,undefined,ret):openEngineCard(k,undefined,ret)}); }
   items.push({label:'Back',fn:back});
-  openModal({title:P.place?P.name:`${P.name} pack`,text:`${P.blurb}.<br>${names}.<br>${lines}${I.nw.length?realLine():''}`,items,idx:0,onCancel:back}); }   /* (a place's engine set is already called "... engines": RP8) */
+  openModal({title:P.place?P.name:`${P.name} pack`,text:`${P.blurb}.<br>${names}${P.types?'':'.'}<br>${lines}${I.nw.length?realLine():''}`,items,idx:0,onCancel:back}); }   /* (a place's engine set is already called "... engines": RP8) */
 /* "See it in the Heritage shed" (24 Nov 2026, Peter): from an engine's store card, a look at it on the turntable; Back from the shed
    comes back to the card (ret). Not offered when the card was opened from the shed itself, or before there is a railway */
 function shedItem(k,ret){ if(!k||typeof Shed==='undefined'||Shed.active||!world||!rail||!V3.heroTypes().includes(k)) return [];
@@ -11473,6 +11506,7 @@ function askLeave(){ openModal({title:'Leave Train Masters?',text:'Your railway 
    button), a second Back asks to leave. Remotes with a Menu key can still open the toolbar with it; Back from that goes back to the map. */
 window.tmBack=()=>{
   if(Offers.peeking&&!modal){ Offers.open(Offers.current); return 'offer'; }   /* looking at a contract offer on the map: Back returns to its card (19 Nov 2026, found on the TV) */
+  if(focusMode==='map'&&WhatsNew.backKey()) return 'whatsnew';   /* Show me on a diagonal: Back returns to the What's new card */
   if(window.tmCanExit()){ if(!world){ askLeave(); return 'asked'; } openToolbar(); toolbarViaBack=true; toast('Press Back again to leave Train Masters'); return 'toolbar'; }
   if(toolbarViaBack&&focusMode==='toolbar'&&!modal&&!board&&!V3.active&&!trackEdit&&!AutoNet.planning&&!AutoNet.building&&!Editor.active&&!Replay.active&&!PhotoMode.active&&!autoRun&&!pen&&!following){ setFocusMode('map'); askLeave(); return 'asked'; }
   window.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true})); return 'esc';
@@ -11574,7 +11608,14 @@ RateAsk.init();
    silently (the welcome card and the first-railway guide cover it), so does the web demo's first visit. A player from
    before WN1 (no wnSeen) is shown the newest few. The card waits for a calm moment after a map loads: no menu, guide, gift
    card, 3D, shed, Display mode, driving, replay or building. Any way of closing it (Show me, Not now, Back, the cross)
-   closes it for good. Test browsers only get it with ?whatsnew. */
+   closes it for good. Test browsers only get it with ?whatsnew.
+   Coming back (Peter, 1 Dec 2026: "clicking back, out of the heritage shed for example, doesn't take you back to the whats
+   new card"): Show me keeps WhatsNew.back (the card's lines and the line visited). When the player comes back from that
+   place (out of the shed, out of 3D, Map credits or the Real places menus closed; for 'diag' the next Back on the map, or
+   the status line's button) the card opens again, focus on that line, to try the next thing or say Not now. It stays seen
+   for that version: this is only the one browsing session. If anything else takes over meanwhile (a contract offer, the
+   guide, a purchase, another railway) it just ends quietly. Not now / Back / the cross on the card end it.
+   Game menu > What's new (Peter, 1 Dec 2026) opens the same card any time: the newest MENU_V versions' lines. */
 const WHATS_NEW=[
   {v:'1.10.11', items:[{pack:'scenic'}]},
   {v:'1.10.9', items:[{text:'Steam from the chimney',detail:'Steam billows straight from the chimney and trails back in one plume at speed',go:'3d:steam'}]},
@@ -11589,7 +11630,7 @@ const WHATS_NEW=[
   {v:'1.10.0', items:[{text:'Diagonal track for the rival too',detail:'The rival company builds smooth diagonal lines, like yours',go:'diag'}]},
 ];
 const GAME_VERSION=WHATS_NEW[0].v;
-const WhatsNew={ done:false, at:0, MAX:5,
+const WhatsNew={ done:false, at:0, MAX:5, MENU_V:3, back:null,
   cmp(a,b){ const A=String(a||'0').split('.').map(Number), B=String(b||'0').split('.').map(Number);
     for(let i=0;i<Math.max(A.length,B.length);i++){ const d=(A[i]||0)-(B[i]||0); if(d) return d<0?-1:1; } return 0; },
   boot(){ if(settings.wnSeen==null&&(settings.plays||1)<=1){ settings.wnSeen=GAME_VERSION; saveSettings(); } },   /* a brand-new install: nothing to tell */
@@ -11620,18 +11661,39 @@ const WhatsNew={ done:false, at:0, MAX:5,
   due(){ return this.cmp(GAME_VERSION,settings.wnSeen)>0; },
   calm(){ return !!world&&!!rail&&$('loading').classList.contains('hide')&&Postcard.free()&&!Guide.active&&!(Gift.untold()&&settings.welcomed)&&!Drive.active(); },
   loaded(){ this.at=performance.now(); },
-  tick(){ if(this.done||!this.at||performance.now()-this.at<2500) return;
+  tick(){ if(this.back) this.ret();
+    if(this.done||!this.at||performance.now()-this.at<2500) return;
     if(navigator.webdriver&&!/[?&]whatsnew/.test(location.search)){ this.done=true; return; }   /* test browsers: only with ?whatsnew */
     if(!this.due()){ this.done=true; return; }
     if(!this.calm()) return;
     this.done=true; const L=this.lines(settings.wnSeen); settings.wnSeen=GAME_VERSION; saveSettings();   /* told once, whichever way it closes */
     if(L.length) this.open(L); },
-  open(L){ const n=L.filter(x=>this.can(x.go)), later=L.filter(x=>!this.can(x.go)&&x.go==='3d:steam');   /* (no steam train on this railway yet: told in words; other lines with nowhere to go now are left out) */
+  open(L,at){ const n=L.filter(x=>this.can(x.go)), later=L.filter(x=>!this.can(x.go)&&x.go==='3d:steam');   /* (no steam train on this railway yet: told in words; other lines with nowhere to go now are left out) */
     if(!n.length&&!later.length) return false;
-    const items=n.map(x=>({label:x.text,detail:x.detail,cost:'Show me',go:x.go,fn:()=>this.go(x.go)}));
+    const items=n.map(x=>({label:x.text,detail:x.detail,cost:'Show me',go:x.go,fn:()=>this.show(L,x.go)})), idx=Math.max(0,items.findIndex(x=>x.go===at));
     items.push({label:'Not now',detail:'Everything is in the menus whenever you want it',fn:()=>{}});
     const more=later.length?`${later.map(x=>`<br>• <b>${x.text}</b>: ${x.detail} (buy a steam engine to see it)`).join('')}`:'';
-    openModal({title:'✨ What\'s new',text:`New since you last played:${more}`,items,idx:0,wn:true,onCancel:()=>{}}); },
+    openModal({title:'✨ What\'s new',text:`${this.fromMenu?'The latest additions':'New since you last played'}:${more}`,items,idx,wn:true,onCancel:()=>{}}); return true; },
+  /* Game menu > What's new: the newest MENU_V versions, any time (it also counts as told, so it never pops up on its own after) */
+  menu(){ this.back=null; this.done=true; if(this.cmp(GAME_VERSION,settings.wnSeen)>0){ settings.wnSeen=GAME_VERSION; saveSettings(); }
+    const old=WHATS_NEW[this.MENU_V]; this.fromMenu=true; const ok=this.open(this.lines(old&&old.v)); this.fromMenu=false;
+    if(!ok) toast('Nothing new to show on this railway yet'); return ok; },
+  /* Show me, remembering the way back to the card */
+  show(L,g){ this.back={L,go:g,world,t0:performance.now(),entered:false}; this.go(g);
+    if(g==='diag'&&this.back) setStatus(`✨ Diagonal track · ${touchUI?'tap':'Back'} to return to What's new`,[{label:'✨ Back to What\'s new',fn:()=>this.reopen()}]); },
+  /* something else took over (a contract offer, a purchase, the guide, another railway): no card coming back */
+  cut(){ const B=this.back; if(!B) return; this.back=null; if(B.go==='diag') defaultStatus(); },
+  away(){ return !!modal||!!board||V3.active||Shed.active||PhotoMode.active||Display.active(); },
+  reopen(){ const B=this.back; if(!B) return false; this.back=null; if(B.go==='diag') defaultStatus(); return this.open(B.L,B.go); },
+  /* each frame while a Show me is out: back from the place -> the card again */
+  ret(){ const B=this.back;
+    if(world!==B.world||!rail||Guide.active||Offers.current||Offers.peeking||Offers.queue.length){ this.cut(); return; }
+    if(B.go==='diag'){ if(this.away()) this.cut(); return; }   /* (still on the map: the next Back brings the card) */
+    if(this.away()){ B.entered=true; return; }
+    if(!B.entered){ if(performance.now()-B.t0>20000) this.cut(); return; }   /* (Show me found nowhere to go) */
+    if(this.calm()) this.reopen(); },
+  /* Back on the map after Show me on a diagonal: the card again (true: Back used) */
+  backKey(){ const B=this.back; if(!B||B.go!=='diag'||this.away()||pen||trackEdit||following) return false; return this.reopen(); },
   /* Show me: take the player there */
   go(g){ const [k,a]=String(g).split(':'); if(modal) closeModal();
     if(k==='pack'){ if(Shed.can()&&Shed.open(null,null,{tab:2})&&Shed.active){ const i=Shed.rows().findIndex(it=>it.pack===a); if(i>=0) Shed.pick(i,true); return; } openPackCard(a); return; }
@@ -11640,7 +11702,7 @@ const WhatsNew={ done:false, at:0, MAX:5,
       const look=()=>{ if(V3.active) V3.showAt(p.x,p.y); else setTimeout(look,60); }; look(); return; }
     if(k==='diag'){ const c=this.diag(); if(c<0) return; if(V3.active) V3.exit(); setCursorTo(c); const q=centrePt(c); cam.z=Math.max(cam.z,1.6); cam.x=q.x; cam.y=q.y; clampCam(); dirty=true; return; }
     if(k==='realplaces'){ openRealPlaces(); return; }
-    if(k==='settings'&&a==='mapcredits'){ openMapCredits(); return; } },
+    if(k==='settings'&&a==='mapcredits'){ openMapCredits(()=>{}); return; } },   /* (its Back: straight back to What's new, not into Settings) */
 };
 WhatsNew.boot();
 /* A short guided first railway (testers' report TF6, 27 Nov 2026). Only for a brand-new player: the first launch, no saved
@@ -11750,10 +11812,10 @@ function openPlaceCard(id,back){ const P=RealPlaces.get(id); if(!P) return; back
     if(placeSetOnSale(SP)){ const ss=placeSetSku(SP), I=packInfo(SP), sp=EngineStore.price(ss), a=StorePrice.parse(pr), b=StorePrice.parse(EngineStore.price(packSku(SP))), c=StorePrice.parse(sp);   /* RP8: the place + engines bundle */
       const save=a&&b&&c&&a.pre===c.pre&&b.pre===c.pre&&a.post===c.post&&b.post===c.post&&a.n+b.n-c.n>0.004?StorePrice.fmt(a.n+b.n-c.n,c):'';
       items.push({pre:REAL_PRE,real:true,label:realBuy('Buy this place and its engines',sp),
-        detail:`The place and its ${I.types.length} engines${save?` · saves ${save} on buying both`:''} · a one-off purchase`,fn:()=>EngineStore.buy(ss)}); }
+        detail:`The place and its ${I.types.length} engines${packFreeBit(I)}${save?` · saves ${save} on buying both`:''} · a one-off purchase`,fn:()=>EngineStore.buy(ss)}); }
     if(B){ const n=RealPlaces.list().length; items.push({pre:REAL_PRE,real:true,label:realBuy(B.name,EngineStore.price(B.sku)),detail:`All ${n} places, and each new one as it arrives`,fn:()=>EngineStore.buy(B.sku)}); } }
   if(placePackShown(SP)){ const I=packInfo(SP), web=EDITION==='web', left=I.nw.length>0;   /* RP8: "Goes well with" its engine set, which opens the set's card */
-    items.push({...(left?{pre:REAL_PRE,real:true}:{}),label:`Goes well with: ${SP.name}`,detail:`${I.types.map(k=>TRAIN_TYPES[k].short).join(', ')}${!left?' · all yours':I.own.length?` · ${packOwnLine(I)}`:''}${left&&!web&&I.pr?` · ${I.pr}`:''}`,fn:()=>openPackCard(SP.id,ret)}); }
+    items.push({...(left?{pre:REAL_PRE,real:true}:{}),label:`Goes well with: ${SP.name}`,detail:`${I.types.map(k=>TRAIN_TYPES[k].short).join(', ')}${I.free.length?` · free: ${I.free.map(k=>TRAIN_TYPES[k].short).join(', ')}`:''}${!left?' · all yours':I.own.length?` · ${packOwnLine(I)}`:''}${left&&!web&&I.pr?` · ${I.pr}`:''}`,fn:()=>openPackCard(SP.id,ret)}); }
   items.push({label:'Back',fn:back});
   openModal({title:P.name+(isNewItem(P)?NEW_TAG:''),text:`${pic?`<img class="engpic rppic" src="${pic}" alt="">`:''}<b>${P.region}</b> · ${P.blurb}<small class="rpcred">${rpCredit(P)}</small>${own?'':realLine()}`,
     items,idx:0,onCancel:back,onPic:ret,onStore:ret}); }
@@ -13098,6 +13160,7 @@ function openGameMenu(withFit){
     {label:'Coast: '+state.coast,detail:'Change the coast (starts a new map)',fn:()=>$('btnCoast').click()},
     {label:'Seed: '+state.seed,detail:'Type a seed to build that exact map',fn:()=>openSeedEntry()},
     {label:'How to play',fn:openHowTo},
+    ...(rail?[{label:'What\'s new',detail:'The latest additions to the game, with Show me',fn:()=>WhatsNew.menu()}]:[]),
     ...(Guide.active?[{label:'Hide the first-railway guide',detail:'The little card with the next step (top right)',fn:()=>Guide.end('hidden')}]:[]),
     {label:'Rate Train Masters',detail:'A few stars and kind words help other people find it',fn:()=>{ RateAsk.rated(); return RateShare.rate(); }},
     {label:'Share Train Masters',detail:'Tell a friend about the game',fn:()=>RateShare.share()},
@@ -13211,6 +13274,7 @@ window.addEventListener('keydown',e=>{
       if(running){ autoFinish(true); break; }
       if(autoRun){ autoCancel(); break; }
       if(following){ following=null; defaultStatus(); break; }
+      if(WhatsNew.backKey()) break;   /* Show me on a diagonal: Back returns to the What's new card */
       openToolbar(); break;
     case isMenu: openToolbar(); break;
     default: return;
@@ -31597,6 +31661,7 @@ const Shed={
     this.renderTop(); this.want(); clearTimeout(this._t); this._t=setTimeout(()=>this.swap(),this.SWAP_MS); this.cycle(); },
   /* a pack card's engines (yours marked ✓, the one on the turntable lit); Everything: just the one on the turntable */
   pkList(P,I){ const e=s=>this.esc(s); return P.types?I.types.map(k=>`<span class="pke${I.own.includes(k)?' own':''}${k===this.cur?' cur':''}">${I.own.includes(k)?'✓ ':''}${e(TRAIN_TYPES[k].short||TRAIN_TYPES[k].name)}</span>`).join('')
+      +(I.free||[]).map(k=>`<span class="pke own">✓ ${e(TRAIN_TYPES[k].short||TRAIN_TYPES[k].name)} (free)</span>`).join('')   /* a place set's free members (RP8) */
       :`<span class="pke cur">${I.own.includes(this.cur)?'✓ ':''}${e((TRAIN_TYPES[this.cur]||{}).name||'')}</span><span class="pkn">on the turntable · ${I.types.indexOf(this.cur)+1} of ${I.types.length}</span>`; },
   /* the timer that turns a pack's engines; stopped off the Engine packs tab, and it waits while a store card is open */
   cycle(){ clearTimeout(this._cyc); this._cyc=0; if(!this.active||this.tab!==2||!this.pack()) return;
@@ -31627,7 +31692,7 @@ const Shed={
       if(EDITION==='web') return [{label:'How to get it',detail:'It is in the Fire TV version of Train Masters',fn:()=>openPackCard(P.id,back)}];
       if(!I.nw.length) return [{label:'See them on Your engines',fn:()=>{ this.setTab(0); this.show(I.types[0]); }}];
       const A=[{label:`Add the pack${I.pr?` · ${I.pr}`:''}`,detail:'Opens its store card',real:true,fn:()=>openPackCard(P.id,back)}];
-      if(I.few) for(const k of I.nw){ const pe=EngineStore.price(ENGINE_SKUS[k].sku); A.push({label:`The ${TRAIN_TYPES[k].short||TRAIN_TYPES[k].name} on its own${pe?` · ${pe}`:''}`,real:true,fn:()=>openEngineCard(k,undefined,back)}); }
+      if(I.few) for(const k of I.nw){ const pe=EngineStore.price(engineSku(k)); A.push({label:`The ${TRAIN_TYPES[k].short||TRAIN_TYPES[k].name} on its own${pe?` · ${pe}`:''}`,real:true,fn:()=>HERITAGE_SKUS[k]?openHeritageCard(k,undefined,back):openEngineCard(k,undefined,back)}); }   /* (a place's set may hold a Heritage engine: RP8) */
       return A; }
     if(!it.type){   /* the whole Heritage Collection, Pro: their own store cards */
       const pack=it.find==='heritage pack', back=this.back();
