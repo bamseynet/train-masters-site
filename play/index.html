@@ -670,7 +670,8 @@ const CROPS = [
 ];
 const CROP_W = CROPS.reduce((a,c)=>a+c.w,0);
 /* Climates (1 Dec 2026): a place's look, world.climate (real places: tools/realmap settings "climate"). None or 'uk' is the
-   look as always; 'alpine' and 'monsoon' are kept for later places and look uk for now. Only colours and the choice and shape
+   look as always; 'monsoon' is kept for later places and looks uk for now; 'vineyard' (no entry here: the uk look)
+   makes crop 6 a vineyard, drawn in rows along the slope (Rhine, Moselle, Douro). Only colours and the choice and shape
    of the same scenery change, never its cost. crops: the 8 CROPS' colours and names; ramp: land colours (low, hills,
    mountain, rock); fl: wood floor; vg: village ground; plot: house plots; dec: 2D broadleaf [dark, light]; pf: share of
    wood trees that are conifers; lone: 2D field trees per tile (3D: as uk); sh: 3D field tree shape [width, height, crown y, trunk height];
@@ -692,7 +693,26 @@ const CLIMATES={
     tint:[[170,180,90,0.08],[255,205,130,0.06],[210,150,80,0.06],[210,214,222,0.14]]}};
 CLIMATES.drycoast={...CLIMATES.dry,crops:[[176,168,116],[160,160,108],[204,184,124],[196,184,140],[150,120,88],[118,146,78],[84,112,62],[168,160,112]],   /* a dry coast (Del Mar): sage scrub, lawns, eucalyptus */
   names:['Sage scrub','Coastal scrub','Wheat stubble','Barley stubble','Strawberry field','Lawns','Avocado orchard','Dry grass'],ramp:[[182,170,118],[166,158,110],[156,144,116],[148,138,124]],sh:[0.85,1.4,0.6,1.3],sur:['#a8a072','rgba(110,96,64,0.5)','rgba(70,84,48,0.85)']};
-const climateOf=w=>w&&CLIMATES[w.climate]||null, climM=(w,c)=>(w.baseM||0)+w.hl[c]*950*(w.hS||1);   /* (a tile's real height in metres) */
+/* (1 Dec 2026, the Alps and the north) alpine: bright green hay meadows, dark spruce woods, grey rock on steep slopes, snow
+   from peakT; chalets (walls, roofs: dark brown timber and shingle; ro: [roof overhang, pitch]). nordic (Flåm): darker meadows,
+   pine and birch, red, white and ochre wooden houses with dark roofs. emb: 3D bank colour (else dry's). Snowy winters */
+CLIMATES.alpine={crops:[[106,168,72],[128,180,84],[96,152,66],[142,186,96],[132,112,80],[100,144,68],[150,186,90],[112,162,80]],
+  names:['Alpine meadow','Hay meadow','Cattle pasture','Mown meadow','Potato field','Orchard','Wildflower meadow','Goat pasture'],
+  ramp:[[110,166,78],[122,152,84],[146,144,132],[150,150,146]],fl:[46,78,48],vg:[140,168,104],plot:['rgba(120,170,84,0.75)','rgba(128,174,90,0.6)','rgba(60,72,40,0.5)'],
+  dec:[['#2c5a2e','#467a3c'],['#355f31','#55893f'],['#2a522e','#3f7340']],pf:0.85,lone:0.03,sh:[0.9,1.15,0.5,1],wd:[1,1,0.42,1],wdc:[1,1,0.42,1],
+  c3:[['#3a6d33','#2f5d2e','#4a7d3a','#356a35'],['#1f3d27','#24452b','#1b3822']],scrub:[0.2,['#2f4a2a','#3a5530','#46603a']],rock:1,emb:'#6f9447',
+  walls:['#efe9dc','#7a5232','#8a5d38','#e8e0cf','#6b4628'],roofs:['#5a4a3e','#4b4640','#6a5644','#57514b','#3f3a36','#6e5a48'],ro:[0.12,0.11],
+  sur:['#6f9e48','rgba(60,80,40,0.6)','rgba(28,56,34,0.9)'],tint:[[150,210,110,0.06],[255,230,140,0.04],[215,150,50,0.14],[240,244,252,0.55]]};
+CLIMATES.nordic={...CLIMATES.alpine,crops:[[104,160,72],[124,170,82],[96,146,66],[138,176,92],[128,108,78],[98,140,66],[150,180,90],[110,156,78]],
+  names:['Hay meadow','Pasture','Sheep pasture','Mown meadow','Potato field','Orchard','Barley field','Goat pasture'],ramp:[[108,160,76],[118,146,82],[132,132,124],[140,140,138]],
+  c3:[['#5d8a45','#6b9650','#4f7c3e','#3f6d36'],['#1d3a26','#22402a','#2a4630']],walls:['#9e2f24','#f0ede4','#a8382a','#d9a441','#8c2a22'],roofs:['#3a3a3c','#2f3a2c','#4a4642','#3f4a36','#33302e','#5a3a30'],ro:[0.08,0.15],
+  tint:[[150,210,110,0.05],[255,230,140,0.03],[230,170,40,0.16],[240,244,252,0.6]]};
+/* japan (2 Dec 2026): paddies, tea in rows, dark cedar woods, grey-tiled roofs (roofs), green banks (green), cherry blossom in spring, red maples in autumn */
+CLIMATES.japan={crops:[[150,186,96],[136,178,112],[62,118,56],[80,134,64],[150,124,88],[196,178,110],[98,142,72],[128,166,92]],names:['Rice paddy','Rice paddy','Tea field','Tea field','Vegetable plot','Rice stubble','Orange grove','Grass'],
+  ramp:[[112,158,78],[96,138,74],[120,124,104],[128,126,120]],fl:[52,84,48],vg:[150,158,118],plot:['rgba(150,158,120,0.7)','rgba(156,160,124,0.6)','rgba(70,74,60,0.5)'],dec:[['#2c5228','#447038'],['#355d2c','#4f7a3c'],['#2f5a32','#4a7a42']],
+  pf:0.7,lone:0.03,sh:[1,1,0.42,1],wd:[1,1,0.42,1],wdc:[1,1,0.42,1],c3:[['#35632f','#2c5628','#40703a','#31602f'],['#1d3a24','#22422a','#193320']],scrub:[0,['#4a6a34','#4a6a34','#4a6a34']],rock:0,emb:'#77834c',
+  roofs:['#4a4f57','#5b5f66','#3f444c','#6a6e75','#555a60','#7a4a3a'],sur:['#6a944a','rgba(40,70,28,0.6)','rgba(28,58,32,0.9)'],tint:[[255,190,210,0.07],[255,225,120,0.05],[200,80,40,0.16],[226,234,246,0.22]]};
+const climateOf=w=>w&&CLIMATES[w.climate]||null, climM=(w,c)=>(w.baseM||0)+Math.pow(w.hl[c],1/(w.hP||1))*950*(w.hS||1);   /* (a tile's real height in metres) */
 
 /* ---------- seeded randomness ---------- */
 function hashStr(s){
@@ -1145,7 +1165,10 @@ function* renderWorldIter(w, seedStr, opts={}){
   ctx.lineWidth=1;
   for(let y=0;y<H;y++)for(let x=0,_p=(yield);x<W;x++){
     const c=idx(x,y); if(!isFarm(c))continue;
-    const ci=w.fpCrop[w.field[c]]; if(ci<2||ci>5)continue;
+    const ci=w.fpCrop[w.field[c]];
+    if(ci===6&&w.climate==='vineyard'){ const V=(w.hl[c+1]||0)-(w.hl[c-1]||0), U=(w.hl[c+W]||0)-(w.hl[c-W]||0), vert=Math.abs(V)>Math.abs(U); ctx.lineWidth=1.3; ctx.strokeStyle='rgba(34,62,24,0.5)'; ctx.beginPath();   /* (Rivers & castles of Europe) vineyards: rows of vines along the slope's contour, like terraces */
+      for(let k=2;k<TS;k+=3){ if(vert){ctx.moveTo(x*TS+k,y*TS);ctx.lineTo(x*TS+k,(y+1)*TS);} else {ctx.moveTo(x*TS,y*TS+k);ctx.lineTo((x+1)*TS,y*TS+k);} } ctx.stroke(); ctx.lineWidth=1; continue; }
+    if(ci<2||ci>5)continue;
     const vert=(w.field[c]%2)===0;
     ctx.strokeStyle='rgba(90,70,30,0.16)'; ctx.beginPath();
     for(let k=3;k<TS;k+=4){ if(vert){ctx.moveTo(x*TS+k,y*TS+1);ctx.lineTo(x*TS+k,(y+1)*TS-1);} else {ctx.moveTo(x*TS+1,y*TS+k);ctx.lineTo((x+1)*TS-1,y*TS+k);} }
@@ -1304,7 +1327,7 @@ function* renderWorldIter(w, seedStr, opts={}){
 
   yield '7. villages: houses + church';
   // 7. villages: houses + church
-  const ROOFS=['#a0432f','#8c3b2b','#b5553a','#7a4a3a','#5b5f66','#9a6a4a'];
+  const ROOFS=Q&&Q.roofs||['#a0432f','#8c3b2b','#b5553a','#7a4a3a','#5b5f66','#9a6a4a'];   /* (climates: chalet or wooden roofs) */
   w.houses2d=[]; w.chim2d={}; w.church2d={};   // house outlines and chimney tops (world px): chimney smoke rises from these
   /* 27 Nov 2026 (2D building detail): chimney stacks with a shadow, garden plots in free corners, the church
      tower's roof, nave windows and a path to its door (and a lych gate), and the pub's hanging sign. Baked into the map picture, so free per frame.
@@ -1658,6 +1681,9 @@ function drawLandmarks2D(ctx,w,list){
         ctx.strokeStyle='rgba(40,40,45,0.5)'; ctx.lineWidth=0.5; ctx.beginPath(); for(let u=a+0.12;u<b;u+=0.12){ const p=P(u,-0.34), q=P(u,0.34); ctx.moveTo(p[0],p[1]); ctx.lineTo(q[0],q[1]); } ctx.stroke();   /* the tube's ribs */
         for(const u of [a-0.08,b+0.08]) for(const sd of [-1,1]){ poly([[u-0.13,sd*0.44-0.13],[u+0.13,sd*0.44-0.13],[u+0.13,sd*0.44+0.13],[u-0.13,sd*0.44+0.13]],'rgba(0,0,0,0.3)',3); poly([[u-0.13,sd*0.44-0.13],[u+0.13,sd*0.44-0.13],[u+0.13,sd*0.44+0.13],[u-0.13,sd*0.44+0.13]],'#9d968a'); dot(u,sd*0.44,0.07*T,'#c3bdb0'); } } }   /* castellated towers at each end */
     else if(k==='rocks'){ const n=Math.max(4,Math.round(len*3)); for(let i=0;i<n;i++){ const u=((i*0.618)%1-0.5)*len, v=((i*0.37)%1-0.5)*0.9, q=[[u-0.22,v+0.1],[u+0.06,v-0.24],[u+0.22,v+0.1]]; poly(q,'rgba(0,0,0,0.25)',2); poly(q,i%2?'#c9a070':'#a87e54'); } }   /* (the American West) rocks: tilted sandstone fins (Mormon Rocks, Cajon) */
+    else if(k==='waterfall'){ /* (1 Dec 2026, Kjosfossen) a waterfall falling along rot over len tiles: a white foaming streak, a pool and spray at its foot */
+      line([[-len/2,0],[len/2,0]],3.2,'rgba(0,0,0,0.22)',1.2); line([[-len/2,0],[len/2,0]],3,'#cfe2ea'); line([[-len/2,-0.03],[len/2,-0.03]],1.2,'#ffffff');
+      dot(len/2+0.1,0,0.26*T,'#7fb0cc'); for(const [u,v,r] of [[0.02,-0.12,1.6],[0.18,0.1,1.3],[0.1,0.02,2]]) dot(len/2+u,v,r,'rgba(255,255,255,0.8)'); }
     else if(k==='monument'){ ctx.beginPath(); const b=P(0,0); ctx.moveTo(b[0],b[1]); ctx.lineTo(b[0]+0.6*T,b[1]+0.65*T); ctx.lineWidth=3; ctx.strokeStyle='rgba(0,0,0,0.25)'; ctx.lineCap='round'; ctx.stroke();
       dot(0,0,0.17*T,'#b9b3a5'); dot(0,0,2.6,'#8d877b'); dot(0,0,1.6,'#d8d2c4'); dot(0,0,0.7,'#3a3530'); }
     ctx.restore();
@@ -9893,7 +9919,7 @@ function tileInfo(x,y){
   const t=w.type[c];
   if(w.vid[c]>=0){ const v=w.villages[w.vid[c]]; name=v.name; col='#a0432f'; tags.push(v.kind[0].toUpperCase()+v.kind.slice(1)); if(c===v.c)tags.push('Church'); }
   else if(t===FARM && w.forest[c]){ name='Woodland'; col='#2f5d2e'; }
-  else if(t===FARM){ const ci=w.fpCrop[w.field[c]], Q=climateOf(w); name=Q?Q.names[ci]:CROPS[ci].name; col=`rgb(${Q?Q.crops[ci]:CROPS[ci].col})`; }
+  else if(t===FARM){ const ci=w.fpCrop[w.field[c]], Q=climateOf(w); name=Q?Q.names[ci]:ci===6&&w.climate==='vineyard'?'Vineyard':CROPS[ci].name; col=`rgb(${Q?Q.crops[ci]:CROPS[ci].col})`; }
   else { [name,col]=TYPE_INFO[t]; if(w.forest[c]){ name='Wooded '+name.toLowerCase(); col='#3a6d33'; } }
   if(w.river[c]){ name = w.vid[c]>=0 ? name : 'River'; col='#3f86c6'; tags.push('River'); }
   if(w.roadOn[c]) tags.push(w.river[c]?'Road bridge':'Road');
@@ -9918,7 +9944,7 @@ function tileInfo(x,y){
     if(t===SEA) tags.push({warn:'No track on open sea'});
     else tags.push({warn: (k===GROUND?(needsClear(c)?(w.vid[c]>=0?'Demolish & lay':'Clear trees & lay'):'Track'):KIND_NAME[k])+(money()?' · '+fmt(cost):'')});
   }
-  const elev = w.sea[c] ? 0 : Math.round((w.hl[c]*950*(w.hS||1)+(w.baseM||0)+4)/5)*5;
+  const elev = w.sea[c] ? 0 : Math.round((climM(w,c)+4)/5)*5;
   return {name,col,tags,elev,extra};
 }
 function updateInfo(){
@@ -10363,7 +10389,9 @@ const Offers={ current:null, paused:false, queue:[], peeking:false,
     if(m==='pause') this.queue.push(k);
     else if(m==='notify') toast(`📜 New contract on offer: ${k.title} · read it in Goals & contracts`); },
   free(){ return !modal&&!board&&!V3.active&&!Shed.active&&!Display.active()&&!AutoNet.planning&&!AutoNet.building&&!Editor.active&&!(typeof Replay!=='undefined'&&Replay.active)&&!PhotoMode.active&&!autoRun&&!pen&&!trackEdit&&!this.peeking; },
-  tick(){ this.queue=this.queue.filter(k=>(rail.offers||[]).includes(k)); if(this.queue.length&&this.free()&&offerMode()==='pause') this.open(this.queue.shift()); },
+  tick(){ this.queue=this.queue.filter(k=>(rail.offers||[]).includes(k));
+    if(typeof WhatsNew!=='undefined'&&WhatsNew.back&&WhatsNew.back.go!=='diag') return;   /* a What's new Show me is out: the offer waits until they are back at the card and have closed it (seen on the TV, 2 Dec 2026) */
+    if(this.queue.length&&this.free()&&offerMode()==='pause') this.open(this.queue.shift()); },
   hint(k){ const T=v=>rail.stations.some(st=>{ const sv=stationVillage(st); return sv&&sv.name===v; });
     if(k.ind!=null){ const i=world.industries[k.ind]; if(rail.stations.some(st=>stationIndustries(st).includes(i))) return `Your station already serves ${i.name}`;
       const d=Math.min(...rail.stations.map(st=>Math.abs(cX(st.c)-i.x)+Math.abs(cY(st.c)-i.y))); return isFinite(d)?`Your nearest station is ${d} tiles away`:'You have no stations yet'; }
@@ -11383,6 +11411,16 @@ const REAL_PLACES=[
     region:'California', short:'A triangle of track on steel trestles', sku:'trainmasters.map.keddie', soon:true},
   {id:'delmar', name:'The Del Mar bluffs', blurb:'The coast line south from Solana Beach, across the lagoon at the river mouth and along the top of the crumbling bluffs at Del Mar, high above the sand, with the Pacific rolling in below the trains. Squeezed to fit, like a model railway.',
     region:'California', short:'Along the Pacific sand', sku:'trainmasters.map.delmar', soon:true},
+  /* 1 Dec 2026: the Alps and the north (backlog research section 3), hidden (soon) with V2. Electric lines (the game draws no
+     wires: each blurb says so); high, so measured from a base height (world baseM, hS); climate alpine or nordic */
+  {id:'wassen', name:'The Gotthard loops at Wassen', blurb:'The great mountain main line climbing the Reuss valley towards the Gotthard, looping back and forth above the village of Wassen, so that travellers see its white church three times: from below, from beside it and from far above. The real line turns in spiral tunnels inside the mountain; here it climbs the hillside in hairpin bends. Electric in real life (wires not shown). Squeezed to fit, like a model railway.',
+    region:'Swiss Alps', short:'The church you see three times', sku:'trainmasters.map.wassen', soon:true},
+  {id:'lotschberg', name:'The Lötschberg south ramp', blurb:'The mountain line on its ledge high above the Rhône valley, from Hohtenn over the Bietschtal bridge and the stone viaducts to Ausserberg and Eggerberg, then down to Lalden, with the valley line far below through Raron to Visp. Electric in real life (wires not shown). Squeezed to fit, like a model railway.',
+    region:'Valais, Switzerland', short:'A ledge high above the Rhône', sku:'trainmasters.map.lotschberg', soon:true},
+  {id:'semmering', name:'Over the Semmering', blurb:'The first great mountain railway, opened in 1854: from Gloggnitz and Payerbach it winds round the mountainsides on curved stone viaducts, two storeys high at the Kalte Rinne, past Klamm and Breitenstein up to Semmering. Electric in real life (wires not shown). Squeezed to fit, like a model railway.',
+    region:'Lower Austria', short:'Stone viaducts on the first mountain line', sku:'trainmasters.map.semmering', soon:true},
+  {id:'flam', name:'The Flåm valley', blurb:'One of the steepest ordinary railways in the world, from Myrdal on the mountain line down past the roaring Kjosfossen waterfall, round hairpin bends and through the deep Flåm valley to the village of Flåm at the head of the fjord. Electric in real life (wires not shown). Squeezed to fit, like a model railway.',
+    region:'Western Norway', short:'Down the valley to the fjord', sku:'trainmasters.map.flam', soon:true},
   /* 1 Dec 2026: the American East (backlog research section 3), hidden (soon) with V2; heights from USGS 3DEP */
   {id:'horseshoe', name:'The Horseshoe Curve', blurb:'The main line climbing the Allegheny Mountains from the railway town of Altoona round the great horseshoe bend at the head of the valley, past Kittanning Point and the reservoirs, and up to the tunnels at Gallitzin. Squeezed to fit, like a model railway.',
     region:'Pennsylvania', short:'Round the great horseshoe bend', sku:'trainmasters.map.horseshoe', soon:true},
@@ -11392,6 +11430,24 @@ const REAL_PLACES=[
     region:'Pennsylvania', short:'The great stone viaduct of 1848', sku:'trainmasters.map.starrucca', soon:true},
   {id:'newrivergorge', name:'The New River Gorge', blurb:'Deep in the wooded gorge of West Virginia, the line follows the New River past the old coal town of Thurmond, beneath the great steel arch of the road bridge high above. Squeezed to fit, like a model railway.',
     region:'West Virginia', short:'Down the gorge by the river', sku:'trainmasters.map.newrivergorge', soon:true},
+  /* 1 Dec 2026: Rivers & castles of Europe (backlog research section 3), hidden (soon) with V2. Heights from EU-DEM in the Terrain Tiles */
+  {id:'rhine', name:'The Rhine gorge', blurb:'Railways on both banks of the Rhine through its deep gorge, with a castle on almost every crag and vineyards on the slopes: from Bacharach past Kaub and the walls of Oberwesel to St Goar, beneath the great rock of the Lorelei. Squeezed to fit, like a model railway.',
+    region:'Germany', short:'Castles above both banks of the Rhine', sku:'trainmasters.map.rhine', soon:true},
+  {id:'moselle', name:'The Moselle at Cochem', blurb:'The line along the winding Moselle among steep vineyards, from Cochem beneath its castle on the hill, through a long tunnel under the hills to Ediger-Eller and Neef, and over the river on the double-deck bridge at Bullay, trains above and the road below. Squeezed to fit, like a model railway.',
+    region:'Germany', short:'Vineyards, a castle and a double-deck bridge', sku:'trainmasters.map.moselle', soon:true},
+  {id:'saxonswitzerland', name:'Saxon Switzerland', blurb:'The main line along the Elbe through the sandstone mountains south of Dresden, from Stadt Wehlen and Kurort Rathen beneath the rock towers of the Bastei, round the river\'s great bend below the fortress of Königstein to the spa town of Bad Schandau. Squeezed to fit, like a model railway.',
+    region:'Germany', short:'Sandstone towers above the Elbe', sku:'trainmasters.map.saxonswitzerland', soon:true},
+  {id:'douro', name:'The Douro valley', blurb:'The line beside the River Douro deep in the port-wine country of northern Portugal, where terraced vineyards climb the steep hills on every side, from Ferrão to the little wine town of Pinhão and on to Tua. Squeezed to fit, like a model railway.',
+    region:'Portugal', short:'Terraced vineyards above the river', sku:'trainmasters.map.douro', soon:true},
+  /* 2 Dec 2026: Japan (backlog research section 3), hidden (soon) with V2. Names romanised plainly; heights SRTM via Terrain Tiles */
+  {id:'fuji', name:'Mount Fuji and the bullet train', blurb:'Bullet trains race across the wide stony bed of the Fuji river with the great snowy cone of Mount Fuji behind them, while the old main line runs by the sea through the paper-mill town of Fuji and a valley line heads north up the river. Squeezed to fit, like a model railway.',
+    region:'Japan', short:'Bullet trains beneath the snowy mountain', sku:'trainmasters.map.fuji', soon:true},
+  {id:'hakone', name:'Hakone: the mountain line', blurb:'The steepest climb of any ordinary railway in Japan, from the hot-spring town of Hakone-Yumoto up a wooded gorge, over the river on an old iron bridge and on through Ohiradai and Miyanoshita to Gora, high in the mountains. The real line climbs by zig-zags where the trains reverse; here they are hairpin bends. Squeezed to fit, like a model railway.',
+    region:'Japan', short:'Up the mountain by hairpin bends', sku:'trainmasters.map.hakone', soon:true},
+  {id:'oigawa', name:'The Oi river steam line', blurb:'Steam trains still set out from Shin-Kanaya, where the engines are kept, past Kanaya on the old main line and up the wide stony valley of the Oi river, between hills of tea gardens clipped into neat green rows. Squeezed to fit, like a model railway.',
+    region:'Japan', short:'Steam among the tea gardens', sku:'trainmasters.map.oigawa', soon:true},
+  {id:'arashiyama', name:'Arashiyama and the Hozu gorge', blurb:'The old line through the wooded gorge of the Hozu river west of Kyoto, from Saga by the bamboo groves of Arashiyama, through tunnels and over iron bridges high above the rapids where the boats come down, out to Kameoka. Squeezed to fit, like a model railway.',
+    region:'Kyoto', short:'Along the gorge above the rapids', sku:'trainmasters.map.arashiyama', soon:true},
 ];
 /* "Every real place" (proposed 30 Nov 2026: one store item that owns every place, and each new one as it arrives, like the
    Everything engine pack). GBP 14.99 (Peter, 1 Dec 2026); soon:true keeps it hidden with V2 everywhere (not in
@@ -11421,6 +11477,12 @@ const PLACE_THEME_PACKS=[
     places:['tehachapi','cajon','keddie','delmar'], soon:true},   /* (1 Dec 2026; Kicking Horse, the fifth in the research table, left for another pack) */
   {id:'americaneast', name:'The American East', blurb:'Four lines of Pennsylvania and West Virginia: the Horseshoe Curve, Strasburg\'s farmland steam, the Starrucca Viaduct and the New River Gorge',
     places:['horseshoe','strasburg','starrucca','newrivergorge'], soon:true},   /* (1 Dec 2026; the Hudson highlands, the fifth in the research table, left for another pack) */
+  {id:'rivers', name:'Rivers and castles of Europe', blurb:'Four river valleys: the castles of the Rhine gorge, the Moselle\'s vineyards at Cochem, the sandstone towers of Saxon Switzerland and the terraces of the Douro',
+    places:['rhine','moselle','saxonswitzerland','douro'], soon:true},   /* (1 Dec 2026; Garabit, the fifth in the research table, left for another pack) */
+  {id:'alps', name:'The Alps and the north', blurb:'Four mountain lines: the Gotthard loops at Wassen, the Lötschberg ledge above the Rhône, the stone viaducts of the Semmering and the Flåm valley down to the fjord',
+    places:['wassen','lotschberg','semmering','flam'], soon:true},   /* (1 Dec 2026; Finse, the fifth in the research table, left for another pack) */
+  {id:'japan', name:'Japan', blurb:'Four lines of Japan: bullet trains beneath Mount Fuji, the mountain line up to Hakone, steam on the Oi river and the gorge line at Arashiyama',
+    places:['fuji','hakone','oigawa','arashiyama'], soon:true},   /* (2 Dec 2026) */
 ];
 function themeSku(T){ return 'trainmasters.map.pack.'+T.id; }
 function themeById(id){ return PLACE_THEME_PACKS.find(T=>T.id===id)||null; }
@@ -11530,6 +11592,34 @@ const PLACE_PACKS=[
     types:['am440','consol','mikado','emdft','alcopa','u25b','dash9'], soon:true, setSoon:true},
   {id:'placenewrivergorge', place:'newrivergorge', name:'The New River Gorge engines', blurb:'Down the gorge with the coal: Consolidations and Mikados, the big 4-8-4s of the expresses, the E8s and Geeps, and the coal trains of today',
     types:['consol','mikado','ns','e8','gp9','sd402','es44'], soon:true, setSoon:true},
+  /* 1 Dec 2026: Rivers & castles of Europe (docs/research/2026-12-01-place-engine-sets.md); the Douro has no set yet (only
+     the Class 20's Portuguese cousins worked it among the game's engines) */
+  {id:'placerhine', place:'rhine', name:'The Rhine gorge engines', blurb:'The Bavarian Pacifics and Class 01s of the old Rheingold days, the big goods engines, the crimson Class 103 and the white high-speed train',
+    types:['br18','br01','br44','c103','dehst'], soon:true, setSoon:true},
+  {id:'placemoselle', place:'moselle', name:'The Moselle engines', blurb:'Pacifics, 2-6-2s and heavy goods engines in the last years of steam along the river, and the little diesel of the branch to Traben-Trarbach',
+    types:['br01','br23','br44','v100'], soon:true, setSoon:true},
+  {id:'placesaxonswitzerland', place:'saxonswitzerland', name:'The Elbe valley engines', blurb:'Reichsbahn express and goods engines along the Elbe, and the little tank engine of the country lines',
+    types:['br01','br44','br52','br64'], soon:true, setSoon:true},
+  /* 1 Dec 2026: the Alps and the north (docs/research/2026-12-01-place-engine-sets.md). short: the game has only one to three
+     engines that worked these lines, so the set is too small to sell yet (no saving on four or more); it stays soon until the
+     missing engines are built (the Gotthard crocodile, Re 6/6, the Lötschberg's own electrics, ÖBB 1044, NSB El 18...) */
+  {id:'placewassen', place:'wassen', name:'The Gotthard engines', blurb:'The Swiss electrics that climb the loops past Wassen church, from the green Ae 4/7 of the 1920s to the red Re 4/4 II',
+    types:['ae47','re44'], short:true, soon:true, setSoon:true},
+  {id:'placelotschberg', place:'lotschberg', name:'The Rhône valley engines', blurb:'The Swiss electrics of the Simplon line through Raron and Visp, below the Lötschberg ledge',
+    types:['ae47','re44'], short:true, soon:true, setSoon:true},
+  {id:'placesemmering', place:'semmering', name:'The Semmering engines', blurb:'The Austrian goods engines of the mountain line: the wartime 2-10-0 of the last steam years and the Class 1020 crocodile',
+    types:['br52','ob1020'], short:true, soon:true, setSoon:true},
+  {id:'placeflam', place:'flam', name:'The Myrdal engines', blurb:'The Scandinavian Bulldog diesels that worked the mountain line through Myrdal before the wires came',
+    types:['nohab'], short:true, soon:true, setSoon:true},
+  /* 2 Dec 2026: Japan, from the Japanese engines (docs/research/2026-12-01-place-engine-sets.md); none free, so the real line starts with the Pannier */
+  {id:'placefuji', place:'fuji', name:'The Mount Fuji engines', blurb:'Big C62s on the expresses before the wires came, D51s on the freights, the streamlined EF58 electrics, and the bullet trains of today',
+    types:['c62','d51','ef58','n700'], soon:true, setSoon:true},
+  {id:'placehakone', place:'hakone', name:'The Hakone engines', blurb:'From round the mountain\'s foot (its own little electric cars are not in the game yet): the old 8620 and the D51 on the line round the mountain, and the EF58 and the bullet trains at Odawara',
+    types:['j8620','d51','ef58','n700'], soon:true, setSoon:true},
+  {id:'placeoigawa', place:'oigawa', name:'The Oi river engines', blurb:'The little C11 tanks that still steam up the valley, and on the main line at Kanaya the D51 freights, the EF58 electrics and the bullet trains',
+    types:['jc11','d51','ef58','n700'], soon:true, setSoon:true},
+  {id:'placearashiyama', place:'arashiyama', name:'The Arashiyama engines', blurb:'The old 8620 and the graceful C57 on the line through the gorge, D51 freights, then the DD51 diesels and the KiHa 40 railcars before the line was rebuilt',
+    types:['j8620','jc57','d51','dd51','kiha40'], soon:true, setSoon:true},
 ];
 function placePackOf(id){ return PLACE_PACKS.find(p=>p.place===id)||null; }
 /* the bundle's sku, or null (the free taster has no bundle) */
@@ -11556,41 +11646,54 @@ function placeOwnsHeritage(k){ try{ return PLACE_PACKS.some(q=>(q.heritage||[]).
 function placeLeadType(id){ const p=placePackOf(id); if(!p) return 'pannier'; const own=placeMembers(p).find(k=>!typeLocked(k)); if(own) return own;
   const F=placeFree(p), f=p.freeLead===undefined?F[0]:p.freeLead; return f&&freeType(f)?f:'pannier'; }
 /* REALMAPS:BEGIN */
-/* written by tools/realmap/embed.py: do not edit by hand. Each place's map is its own file (file), loaded when needed */
+/* written by tools/realmap/embed.py: do not edit by hand. Each place's map is its own file (file), loaded when needed; credits: numbers in REAL_MAP_CREDITS */
+const REAL_MAP_CREDITS=["Map data © OpenStreetMap contributors (ODbL), openstreetmap.org/copyright","Heights: Terrain Tiles (Mapzen / AWS open data), including SRTM (courtesy of the U.S. Geological Survey)","Heights: Terrain Tiles (Mapzen / AWS open data), including EU-DEM (produced using Copernicus data and information funded by the European Union) and SRTM (courtesy of the U.S. Geological Survey)","Heights: Terrain Tiles (Mapzen / AWS open data), including 3DEP data courtesy of the U.S. Geological Survey","Heights: Terrain Tiles (Mapzen / AWS open data), including Environment Agency data under the Open Government Licence v3.0","Heights: Terrain Tiles (Mapzen / AWS open data), including 3DEP data courtesy of the U.S. Geological Survey, and ETOPO1 sea-bed data from the U.S. National Oceanic and Atmospheric Administration","Heights: Terrain Tiles (Mapzen / AWS open data), including Norway terrain data © Kartverket (CC BY 4.0) and Europe terrain data produced using Copernicus data and information funded by the European Union - EU-DEM layers","Heights: Terrain Tiles (Mapzen / AWS open data), including SRTM (courtesy of the U.S. Geological Survey), and ETOPO1 sea-bed data from the U.S. National Oceanic and Atmospheric Administration","Heights: Terrain Tiles (Mapzen / AWS open data), including Europe terrain data produced using Copernicus data and information funded by the European Union - EU-DEM layers; SRTM terrain data courtesy of the U.S. Geological Survey","Heights: Terrain Tiles (Mapzen / AWS open data), including Austria terrain data © offene Daten Österreichs – Digitales Geländemodell (DGM) Österreich (CC BY 4.0) and Europe terrain data produced using Copernicus data and information funded by the European Union - EU-DEM layers"];
 const REAL_MAP_INDEX={
-  barmouth:{tileM:80,credits:["Map data © OpenStreetMap contributors (ODbL), openstreetmap.org/copyright","Heights: Terrain Tiles (Mapzen / AWS open data), including EU-DEM (produced using Copernicus data and information funded by the European Union) and SRTM (courtesy of the U.S. Geological Survey)"],made:{"date":"2026-12-01","game":"9ad31ab"},file:'maps/barmouth.js'},
-  cajon:{tileM:110,credits:["Map data © OpenStreetMap contributors (ODbL), openstreetmap.org/copyright","Heights: Terrain Tiles (Mapzen / AWS open data), including 3DEP data courtesy of the U.S. Geological Survey"],made:{"date":"2026-12-01","game":"6e8d2da"},file:'maps/cajon.js'},
-  conwy:{tileM:60,credits:["Map data © OpenStreetMap contributors (ODbL), openstreetmap.org/copyright","Heights: Terrain Tiles (Mapzen / AWS open data), including EU-DEM (produced using Copernicus data and information funded by the European Union) and SRTM (courtesy of the U.S. Geological Survey)"],made:{"date":"2026-12-01","game":"66ed7f3"},file:'maps/conwy.js'},
-  dawlish:{tileM:100,credits:["Map data © OpenStreetMap contributors (ODbL), openstreetmap.org/copyright","Heights: Terrain Tiles (Mapzen / AWS open data), including Environment Agency data under the Open Government Licence v3.0"],made:{"date":"2026-12-01","game":"e2e9314"},file:'maps/dawlish.js'},
-  delmar:{tileM:70,credits:["Map data © OpenStreetMap contributors (ODbL), openstreetmap.org/copyright","Heights: Terrain Tiles (Mapzen / AWS open data), including 3DEP data courtesy of the U.S. Geological Survey, and ETOPO1 sea-bed data from the U.S. National Oceanic and Atmospheric Administration"],made:{"date":"2026-12-01","game":"6e8d2da"},file:'maps/delmar.js'},
-  durham:{tileM:110,credits:["Map data © OpenStreetMap contributors (ODbL), openstreetmap.org/copyright","Heights: Terrain Tiles (Mapzen / AWS open data), including Environment Agency data under the Open Government Licence v3.0"],made:{"date":"2026-12-01","game":"85bd8f3"},file:'maps/durham.js'},
-  forthbridge:{tileM:70,credits:["Map data © OpenStreetMap contributors (ODbL), openstreetmap.org/copyright","Heights: Terrain Tiles (Mapzen / AWS open data), including EU-DEM (produced using Copernicus data and information funded by the European Union) and SRTM (courtesy of the U.S. Geological Survey)"],made:{"date":"2026-12-01","game":"8544bce"},file:'maps/forthbridge.js'},
-  glenfinnan:{tileM:80,credits:["Map data © OpenStreetMap contributors (ODbL), openstreetmap.org/copyright","Heights: Terrain Tiles (Mapzen / AWS open data), including EU-DEM (produced using Copernicus data and information funded by the European Union) and SRTM (courtesy of the U.S. Geological Survey)"],made:{"date":"2026-12-01","game":"66ed7f3"},file:'maps/glenfinnan.js'},
-  goathland:{tileM:100,credits:["Map data © OpenStreetMap contributors (ODbL), openstreetmap.org/copyright","Heights: Terrain Tiles (Mapzen / AWS open data), including Environment Agency data under the Open Government Licence v3.0"],made:{"date":"2026-12-01","game":"8544bce"},file:'maps/goathland.js'},
-  horseshoe:{tileM:100,credits:["Map data © OpenStreetMap contributors (ODbL), openstreetmap.org/copyright","Heights: Terrain Tiles (Mapzen / AWS open data), including 3DEP data courtesy of the U.S. Geological Survey"],made:{"date":"2026-12-01","game":"5faa367"},file:'maps/horseshoe.js'},
-  keddie:{tileM:80,credits:["Map data © OpenStreetMap contributors (ODbL), openstreetmap.org/copyright","Heights: Terrain Tiles (Mapzen / AWS open data), including 3DEP data courtesy of the U.S. Geological Survey"],made:{"date":"2026-12-01","game":"6e8d2da"},file:'maps/keddie.js'},
-  kingswear:{tileM:110,credits:["Map data © OpenStreetMap contributors (ODbL), openstreetmap.org/copyright","Heights: Terrain Tiles (Mapzen / AWS open data), including Environment Agency data under the Open Government Licence v3.0"],made:{"date":"2026-12-01","game":"66ed7f3"},file:'maps/kingswear.js'},
-  lakeside:{tileM:60,credits:["Map data © OpenStreetMap contributors (ODbL), openstreetmap.org/copyright","Heights: Terrain Tiles (Mapzen / AWS open data), including Environment Agency data under the Open Government Licence v3.0"],made:{"date":"2026-12-01","game":"85bd8f3"},file:'maps/lakeside.js'},
-  looe:{tileM:125,credits:["Map data © OpenStreetMap contributors (ODbL), openstreetmap.org/copyright","Heights: Terrain Tiles (Mapzen / AWS open data), including Environment Agency data under the Open Government Licence v3.0"],made:{"date":"2026-12-01","game":"9ad31ab"},file:'maps/looe.js'},
-  menai:{tileM:70,credits:["Map data © OpenStreetMap contributors (ODbL), openstreetmap.org/copyright","Heights: Terrain Tiles (Mapzen / AWS open data), including EU-DEM (produced using Copernicus data and information funded by the European Union) and SRTM (courtesy of the U.S. Geological Survey)"],made:{"date":"2026-12-01","game":"9ad31ab"},file:'maps/menai.js'},
-  minehead:{tileM:90,credits:["Map data © OpenStreetMap contributors (ODbL), openstreetmap.org/copyright","Heights: Terrain Tiles (Mapzen / AWS open data), including Environment Agency data under the Open Government Licence v3.0"],made:{"date":"2026-12-01","game":"66ed7f3"},file:'maps/minehead.js'},
-  newrivergorge:{tileM:150,credits:["Map data © OpenStreetMap contributors (ODbL), openstreetmap.org/copyright","Heights: Terrain Tiles (Mapzen / AWS open data), including 3DEP data courtesy of the U.S. Geological Survey"],made:{"date":"2026-12-02","game":"5faa367"},file:'maps/newrivergorge.js'},
-  plockton:{tileM:90,credits:["Map data © OpenStreetMap contributors (ODbL), openstreetmap.org/copyright","Heights: Terrain Tiles (Mapzen / AWS open data), including EU-DEM (produced using Copernicus data and information funded by the European Union) and SRTM (courtesy of the U.S. Geological Survey)"],made:{"date":"2026-12-01","game":"85bd8f3"},file:'maps/plockton.js'},
-  rannoch:{tileM:110,credits:["Map data © OpenStreetMap contributors (ODbL), openstreetmap.org/copyright","Heights: Terrain Tiles (Mapzen / AWS open data), including EU-DEM (produced using Copernicus data and information funded by the European Union) and SRTM (courtesy of the U.S. Geological Survey)"],made:{"date":"2026-12-01","game":"85bd8f3"},file:'maps/rannoch.js'},
-  ribblehead:{tileM:100,credits:["Map data © OpenStreetMap contributors (ODbL), openstreetmap.org/copyright","Heights: Terrain Tiles (Mapzen / AWS open data), including Environment Agency data under the Open Government Licence v3.0"],made:{"date":"2026-12-01","game":"e2e9314"},file:'maps/ribblehead.js'},
-  ryde:{tileM:90,credits:["Map data © OpenStreetMap contributors (ODbL), openstreetmap.org/copyright","Heights: Terrain Tiles (Mapzen / AWS open data), including Environment Agency data under the Open Government Licence v3.0"],made:{"date":"2026-12-01","game":"9ad31ab"},file:'maps/ryde.js'},
-  saltash:{tileM:60,credits:["Map data © OpenStreetMap contributors (ODbL), openstreetmap.org/copyright","Heights: Terrain Tiles (Mapzen / AWS open data), including Environment Agency data under the Open Government Licence v3.0"],made:{"date":"2026-12-01","game":"66ed7f3"},file:'maps/saltash.js'},
-  severnvalley:{tileM:100,credits:["Map data © OpenStreetMap contributors (ODbL), openstreetmap.org/copyright","Heights: Terrain Tiles (Mapzen / AWS open data), including Environment Agency data under the Open Government Licence v3.0"],made:{"date":"2026-12-01","game":"9ad31ab"},file:'maps/severnvalley.js'},
-  starrucca:{tileM:60,credits:["Map data © OpenStreetMap contributors (ODbL), openstreetmap.org/copyright","Heights: Terrain Tiles (Mapzen / AWS open data), including 3DEP data courtesy of the U.S. Geological Survey"],made:{"date":"2026-12-02","game":"5faa367"},file:'maps/starrucca.js'},
-  stives:{tileM:60,credits:["Map data © OpenStreetMap contributors (ODbL), openstreetmap.org/copyright","Heights: Terrain Tiles (Mapzen / AWS open data), including Environment Agency data under the Open Government Licence v3.0"],made:{"date":"2026-12-01","game":"e2e9314"},file:'maps/stives.js'},
-  strasburg:{tileM:50,credits:["Map data © OpenStreetMap contributors (ODbL), openstreetmap.org/copyright","Heights: Terrain Tiles (Mapzen / AWS open data), including 3DEP data courtesy of the U.S. Geological Survey"],made:{"date":"2026-12-02","game":"5faa367"},file:'maps/strasburg.js'},
-  swanage:{tileM:110,credits:["Map data © OpenStreetMap contributors (ODbL), openstreetmap.org/copyright","Heights: Terrain Tiles (Mapzen / AWS open data), including Environment Agency data under the Open Government Licence v3.0"],made:{"date":"2026-12-01","game":"1f673d1"},file:'maps/swanage.js'},
-  tehachapi:{tileM:100,credits:["Map data © OpenStreetMap contributors (ODbL), openstreetmap.org/copyright","Heights: Terrain Tiles (Mapzen / AWS open data), including 3DEP data courtesy of the U.S. Geological Survey"],made:{"date":"2026-12-01","game":"6e8d2da"},file:'maps/tehachapi.js'},
-  whitby:{tileM:60,credits:["Map data © OpenStreetMap contributors (ODbL), openstreetmap.org/copyright","Heights: Terrain Tiles (Mapzen / AWS open data), including Environment Agency data under the Open Government Licence v3.0"],made:{"date":"2026-12-01","game":"9ad31ab"},file:'maps/whitby.js'},
-  worthvalley:{tileM:70,credits:["Map data © OpenStreetMap contributors (ODbL), openstreetmap.org/copyright","Heights: Terrain Tiles (Mapzen / AWS open data), including Environment Agency data under the Open Government Licence v3.0"],made:{"date":"2026-12-01","game":"e2e9314"},file:'maps/worthvalley.js'},
+  arashiyama:{tileM:55,credits:[0,1],made:{"date":"2026-12-02","game":"d4d8145"},file:'maps/arashiyama.js'},
+  barmouth:{tileM:80,credits:[0,2],made:{"date":"2026-12-01","game":"9ad31ab"},file:'maps/barmouth.js'},
+  cajon:{tileM:110,credits:[0,3],made:{"date":"2026-12-01","game":"6e8d2da"},file:'maps/cajon.js'},
+  conwy:{tileM:60,credits:[0,2],made:{"date":"2026-12-01","game":"66ed7f3"},file:'maps/conwy.js'},
+  dawlish:{tileM:100,credits:[0,4],made:{"date":"2026-12-01","game":"e2e9314"},file:'maps/dawlish.js'},
+  delmar:{tileM:70,credits:[0,5],made:{"date":"2026-12-01","game":"6e8d2da"},file:'maps/delmar.js'},
+  douro:{tileM:120,credits:[0,2],made:{"date":"2026-12-02","game":"4f40c72"},file:'maps/douro.js'},
+  durham:{tileM:110,credits:[0,4],made:{"date":"2026-12-01","game":"85bd8f3"},file:'maps/durham.js'},
+  flam:{tileM:170,credits:[0,6],made:{"date":"2026-12-02","game":"28d04bd"},file:'maps/flam.js'},
+  forthbridge:{tileM:70,credits:[0,2],made:{"date":"2026-12-01","game":"8544bce"},file:'maps/forthbridge.js'},
+  fuji:{tileM:110,credits:[0,7],made:{"date":"2026-12-02","game":"5af300f"},file:'maps/fuji.js'},
+  glenfinnan:{tileM:80,credits:[0,2],made:{"date":"2026-12-01","game":"66ed7f3"},file:'maps/glenfinnan.js'},
+  goathland:{tileM:100,credits:[0,4],made:{"date":"2026-12-01","game":"8544bce"},file:'maps/goathland.js'},
+  hakone:{tileM:60,credits:[0,1],made:{"date":"2026-12-02","game":"188f3ab"},file:'maps/hakone.js'},
+  horseshoe:{tileM:100,credits:[0,3],made:{"date":"2026-12-01","game":"5faa367"},file:'maps/horseshoe.js'},
+  keddie:{tileM:80,credits:[0,3],made:{"date":"2026-12-01","game":"6e8d2da"},file:'maps/keddie.js'},
+  kingswear:{tileM:110,credits:[0,4],made:{"date":"2026-12-01","game":"66ed7f3"},file:'maps/kingswear.js'},
+  lakeside:{tileM:60,credits:[0,4],made:{"date":"2026-12-01","game":"85bd8f3"},file:'maps/lakeside.js'},
+  looe:{tileM:125,credits:[0,4],made:{"date":"2026-12-01","game":"9ad31ab"},file:'maps/looe.js'},
+  lotschberg:{tileM:100,credits:[0,8],made:{"date":"2026-12-02","game":"87b28fb"},file:'maps/lotschberg.js'},
+  menai:{tileM:70,credits:[0,2],made:{"date":"2026-12-01","game":"9ad31ab"},file:'maps/menai.js'},
+  minehead:{tileM:90,credits:[0,4],made:{"date":"2026-12-01","game":"66ed7f3"},file:'maps/minehead.js'},
+  moselle:{tileM:140,credits:[0,2],made:{"date":"2026-12-02","game":"d348854"},file:'maps/moselle.js'},
+  newrivergorge:{tileM:150,credits:[0,3],made:{"date":"2026-12-02","game":"5faa367"},file:'maps/newrivergorge.js'},
+  oigawa:{tileM:90,credits:[0,1],made:{"date":"2026-12-02","game":"ca06a94"},file:'maps/oigawa.js'},
+  plockton:{tileM:90,credits:[0,2],made:{"date":"2026-12-01","game":"85bd8f3"},file:'maps/plockton.js'},
+  rannoch:{tileM:110,credits:[0,2],made:{"date":"2026-12-01","game":"85bd8f3"},file:'maps/rannoch.js'},
+  rhine:{tileM:140,credits:[0,2],made:{"date":"2026-12-02","game":"5faa367"},file:'maps/rhine.js'},
+  ribblehead:{tileM:100,credits:[0,4],made:{"date":"2026-12-01","game":"e2e9314"},file:'maps/ribblehead.js'},
+  ryde:{tileM:90,credits:[0,4],made:{"date":"2026-12-01","game":"9ad31ab"},file:'maps/ryde.js'},
+  saltash:{tileM:60,credits:[0,4],made:{"date":"2026-12-01","game":"66ed7f3"},file:'maps/saltash.js'},
+  saxonswitzerland:{tileM:90,credits:[0,2],made:{"date":"2026-12-02","game":"4f40c72"},file:'maps/saxonswitzerland.js'},
+  semmering:{tileM:80,credits:[0,9],made:{"date":"2026-12-02","game":"28d04bd"},file:'maps/semmering.js'},
+  severnvalley:{tileM:100,credits:[0,4],made:{"date":"2026-12-01","game":"9ad31ab"},file:'maps/severnvalley.js'},
+  starrucca:{tileM:60,credits:[0,3],made:{"date":"2026-12-02","game":"5faa367"},file:'maps/starrucca.js'},
+  stives:{tileM:60,credits:[0,4],made:{"date":"2026-12-01","game":"e2e9314"},file:'maps/stives.js'},
+  strasburg:{tileM:50,credits:[0,3],made:{"date":"2026-12-02","game":"5faa367"},file:'maps/strasburg.js'},
+  swanage:{tileM:110,credits:[0,4],made:{"date":"2026-12-01","game":"1f673d1"},file:'maps/swanage.js'},
+  tehachapi:{tileM:100,credits:[0,3],made:{"date":"2026-12-01","game":"6e8d2da"},file:'maps/tehachapi.js'},
+  wassen:{tileM:90,credits:[0,8],made:{"date":"2026-12-02","game":"87b28fb"},file:'maps/wassen.js'},
+  whitby:{tileM:60,credits:[0,4],made:{"date":"2026-12-01","game":"9ad31ab"},file:'maps/whitby.js'},
+  worthvalley:{tileM:70,credits:[0,4],made:{"date":"2026-12-01","game":"e2e9314"},file:'maps/worthvalley.js'},
 };
 /* REALMAPS:END */
-for(const p of REAL_PLACES) Object.assign(p,REAL_MAP_INDEX[p.id]||{});
+for(const p of REAL_PLACES){ const q=REAL_MAP_INDEX[p.id]; if(q) Object.assign(p,q,{credits:(q.credits||[]).map(i=>typeof i==='number'?REAL_MAP_CREDITS[i]:i)}); }   /* (credits: numbers in REAL_MAP_CREDITS, embed.py) */
 /* each place's map file calls this as it loads (maps/<id>.js: tmPlaceMap('<id>','TMR1...')); RealPlaces.load waits for it */
 window.tmPlaceMap=(id,data)=>{ const f=RealPlaces._got[id]; if(f) f(String(data||'')); };
 /* TMR1 pack: 'TMR1' + base64 of ONE raw-deflated block: [u32 header length][header JSON][raw array bytes]. The header
@@ -12097,7 +12200,9 @@ const WhatsNew={ done:false, at:0, MAX:5, MENU_V:3, back:null,
       else { L.text=`${P.length} new engine packs`; L.detail=P.map(p=>p.name).join(' · '); } delete L.packs; }
     return out.slice(0,this.MAX); },
   due(){ return this.cmp(GAME_VERSION,settings.wnSeen)>0; },
-  calm(){ return !!world&&!!rail&&$('loading').classList.contains('hide')&&Postcard.free()&&!Guide.active&&!(Gift.untold()&&settings.welcomed)&&!Drive.active(); },
+  calm(back){ const q=Offers.queue; if(back) Offers.queue=[];   /* (coming back from a Show me: an offer queued meanwhile waits for the card, Offers.tick) */
+    try{ return this.calm0(); } finally{ Offers.queue=q; } },
+  calm0(){ return !!world&&!!rail&&$('loading').classList.contains('hide')&&Postcard.free()&&!Guide.active&&!(Gift.untold()&&settings.welcomed)&&!Drive.active(); },
   loaded(){ this.at=performance.now(); },
   tick(){ if(this.back) this.ret();
     if(this.done||!this.at||performance.now()-this.at<2500) return;
@@ -12125,11 +12230,11 @@ const WhatsNew={ done:false, at:0, MAX:5, MENU_V:3, back:null,
   reopen(){ const B=this.back; if(!B) return false; this.back=null; if(B.go==='diag') defaultStatus(); return this.open(B.L,B.go); },
   /* each frame while a Show me is out: back from the place -> the card again */
   ret(){ const B=this.back;
-    if(world!==B.world||!rail||Guide.active||Offers.current||Offers.peeking||Offers.queue.length){ this.cut(); return; }
+    if(world!==B.world||!rail||Guide.active||Offers.current||Offers.peeking||(B.go==='diag'&&Offers.queue.length)){ this.cut(); return; }   /* (an offer that comes up meanwhile waits for the card: Offers.free) */
     if(B.go==='diag'){ if(this.away()) this.cut(); return; }   /* (still on the map: the next Back brings the card) */
     if(this.away()){ B.entered=true; return; }
     if(!B.entered){ if(performance.now()-B.t0>20000) this.cut(); return; }   /* (Show me found nowhere to go) */
-    if(this.calm()) this.reopen(); },
+    if(this.calm(true)) this.reopen(); },
   /* Back on the map after Show me on a diagonal: the card again (true: Back used) */
   backKey(){ const B=this.back; if(!B||B.go!=='diag'||this.away()||pen||trackEdit||following) return false; return this.reopen(); },
   /* Show me: take the player there */
@@ -12360,7 +12465,7 @@ function encodeWorld(w,name){
     field:taB64(Uint16Array.from(w.field)),vid:taB64(w.vid),fpCrop:taB64(w.fpCrop),rv:taB64(Int32Array.from(rv)),
     villages:w.villages.map(v=>({x:v.x,y:v.y,c:v.c,kind:v.kind,name:v.name,cells:v.cells})),
     industries:w.industries.map(i=>({type:i.type,c:i.c,name:i.name})),
-    ...(w.landmarks&&w.landmarks.length?{landmarks:w.landmarks.map(l=>({...l}))}:{}),...(w.tileM?{tileM:w.tileM}:{}),...(w.climate&&w.climate!=='uk'?{climate:w.climate}:{}),...(w.baseM||w.hS?{baseM:w.baseM||0,hS:w.hS||1}:{})};   /* (climates; a high place's real heights) */   /* (real places, V2: optional, old maps have neither) */
+    ...(w.landmarks&&w.landmarks.length?{landmarks:w.landmarks.map(l=>({...l}))}:{}),...(w.tileM?{tileM:w.tileM}:{}),...(w.climate&&w.climate!=='uk'?{climate:w.climate}:{}),...(w.baseM||w.hS?{baseM:w.baseM||0,hS:w.hS||1}:{}),...(w.hP?{hP:w.hP}:{})};   /* (climates; a high place's real heights) */   /* (real places, V2: optional, old maps have neither) */
 }
 function deriveWorld(w){
   const N=w.N, W=w.W;
@@ -12393,7 +12498,7 @@ function decodeWorld(o){
   const rv=TA(o.rv,Int32Array); for(let k=0;k+2<rv.length;k+=3){ w.down[rv[k]]=rv[k+1]; w.acc[rv[k]]=rv[k+2]/100*w.riverT; }
   if(Array.isArray(o.landmarks)) w.landmarks=o.landmarks.map(l=>({...l}));   /* real places (V2): castles, piers... in tile coordinates */
   if(o.tileM) w.tileM=+o.tileM;   /* real places: metres per tile */
-  if(o.baseM) w.baseM=+o.baseM; if(o.hS) w.hS=+o.hS;   /* high real places (the American West): metres = baseM + hl*950*hS */
+  if(o.baseM) w.baseM=+o.baseM; if(o.hS) w.hS=+o.hS; if(o.hP) w.hP=+o.hP;   /* (the Alps: heights stored as hl^hP) */   /* high real places (the American West): metres = baseM + hl*950*hS */
   if(o.climate) w.climate=String(o.climate);   /* climates (1 Dec 2026): 'dry', 'desert'...; none is uk */
   return deriveWorld(w);
 }
@@ -14184,7 +14289,7 @@ const V3=(()=>{
   /* does an embankment from tile c carry on at (x,z)? the same tile, or a neighbouring raised approach of the same railway */
   const embCont=c=>(x,z)=>{ const t=Math.floor(x)+Math.floor(z)*world.W; return t===c||(rail.bits[t]&&rail.kind[t]===GROUND&&!!NHr.F[t]); };
   const rvEmbCont=c=>(x,z)=>{ const t=Math.floor(x)+Math.floor(z)*world.W; return t===c||(RV.bits[t]&&RV.kind[t]===GROUND&&!!NHv.F[t]); };
-  function embank(G,pts,hw,off,sl,k,cont){ sl=sl||1.5; k=k||(climateOf(world)?EMB_DRY:EMB);   /* sl: how far the slope reaches out per unit of height; k: colour (or per-vertex function); cont(x,z): the mound carries on there (else its open end gets a wall: endWall) */
+  function embank(G,pts,hw,off,sl,k,cont){ sl=sl||1.5; k=k||(climateOf(world)?(climateOf(world).emb?new THREE.Color(climateOf(world).emb):EMB_DRY):EMB);   /* sl: how far the slope reaches out per unit of height; k: colour (or per-vertex function); cont(x,z): the mound carries on there (else its open end gets a wall: endWall) */
     for(let i=0;i<pts.length-1;i++){ const p=pts[i], q=pts[i+1], tp=tan(pts,i), tq=tan(pts,i+1);
       const hp=p.y-off-terrainH(p.x,p.z), hq=q.y-off-terrainH(q.x,q.z); if(hp<0.02&&hq<0.02) continue;
       for(const sd of [-1,1]){ const T=(P,t)=>[P.x-t[1]*sd*hw,P.y-0.02,P.z+t[0]*sd*hw], Bt=(P,t,h)=>{ const w=hw+sl*Math.max(0,h)+0.02, x=P.x-t[1]*sd*w, z=P.z+t[0]*sd*w; return [x,terrainH(x,z)-0.03,z]; };
@@ -14243,7 +14348,7 @@ const V3=(()=>{
   const FLY_AB=0.12, FLY_SL=1.3, FLY_BW=0.33*TRACK_K+0.04;   /* abutment width along the upper line; embankment spread per unit height (was 1.0); ballast half-width */
   const isRampOf=(t,c)=>t>=0&&t<world.N&&flyRef&&(flyRef[t]===c||flyRef2[t]===c)&&rail.bits[t]&&!isStruct(t);
   /* 20 Nov 2026: the ramps' grass, a meadow green like the fields round it (was the olive EMB), a touch lighter up top */
-  const FLY_EMB=new THREE.Color('#6f9a47'), flyEmb=v=>{ const f=0.9+0.14*clamp((v[1]-terrainH(v[0],v[2]))/1.2,0,1), k=climateOf(world)?EMB_DRY:FLY_EMB; return {r:k.r*f,g:k.g*f,b:k.b*f}; };
+  const FLY_EMB=new THREE.Color('#6f9a47'), flyEmb=v=>{ const f=0.9+0.14*clamp((v[1]-terrainH(v[0],v[2]))/1.2,0,1), k=climateOf(world)?(climateOf(world).emb?FLY_EMB:EMB_DRY):FLY_EMB; return {r:k.r*f,g:k.g*f,b:k.b*f}; };
   function flyBuild(G,c){
     const W=world.W, x=cX(c)+0.5, z=cY(c)+0.5, tint=tileTint(c), hw=0.32, top=(px,pz)=>railY(px,pz,c,true), t0=G.p.length;
     const ramp={'-1':isRampOf(c-W,c),'1':isRampOf(c+W,c)};
@@ -15049,7 +15154,21 @@ const V3=(()=>{
         for(const s of [-1,1]){ const w=s*(hw+0.005); G.quad(F.P(ua,ya,w),F.P(ub,yb,w),F.P(ub,yd-0.06,w),F.P(ua,yd-0.06,w),KB,F.N(0,s)); }
         G.quad(F.P(ua,ya,-hw),F.P(ub,yb,-hw),F.P(ub,yb,hw),F.P(ua,ya,hw),KR,[0,-1,0]); } }
   }
-  const LM_BUILD={castle:lmCastle, pier:lmPier, harbour:lmHarbour, lighthouse:lmLighthouse, ironbridge:lmIronBridge, monument:lmMonument, rocks:lmRocks, abbey:lmAbbey, oldviaduct:lmOldViaduct};
+  /* (Japan, 2 Dec 2026) peak: a famous mountain beyond the map's edge (Mount Fuji), a backdrop cone on the sky dome (it follows
+     the camera, past the fog: always on the horizon, the way it really lies from the map's middle), l.len its foot's radius, l.h
+     its real height. Its own mesh (one draw call, only on a map with a peak), tinted with the sky (peakM). ~110 triangles */
+  let peakM=null;
+  function lmPeak(G,l){ if(!skyDome) return; const W=world.W/2, H=world.H/2; let dx=l.x+0.5-W, dz=l.y+0.5-H; const d=Math.hypot(dx,dz)||1, P=new Geo(), R=(+l.len||24)*3.4, x=dx/d*270, z=dz/d*270, h=(+l.h||3000)*0.009;
+    [[1,0.55,0,0.3,'#93a6b8'],[0.55,0.3,0.3,0.66,'#a9b8c6'],[0.3,0.05,0.66,1,'#ffffff']].forEach(([a,b,c,e,k],i)=>lmTower(P,x,z,R*a,R*b,h*c-9,h*e-9,18,col(k),i>1?col(k):null));
+    const m=P.mesh(peakM=new THREE.MeshBasicMaterial({vertexColors:true,fog:false,depthWrite:false})); m.name='peak'; m.renderOrder=-0.5; skyDome.add(m); }
+  /* (1 Dec 2026, Kjosfossen) waterfall: a white ribbon down the slope along rot over len tiles, just above the ground and lifted at its
+     lip, a pale pool at its foot and two spray sheets: about 30 triangles */
+  function lmWaterfall(G,l){ const F=lmF(l.x+0.5,l.y+0.5,lmRot(l)), L=Math.max(0.6,+l.len||1), WH=col('#eef5f7'), FO=col('#cfe1ea'), PO=col('#86b4cc'), n=6;
+    for(let i=0;i<n;i++){ const u0=-L/2+L*i/n, u1=-L/2+L*(i+1)/n, y=u=>{ const q=F.at(u,0); return terrainH(q[0],q[1])+0.04+0.12*Math.max(0,-u/L); }, w=0.09+0.03*i/n;
+      G.quad(F.P(u0,y(u0),-w),F.P(u1,y(u1),-w-0.02),F.P(u1,y(u1),w+0.02),F.P(u0,y(u0),w),i%2?FO:WH,[0,1,0]); }
+    const q=F.at(L/2+0.12,0), g=terrainH(q[0],q[1])+0.025; for(let i=0;i<8;i++){ const a=i/8*Math.PI*2, b=(i+1)/8*Math.PI*2; G.tri([q[0],g,q[1]],[q[0]+Math.cos(b)*0.2,g,q[1]+Math.sin(b)*0.2],[q[0]+Math.cos(a)*0.2,g,q[1]+Math.sin(a)*0.2],PO,[0,1,0]); }
+    for(const sd of [-1,1]) G.quad(F.P(L/2-0.05,g,sd*0.12),F.P(L/2+0.2,g,sd*0.14),F.P(L/2+0.15,g+0.16,sd*0.06),F.P(L/2-0.02,g+0.12,sd*0.04),WH,[sd*F.s,0.6,-sd*F.c]); }
+  const LM_BUILD={peak:lmPeak, waterfall:lmWaterfall, castle:lmCastle, pier:lmPier, harbour:lmHarbour, lighthouse:lmLighthouse, ironbridge:lmIronBridge, monument:lmMonument, rocks:lmRocks, abbey:lmAbbey, oldviaduct:lmOldViaduct};
   /* stone-block castles (1 Dec 2026, Peter: "Would adding stone block textures to the castle slow the game? If not do it"):
      every castle on the map goes into one textured batch of its own (castG: one extra draw call for all of them), a small
      stone-block picture drawn once (lmStoneTex, 128 x 128, mipmapped) times the vertex colours, so the three stone tones
@@ -15074,7 +15193,7 @@ const V3=(()=>{
   let chim3d={}, vilLog=[];   /* vilLog: each house as built (tests: the same railway always gets the same houses) */
   function buildVillages(G){
     chim3d={}; vilLog=[];
-    const WALLS=['#e8dcc2','#d9c3a0','#c98f6b','#e3d6bd','#bfa486'].map(col), ROOFS=['#a0432f','#8c3b2b','#b5553a','#7a4a3a','#5b5f66','#9a6a4a'].map(col);
+    const QH=climateOf(world), RO=QH&&QH.ro||[0.04,0.15], WALLS=(QH&&QH.walls||['#e8dcc2','#d9c3a0','#c98f6b','#e3d6bd','#bfa486']).map(col), ROOFS=(QH&&QH.roofs||['#a0432f','#8c3b2b','#b5553a','#7a4a3a','#5b5f66','#9a6a4a']).map(col);   /* (climates: chalets, wooden houses; RO: roof overhang, pitch) */
     /* 20 Nov 2026 (houses once came out differently between two builds of the same railway): each cell's houses come from
        their own random numbers, seeded by the map and the cell, and are shuffled in a fixed way (was one stream of random
        numbers for the whole map, used in village and cell order, with a random sort: anything that changed the order, or a
@@ -15102,10 +15221,10 @@ const V3=(()=>{
              under a corner of the house can dip below the sea (the terrain slopes down to the sea bed between tile middles):
              no house there (its random numbers are still drawn, so the houses after it stay the same) */
           if(world.coastal){ const co=Math.cos(yaw), si=Math.sin(yaw); let lo=y; for(const [a,b] of [[-1,-1],[1,-1],[1,1],[-1,1]]){ const ax=a*L/2, az=b*Wd/2; lo=Math.min(lo,terrainH(x+ax*co+az*si,z-ax*si+az*co)); } if(lo<0.1) continue; }
-          G.box(x,y+h/2,z,L,h,Wd,yaw,WALLS[wi]); G.roof(x,y+h,z,L+0.04,Wd+0.04,0.15,yaw,ROOFS[ri],hip?(Wd+0.04)*0.3:0); vilLog.push([c,+x.toFixed(4),+z.toFixed(4),+h.toFixed(4),yaw?1:0,wi,ri,hip?1:0]);
+          G.box(x,y+h/2,z,L,h,Wd,yaw,WALLS[wi]); G.roof(x,y+h,z,L+RO[0],Wd+RO[0],RO[1],yaw,ROOFS[ri],hip&&!QH?(Wd+RO[0])*0.3:0); vilLog.push([c,+x.toFixed(4),+z.toFixed(4),+h.toFixed(4),yaw?1:0,wi,ri,hip?1:0]);
           { const co=Math.cos(yaw), si=Math.sin(yaw), lx=L*0.3, lz=Wd*0.22, cx3=x+lx*co+lz*si, cz3=z-lx*si+lz*co;   // chimney stack: smoke rises from its top
             G.box(cx3,y+h+0.08,cz3,0.04,0.14,0.04,0,col('#7a4a3a')); (chim3d[c]=chim3d[c]||[]).push([cx3,y+h+0.16,cz3]); }
-          if(BD_ON) detRun('house',G,()=>houseDetail(G,c,k,x,y,z,h,L,Wd,yaw,onRoad,v.kind==='town',k===0&&pubCell(v)===c,hip,ROOFS[ri]));
+          if(BD_ON) detRun('house',G,()=>houseDetail(G,c,k,x,y,z,h,L,Wd,yaw,onRoad,v.kind==='town',k===0&&pubCell(v)===c,hip||!!QH,ROOFS[ri]));   /* (climates: no barge boards on the wider chalet eaves) */
           else if(winG){ const co=Math.cos(yaw), si=Math.sin(yaw); for(const side of [-1,1]) for(const off of [-0.08,0.08]){ const lx=off, lz=side*0.132;   // two windows on each long wall
             winG.box(x+lx*co+lz*si, y+h*0.55, z-lx*si+lz*co, 0.06,0.06,0.006, yaw, WIN_WHITE); } } }
       }
@@ -15266,9 +15385,12 @@ const V3=(()=>{
     surroundInfo={kind:'land',textured:true,y,edge,variety:seen.size}; return m; }
   function buildWater(){
     const out=[];
-    if(world.coastal){ const g=new THREE.PlaneGeometry(world.W+600,world.H+600); g.rotateX(-Math.PI/2);
+    /* (1 Dec 2026, Flåm) a fjord: sea inside the map but mountains all round its edges, so the land carries on beyond them
+       (the sea only under the map itself); for the mountain climates, where the sea is under 3% of the edge */
+    let fj=false; if(world.coastal&&(world.climate==='nordic'||world.climate==='alpine')){ let n=0, e=0; for(let x=0;x<world.W;x++) for(const y of [0,world.H-1]){ e++; n+=world.sea[y*world.W+x]?1:0; } for(let y=0;y<world.H;y++) for(const x of [0,world.W-1]){ e++; n+=world.sea[y*world.W+x]?1:0; } fj=n<0.03*e; }
+    if(world.coastal){ const g=new THREE.PlaneGeometry(fj?world.W:world.W+600,fj?world.H:world.H+600); g.rotateX(-Math.PI/2);
       const m=new THREE.Mesh(g,new THREE.MeshPhongMaterial({color:0x2f6ea6,transparent:true,opacity:0.86,shininess:30,specular:0x1a2430})); m.position.set(world.W/2,0.03,world.H/2); out.push(m); surroundInfo={kind:'sea'}; }
-    else out.push(buildCountrysideSurround());
+    if(!world.coastal||fj) out.push(buildCountrysideSurround());
     const pos=[];
     for(let c=0;c<world.N;c++){ if(!world.lake[c])continue; const x=cX(c), z=cY(c), y=hFrom(world.filled[c])-0.06; const e=0.02;
       pos.push(x-e,y,z-e, x-e,y,z+1+e, x+1+e,y,z-e,  x+1+e,y,z-e, x-e,y,z+1+e, x+1+e,y,z+1+e); }
@@ -31471,7 +31593,7 @@ void main(){ gl_FragColor=texture2D(map,vUv);
       sunL.color.setHex(0xffe9c8).lerp(GOLD_SUN,dp.gold).lerp(NIGHT_SUN,dp.night); sunL.intensity=(0.6+0.15*dp.gold-0.35*dp.night)*wl*wl; }
     const bgc=new THREE.Color(bg); if(wv.mix) bgc.lerp(new THREE.Color(wv.sky),wv.mix); { const P=PhotoMode.active?PhotoMode.preset():null; if(P&&P.sky!=null&&bg!==TUNNEL_BG){ bgc.setHex(P.sky); if(wv.mix) bgc.lerp(new THREE.Color(wv.sky),wv.mix*0.6); } } scene.background.lerp(bgc,Math.min(1,rdt*5)); fog.color.copy(scene.background);
     if(S.watch&&performance.now()>watchAt) watchNext();
-    if(skyDome){ skyDome.position.copy(camera.position); skyDome.material.color.copy(scene.background); }
+    if(skyDome){ skyDome.position.copy(camera.position); skyDome.material.color.copy(scene.background); if(peakM) peakM.color.copy(scene.background).lerp(WIN_WHITE,0.55); }
     treeTime.value=performance.now()/1000;
     if(winMat){ const P=PhotoMode.active?PhotoMode.preset():null, id=P&&P.id;
       if(id==='night'||id==='dusk') winMat.color.setHex(id==='night'?0xffc45e:0xffd08a); else winMat.color.setHex(0x44536a).lerp(WIN_GLOW,Math.min(1,Math.max(dp.gold,dp.night)*1.2)); }
@@ -32011,7 +32133,7 @@ void main(){ gl_FragColor=texture2D(map,vUv);
     _bridgeGeo:()=>{ const G=new Geo(), tiles=[]; for(let c=0;c<world.N;c++) if(isBrick(c)) tiles.push(brickTile(G,c,segments(c))); return {p:G.p,c:G.c,tiles}; },   /* tests: the brick bridges alone, as built into the track mesh */
     _rvBridgeGeo:()=>{ rvComputeH(); const G=new Geo(), tiles=[]; for(let c=0;c<world.N;c++) if(RV.bits[c]&&rvStruct(c)) tiles.push(rvBrickTile(G,c)); return {p:G.p,c:G.c,tiles}; },
     _waterY:c=>world.lake[c]?hFrom(world.filled[c])-0.06:null,
-    _look:(p,l)=>{ camera.position.set(p[0],p[1],p[2]); camera.lookAt(l[0],l[1],l[2]); camera.updateMatrixWorld(); },   /* tests: pictures from any point (call after frame, before snap) */ focus:(x,z,d)=>{ orbit.tx=x; orbit.tz=z; if(d) orbit.dist=d; },
+    _look:(p,l)=>{ camera.position.set(p[0],p[1],p[2]); camera.lookAt(l[0],l[1],l[2]); camera.updateMatrixWorld(); },   /* tests: pictures from any point (call after frame, before snap) */ focus:(x,z,d,y,p)=>{ orbit.tx=x; orbit.tz=z; if(d) orbit.dist=d; if(y!=null) orbit.yaw=orbit.yawT=y; if(p!=null) orbit.pitch=p; }   /* (y, p: yaw and pitch, for pictures) */,
     _segs:c=>segments(c).map(s=>s.map(p=>({x:p.x,z:p.z}))),   /* tests: a tile's 3D track centre lines (diag_3d.py) */
     _embGeo:c=>{ const G=new Geo(); if(rail.kind[c]===GROUND&&NHr&&NHr.F[c]) for(const s of segments(c)) embank(G,s,0.33*TRACK_K+0.04,0.09,0,0,embCont(c)); return {p:G.p, n:G.n, c:G.c}; },   /* tests: one tile's embankment */
     showAt:(x,z)=>{ if(S.mode!=='orbit') setMode('orbit'); orbit.tx=x; orbit.tz=z; orbit.dist=Math.min(orbit.dist,12); camPos=null; camLook=null; status3(); },   /* look down on a spot (tiles), close in: "Show me" in 3D */   /* point the overhead camera (tests, screenshots) */
